@@ -12,6 +12,7 @@ workflow and this README.
 ```text
 site/
 ├── public/            # served as-is (CNAME, Resume.pdf, favicons)
+│   └── aquaen/        # legal pages for the Aquaen iOS app (see below)
 └── src/
     ├── config.ts      # identity, hero copy, contact, nav
     ├── content/       # the file-based content layer (see below)
@@ -39,6 +40,23 @@ Schemas — and what each frontmatter field does — are documented inline in
 Swift snippet) lives in `site/src/config.ts`.
 
 To swap the résumé, replace `site/public/Resume.pdf`.
+
+## Aquaen legal pages
+
+`site/public/aquaen/` holds the Privacy Policy and Terms of Use for the Aquaen
+iOS app. They are plain HTML copied verbatim into the build — no Astro layout,
+no shared styles — so they stay stable even if this site is redesigned.
+
+| File                            | Live URL                                  |
+| :------------------------------ | :---------------------------------------- |
+| `site/public/aquaen/privacy.html` | https://wongandy.com/aquaen/privacy.html |
+| `site/public/aquaen/terms.html`   | https://wongandy.com/aquaen/terms.html   |
+
+**These URLs are hardcoded in the app** (`PaywallView.swift`, `legalSection`) and
+submitted to App Store Connect. Apple re-checks them on every review, so treat
+them as permanent: don't rename, move, or delete these files without shipping an
+app update first. The source of truth for the content is
+`HydrationTracker/docs/legal/` in the Aquaen repo — edit there, copy here.
 
 ## Running locally
 
