@@ -12,7 +12,7 @@ workflow and this README.
 ```text
 site/
 ├── public/            # served as-is (CNAME, Resume.pdf, favicons)
-│   └── aquaen/        # legal pages for the Aquaen iOS app (see below)
+│   └── aquaen/        # legal + support pages for the Aquaen iOS app (see below)
 └── src/
     ├── config.ts      # identity, hero copy, contact, nav
     ├── content/       # the file-based content layer (see below)
@@ -41,22 +41,24 @@ Swift snippet) lives in `site/src/config.ts`.
 
 To swap the résumé, replace `site/public/Resume.pdf`.
 
-## Aquaen legal pages
+## Aquaen legal and support pages
 
-`site/public/aquaen/` holds the Privacy Policy and Terms of Use for the Aquaen
-iOS app. They are plain HTML copied verbatim into the build — no Astro layout,
-no shared styles — so they stay stable even if this site is redesigned.
+`site/public/aquaen/` holds the Privacy Policy, Terms of Use, and Support page for
+the Aquaen iOS app. They are plain HTML copied verbatim into the build — no Astro
+layout, no shared styles — so they stay stable even if this site is redesigned.
 
-| File                            | Live URL                                  |
-| :------------------------------ | :---------------------------------------- |
-| `site/public/aquaen/privacy.html` | https://wongandy.com/aquaen/privacy.html |
-| `site/public/aquaen/terms.html`   | https://wongandy.com/aquaen/terms.html   |
+| File                              | Live URL                                 | Used as                       |
+| :-------------------------------- | :--------------------------------------- | :---------------------------- |
+| `site/public/aquaen/privacy.html` | https://wongandy.com/aquaen/privacy.html | App Store Privacy Policy URL  |
+| `site/public/aquaen/terms.html`   | https://wongandy.com/aquaen/terms.html   | EULA, linked from the paywall |
+| `site/public/aquaen/support.html` | https://wongandy.com/aquaen/support.html | App Store Support URL         |
 
-**These URLs are hardcoded in the app** (`PaywallView.swift`, `legalSection`) and
-submitted to App Store Connect. Apple re-checks them on every review, so treat
-them as permanent: don't rename, move, or delete these files without shipping an
-app update first. The source of truth for the content is
-`HydrationTracker/docs/legal/` in the Aquaen repo — edit there, copy here.
+**These URLs are submitted to App Store Connect**, and the two legal ones are also
+hardcoded in the app (`PaywallView.swift`, `legalSection`). Apple re-checks them on
+every review, so treat them as permanent: don't rename, move, or delete these files
+without updating App Store Connect — and, for the legal pages, shipping an app
+update first. This repo is the source of truth for the content; the Aquaen repo
+only points here (`docs/legal/README.md`).
 
 ## Running locally
 
