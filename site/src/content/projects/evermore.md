@@ -4,7 +4,7 @@ cover: ../../assets/images/evermore.jpg
 coverAlt: Evermore personal-finance concept
 category: personal
 tech: [Swift]
-link: https://github.com/wongandydev/100DaysOfAlgorithms
+link: https://github.com/wongandydev/evermore-ios
 order: 5
 ---
 

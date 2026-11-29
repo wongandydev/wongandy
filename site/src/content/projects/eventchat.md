@@ -4,7 +4,6 @@ cover: ../../assets/images/eventchat.png
 coverAlt: EventChat iOS app icon
 category: personal
 tech: [Swift, UIKit, EventKit]
-link: https://itunes.apple.com/us/app/eventchat-stay-focused-sharp/id1143401560?mt=8
 order: 3
 ---
 
