@@ -1,0 +1,105 @@
+---
+/**
+ * Layout for the freelance "studio" page (/hire).
+ *
+ * Deliberately a different design language from the portfolio (Base.astro):
+ * light paper + ink, an editorial serif, a single ultramarine accent. It does
+ * not import global.css, so the two styles never bleed into each other.
+ */
+import '../styles/studio.css';
+import { site } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  mailto: string;
+}
+const { title = site.hire.title, description = site.hire.description, mailto } = Astro.props;
+const { hire } = site;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en" class="studio">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F3F0E8" />
+    <!-- Reveal animations only hide content once we know JS will un-hide it. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="s-header" data-header>
+      <div class="s-wrap s-header-inner">
+        <a class="s-mark" href="#top" aria-label={`${hire.studio}, back to top`}>
+          <span class="s-mark-name">{hire.studio}</span>
+          <span class="s-mark-sub">{hire.studioSub}</span>
+        </a>
+        <nav class="s-nav" aria-label="Page sections">
+          {hire.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <a class="s-pill s-pill-ink" href={mailto}>Start a project <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <footer class="s-footer">
+      <div class="s-wrap s-footer-inner">
+        <span>© {year} {site.name} · {site.location}</span>
+        <span class="s-footer-links">
+          <a href="/">Portfolio</a>
+          <a href={site.resume}>Résumé</a>
+          <a href={site.socials.github} target="_blank" rel="noopener">GitHub</a>
+          <a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      // Header gains a hairline + blur once the page scrolls.
+      const header = document.querySelector('[data-header]');
+      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Staggered reveal-on-scroll for anything marked [data-reveal].
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Copy-email buttons.
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+        const label = btn.textContent;
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+            btn.textContent = 'Copied ✓';
+          } catch {
+            btn.textContent = btn.dataset.copy ?? '';
+          }
+          setTimeout(() => (btn.textContent = label), 1800);
+        });
+      });
+    </script>
+  </body>
+</html>

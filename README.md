@@ -38,8 +38,13 @@ and the section fills itself in, no code changes:
 
 Schemas — and what each frontmatter field does — are documented inline in
 `site/src/content.config.ts`. One-off copy (hero, contact, nav, the animated
-Swift snippet, and the `/hire` page's hero, process, FAQ and brief template)
-lives in `site/src/config.ts`.
+Swift snippet, and the `/hire` page's hero, results, comparison, process, FAQ
+and brief template) lives in `site/src/config.ts`.
+
+`/hire` deliberately uses its own design language — light paper and ink,
+Instrument Serif + Geist, one ultramarine accent — via
+`src/layouts/Studio.astro` and `src/styles/studio.css`. It never loads the
+portfolio's `global.css`, so the two styles can evolve independently.
 
 To swap the résumé, replace `site/public/Resume.pdf`.
 

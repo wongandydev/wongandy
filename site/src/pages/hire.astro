@@ -1,8 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import { site, hireCode } from '../config';
-import { renderCode } from '../lib/code';
+import Studio from '../layouts/Studio.astro';
+import { site } from '../config';
 
 const { hire } = site;
 
@@ -11,92 +10,190 @@ const offerings = await Promise.all(
   services.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))
 );
 
-const metrics = (await getCollection('metrics')).sort((a, b) => a.data.order - b.data.order);
-
-const [before, after] = hire.headline.split('{accent}');
-const code = renderCode(hireCode);
-
 // mailto with a pre-filled project brief — no backend needed on a static host.
 const mailto =
   `mailto:${site.email}` +
   `?subject=${encodeURIComponent(hire.contact.subject)}` +
   `&body=${encodeURIComponent(hire.contact.brief)}`;
+
+const pad = (n: number) => String(n).padStart(2, '0');
+// Marquee track is duplicated so the CSS loop is seamless.
+const marquee = [...hire.clients, ...hire.clients, ...hire.clients];
 ---
 
-<Base title={hire.title} description={hire.description}>
-  <!-- Hero -->
-  <header class="hero" id="top">
-    <div class="wrap hero-grid">
+<Studio mailto={mailto}>
+  <!-- ─── Hero ─────────────────────────────────────────────────────────── -->
+  <section class="s-hero">
+    <div class="s-wrap s-hero-grid">
       <div>
-        <p class="eyebrow">{hire.eyebrow}</p>
-        <h1>{before}<span class="accent" set:html={hire.accent.replace(' ', '&nbsp;')} />{after}</h1>
-        <p class="lede" set:html={hire.lede}></p>
-        <p class="availability"><span class="dot" aria-hidden="true"></span>{hire.availability}</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href={mailto}>Start a project</a>
-          <a class="btn btn-ghost" href="#services">See services ↓</a>
+        <p class="s-eyebrow s-rise" style="--d:0">
+          <span class="s-live" aria-hidden="true"></span>{hire.availability}
+        </p>
+        <h1 class="s-display">
+          <span class="s-line"><span class="s-rise" style="--d:1">{hire.headline[0]}</span></span>
+          <span class="s-line"><em class="s-rise" style="--d:2">{hire.headline[1]}</em></span>
+        </h1>
+        <div class="s-hero-copy s-rise" style="--d:3">
+          <p class="s-lede" set:html={hire.lede}></p>
+          <div class="s-actions">
+            <a class="s-pill s-pill-accent s-pill-lg" href={mailto}>Start a project <span aria-hidden="true">→</span></a>
+            <a class="s-link" href="#services">Explore services</a>
+          </div>
+          <dl class="s-facts">
+            <div><dt>Experience</dt><dd>7 years shipping iOS</dd></div>
+            <div><dt>Scale</dt><dd>33M-member apps</dd></div>
+            <div><dt>Stack</dt><dd>Swift · SwiftUI · UIKit</dd></div>
+          </dl>
         </div>
       </div>
-      <div class="code-window" aria-label="Swift code listing the kinds of freelance engagement">
-        <div class="code-bar">
-          <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
-          <span class="filename">Engagement.swift</span>
-          <span class="spacer"></span>
-        </div>
-        <div class="code-body" set:html={code}></div>
-      </div>
-    </div>
-  </header>
 
-  <!-- Proof -->
-  <div class="metrics" aria-label="Track record">
-    <div class="wrap metrics-grid">
-      {metrics.map((m) => (
-        <div class="metric reveal">
-          <div class="val">{m.data.value}</div>
-          <div class="lbl">{m.data.label}</div>
-        </div>
-      ))}
-    </div>
-  </div>
+        <!-- Decorative device: a release dashboard, purely illustrative -->
+        <div class="s-device s-rise" style="--d:4" aria-hidden="true">
+          <div class="s-phone">
+            <div class="s-island"></div>
+            <div class="s-screen">
+              <div class="s-status"><span>9:41</span><span class="s-status-icons">●●● ▮</span></div>
+              <p class="s-app-kicker">Release</p>
+              <p class="s-app-title">Version 2.4</p>
+              <span class="s-app-badge">● Ready for Sale</span>
 
-  <!-- Services -->
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">services</p>
-        <h2>Ways to work together</h2>
-        <p>Four kinds of engagement, each scoped to what you actually need. Every one is quoted on its own. Send a brief to get numbers.</p>
-      </div>
-      <div class="service-grid">
-        {offerings.map(({ entry, Content }) => (
-          <article class="service-card reveal">
-            <span class="engagement">{entry.data.engagement}</span>
-            <h3>{entry.data.title}</h3>
-            <p class="ideal">{entry.data.idealFor}</p>
-            <div class="service-body"><Content /></div>
-            {entry.data.deliverables.length > 0 && (
-              <ul class="deliverables">
-                {entry.data.deliverables.map((d) => <li>{d}</li>)}
+              <div class="s-ring" style="--p:99.99">
+                <div class="s-ring-inner">
+                  <span class="s-ring-val">99.99<small>%</small></span>
+                  <span class="s-ring-lbl">crash-free</span>
+                </div>
+              </div>
+
+              <ul class="s-app-list">
+                <li><span>Onboarding redesign</span><i>✓</i></li>
+                <li><span>Offline sync</span><i>✓</i></li>
+                <li><span>Live Activities</span><i>✓</i></li>
+                <li><span>App Review</span><b>Approved</b></li>
               </ul>
-            )}
+            </div>
+          </div>
+          <div class="s-float s-float-a">
+            <span class="s-float-k">TestFlight</span>
+            <span class="s-float-v">Build 412 · ready to test</span>
+          </div>
+          <div class="s-float s-float-b">
+            <span class="s-float-k">CI pipeline</span>
+            <span class="s-float-v"><s>1h 48m</s> 48m</span>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Clients marquee ──────────────────────────────────────────────── -->
+  <section class="s-marquee" aria-label="Companies I’ve shipped for">
+    <p class="s-marquee-label">Shipped for</p>
+    <div class="s-marquee-viewport">
+      <ul class="s-marquee-track">
+        {marquee.map((c, i) => (
+          <li aria-hidden={i >= hire.clients.length ? 'true' : undefined}>{c}<span class="s-star">✦</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─── Services ─────────────────────────────────────────────────────── -->
+  <section class="s-section" id="services">
+    <div class="s-wrap">
+      <div class="s-head" data-reveal>
+        <p class="s-kicker"><span>01</span> Services</p>
+        <h2 class="s-h2">Four ways to <em>work together.</em></h2>
+        <p class="s-head-note">Every engagement is scoped to what you actually need and quoted on its own. No retainers you don’t use, no layers between you and the work.</p>
+      </div>
+
+      <div class="s-services">
+        {offerings.map(({ entry, Content }, i) => (
+          <article class="s-service" data-reveal>
+            <span class="s-service-num">{pad(i + 1)}</span>
+            <div class="s-service-main">
+              <h3>{entry.data.title}</h3>
+              <p class="s-service-ideal">{entry.data.idealFor}</p>
+              <div class="s-service-body"><Content /></div>
+            </div>
+            <ul class="s-service-list">
+              {entry.data.deliverables.map((d) => <li>{d}</li>)}
+            </ul>
+            <span class="s-tag">{entry.data.engagement}</span>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Process -->
-  <section id="process">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">process</p>
-        <h2>How an engagement runs</h2>
+  <!-- ─── Results (ink) ────────────────────────────────────────────────── -->
+  <section class="s-section s-ink" id="results">
+    <div class="s-wrap">
+      <div class="s-head" data-reveal>
+        <p class="s-kicker"><span>02</span> Results</p>
+        <h2 class="s-h2">Outcomes, <em>not output.</em></h2>
+        <p class="s-head-note">A few numbers from products I’ve shipped. The same habits come with every engagement.</p>
       </div>
-      <ol class="process">
+
+      <div class="s-results">
+        {hire.results.map((r) => (
+          <div class="s-result" data-reveal>
+            <span class="s-result-from">{'from' in r && <>from {r.from} →</>}</span>
+            <p class="s-result-val">{r.value}</p>
+            <p class="s-result-lbl">{r.label}</p>
+            <p class="s-result-where">{r.where}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Compare ──────────────────────────────────────────────────────── -->
+  <section class="s-section" id="why">
+    <div class="s-wrap">
+      <div class="s-head" data-reveal>
+        <p class="s-kicker"><span>03</span> Why me</p>
+        <h2 class="s-h2">A studio <em>of one.</em></h2>
+        <p class="s-head-note">Agencies add layers. Marketplaces add roulette. You get one senior engineer who has shipped at scale, accountable for every line.</p>
+      </div>
+
+      <div class="s-compare-scroll" data-reveal>
+        <table class="s-compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Criteria</span></th>
+              {hire.compare.columns.map((c, i) => (
+                <th scope="col" class={i === hire.compare.columns.length - 1 ? 's-me' : undefined}>{c}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {hire.compare.rows.map(([label, ...cells]) => (
+              <tr>
+                <th scope="row">{label}</th>
+                {cells.map((cell, i) => (
+                  <td class={i === cells.length - 1 ? 's-me' : undefined}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Process ──────────────────────────────────────────────────────── -->
+  <section class="s-section s-tint" id="process">
+    <div class="s-wrap">
+      <div class="s-head" data-reveal>
+        <p class="s-kicker"><span>04</span> Process</p>
+        <h2 class="s-h2">From first email <em>to the App Store.</em></h2>
+      </div>
+      <ol class="s-process">
         {hire.process.map((p, i) => (
-          <li class="reveal">
-            <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+          <li data-reveal style={`--i:${i}`}>
+            <div class="s-process-top">
+              <span class="s-process-num">{pad(i + 1)}</span>
+              <span class="s-process-when">{p.when}</span>
+            </div>
             <h3>{p.step}</h3>
             <p>{p.body}</p>
           </li>
@@ -105,17 +202,18 @@ const mailto =
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">faq</p>
-        <h2>Questions, answered</h2>
+  <!-- ─── FAQ ──────────────────────────────────────────────────────────── -->
+  <section class="s-section" id="faq">
+    <div class="s-wrap s-faq-grid">
+      <div class="s-faq-side" data-reveal>
+        <p class="s-kicker"><span>05</span> FAQ</p>
+        <h2 class="s-h2">Good <em>questions.</em></h2>
+        <p class="s-head-note">Something else on your mind? <a class="s-link" href={`mailto:${site.email}`}>Just ask.</a></p>
       </div>
-      <div class="faq">
+      <div class="s-faq">
         {hire.faq.map((f) => (
-          <details class="reveal">
-            <summary>{f.q}</summary>
+          <details data-reveal>
+            <summary>{f.q}<span class="s-plus" aria-hidden="true"></span></summary>
             <p>{f.a}</p>
           </details>
         ))}
@@ -123,17 +221,19 @@ const mailto =
     </div>
   </section>
 
-  <!-- Contact -->
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <p class="eyebrow">start a project</p>
-      <h2>{hire.contact.heading}</h2>
-      <p>{hire.contact.body}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={mailto}>Email a project brief</a>
-        <a class="btn btn-ghost" href="/#work">See past work</a>
+  <!-- ─── CTA ──────────────────────────────────────────────────────────── -->
+  <section class="s-cta-wrap" id="contact">
+    <div class="s-wrap">
+      <div class="s-cta" data-reveal>
+        <p class="s-eyebrow s-eyebrow-light"><span class="s-live" aria-hidden="true"></span>{hire.availability}</p>
+        <h2 class="s-cta-title">{hire.contact.heading[0]}<br /><em>{hire.contact.heading[1]}</em></h2>
+        <p class="s-cta-body">{hire.contact.body}</p>
+        <div class="s-actions">
+          <a class="s-pill s-pill-paper s-pill-lg" href={mailto}>Email a project brief <span aria-hidden="true">→</span></a>
+          <button class="s-pill s-pill-ghost s-pill-lg" type="button" data-copy={site.email}>Copy email address</button>
+        </div>
+        <p class="s-cta-note">{hire.contact.note}</p>
       </div>
-      <p class="email-line">{site.email} · {hire.contact.note}</p>
     </div>
   </section>
-</Base>
+</Studio>
