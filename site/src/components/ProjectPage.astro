@@ -11,6 +11,8 @@ const { project, number } = Astro.props;
 const { title, category, role, cover, coverAlt, links, note, tech } = project.data;
 const { Content } = await render(project);
 const titleId = `${project.id}-title`;
+// Square art fills the tile; anything else is shown whole.
+const square = cover && cover.width === cover.height;
 ---
 
 <article
@@ -24,7 +26,7 @@ const titleId = `${project.id}-title`;
 >
   <div class="bpage-media">
     {cover ? (
-      <div class="cover">
+      <div class={square ? 'cover' : 'cover cover-whole'}>
         <Image src={cover} alt={coverAlt || title} widths={[320, 640]} sizes="320px" />
       </div>
     ) : (
