@@ -8,6 +8,8 @@ interface Props {
 }
 const { title = site.title, description = site.description } = Astro.props;
 const year = new Date().getFullYear();
+// Trailing slash stripped so "/hire/" and "/hire" both match the nav entry.
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <!doctype html>
@@ -28,11 +30,13 @@ const year = new Date().getFullYear();
   <body>
     <nav class="nav">
       <div class="wrap nav-inner">
-        <a class="brand" href="#top"
+        <a class="brand" href="/"
           ><span class="dot" aria-hidden="true"></span>{site.brand}<span class="tld">{site.tld}</span></a
         >
         <div class="nav-links">
-          {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          {site.nav.map((item) => (
+            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+          ))}
           <a class="cta" href={`mailto:${site.email}`}>Get in touch</a>
         </div>
       </div>

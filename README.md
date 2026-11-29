@@ -34,10 +34,12 @@ and the section fills itself in, no code changes:
 | `src/content/writing/*.md`    | writing / "elsewhere" links |
 | `src/content/skills/*.json`   | the toolchain groups        |
 | `src/content/metrics/*.json`  | the headline career metrics |
+| `src/content/services/*.md`   | the offerings on `/hire`    |
 
 Schemas — and what each frontmatter field does — are documented inline in
 `site/src/content.config.ts`. One-off copy (hero, contact, nav, the animated
-Swift snippet) lives in `site/src/config.ts`.
+Swift snippet, and the `/hire` page's hero, process, FAQ and brief template)
+lives in `site/src/config.ts`.
 
 To swap the résumé, replace `site/public/Resume.pdf`.
 

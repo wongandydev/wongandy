@@ -150,6 +150,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
       <p>{site.contact.body}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="btn btn-ghost" href="/hire">Freelance services →</a>
         <a class="btn btn-ghost" href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
       <p class="email-line">{site.contact.note}</p>

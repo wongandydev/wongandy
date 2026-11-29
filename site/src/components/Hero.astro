@@ -1,24 +1,9 @@
 ---
 import { site, heroCode } from '../config';
-
-const TOKCLASS: Record<string, string> = {
-  kw: 'tok-kw', type: 'tok-type', prop: 'tok-prop',
-  str: 'tok-str', num: 'tok-num', com: 'tok-com', fn: 'tok-fn', pl: '',
-};
-
-const esc = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+import { renderCode } from '../lib/code';
 
 // Server-rendered full snippet — the no-JS / reduced-motion fallback.
-const fullCode = heroCode
-  .map((line, i) => {
-    const ln = `<span class="ln">${i + 1}</span>`;
-    const toks = line
-      .map(([t, txt]) => `<span class="${TOKCLASS[t] ?? ''}">${esc(txt)}</span>`)
-      .join('');
-    return ln + toks;
-  })
-  .join('\n');
+const fullCode = renderCode(heroCode);
 
 const [before, after] = site.hero.headline.split('{accent}');
 ---

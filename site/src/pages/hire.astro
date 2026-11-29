@@ -1,0 +1,139 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site, hireCode } from '../config';
+import { renderCode } from '../lib/code';
+
+const { hire } = site;
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const offerings = await Promise.all(
+  services.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))
+);
+
+const metrics = (await getCollection('metrics')).sort((a, b) => a.data.order - b.data.order);
+
+const [before, after] = hire.headline.split('{accent}');
+const code = renderCode(hireCode);
+
+// mailto with a pre-filled project brief — no backend needed on a static host.
+const mailto =
+  `mailto:${site.email}` +
+  `?subject=${encodeURIComponent(hire.contact.subject)}` +
+  `&body=${encodeURIComponent(hire.contact.brief)}`;
+---
+
+<Base title={hire.title} description={hire.description}>
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">{hire.eyebrow}</p>
+        <h1>{before}<span class="accent" set:html={hire.accent.replace(' ', '&nbsp;')} />{after}</h1>
+        <p class="lede" set:html={hire.lede}></p>
+        <p class="availability"><span class="dot" aria-hidden="true"></span>{hire.availability}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={mailto}>Start a project</a>
+          <a class="btn btn-ghost" href="#services">See services ↓</a>
+        </div>
+      </div>
+      <div class="code-window" aria-label="Swift code listing the kinds of freelance engagement">
+        <div class="code-bar">
+          <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+          <span class="filename">Engagement.swift</span>
+          <span class="spacer"></span>
+        </div>
+        <div class="code-body" set:html={code}></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Proof -->
+  <div class="metrics" aria-label="Track record">
+    <div class="wrap metrics-grid">
+      {metrics.map((m) => (
+        <div class="metric reveal">
+          <div class="val">{m.data.value}</div>
+          <div class="lbl">{m.data.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">services</p>
+        <h2>Ways to work together</h2>
+        <p>Four kinds of engagement, each scoped to what you actually need. Every one is quoted on its own. Send a brief to get numbers.</p>
+      </div>
+      <div class="service-grid">
+        {offerings.map(({ entry, Content }) => (
+          <article class="service-card reveal">
+            <span class="engagement">{entry.data.engagement}</span>
+            <h3>{entry.data.title}</h3>
+            <p class="ideal">{entry.data.idealFor}</p>
+            <div class="service-body"><Content /></div>
+            {entry.data.deliverables.length > 0 && (
+              <ul class="deliverables">
+                {entry.data.deliverables.map((d) => <li>{d}</li>)}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">process</p>
+        <h2>How an engagement runs</h2>
+      </div>
+      <ol class="process">
+        {hire.process.map((p, i) => (
+          <li class="reveal">
+            <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.step}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">faq</p>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq">
+        {hire.faq.map((f) => (
+          <details class="reveal">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">start a project</p>
+      <h2>{hire.contact.heading}</h2>
+      <p>{hire.contact.body}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={mailto}>Email a project brief</a>
+        <a class="btn btn-ghost" href="/#work">See past work</a>
+      </div>
+      <p class="email-line">{site.email} · {hire.contact.note}</p>
+    </div>
+  </section>
+</Base>

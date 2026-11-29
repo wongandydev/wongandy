@@ -56,7 +56,7 @@ img{max-width:100%;height:auto;display:block}
 .brand .tld{color:var(--faint)}
 .nav-links{display:flex;gap:26px;align-items:center;font-family:var(--mono);font-size:13.5px}
 .nav-links a{color:var(--muted)}
-.nav-links a:hover{color:var(--text);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text);text-decoration:none}
 .nav-links a.cta{
   color:#fff;background:var(--swift);
   padding:8px 16px;border-radius:8px;font-weight:600;
@@ -259,6 +259,54 @@ h2{
 .contact p{color:var(--muted);max-width:46ch;margin:16px auto 0}
 .contact .hero-actions{justify-content:center}
 .email-line{font-family:var(--mono);font-size:14px;color:var(--faint);margin-top:26px}
+
+/* ---------- Hire: availability ---------- */
+.availability{
+  display:inline-flex;align-items:center;gap:10px;margin-top:22px;
+  font-family:var(--mono);font-size:13px;color:var(--mint);
+  border:1px solid rgba(158,241,195,.3);background:rgba(158,241,195,.05);
+  border-radius:99px;padding:5px 14px;
+}
+.availability .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px rgba(158,241,195,.6)}
+
+/* ---------- Hire: services ---------- */
+.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.service-grid{grid-template-columns:1fr}}
+.service-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 30px;display:flex;flex-direction:column;gap:10px;
+  transition:border-color .2s ease;
+}
+.service-card:hover{border-color:var(--line-strong)}
+.service-card .engagement{font-family:var(--mono);font-size:12.5px;color:var(--num)}
+.service-card h3{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.01em}
+.service-card .ideal{color:var(--kw);font-family:var(--mono);font-size:13px}
+.service-body p{color:var(--muted);font-size:15px}
+.deliverables{list-style:none;margin-top:6px;border-top:1px solid var(--line);padding-top:14px}
+.deliverables li{color:var(--muted);font-size:14.5px;padding-left:24px;position:relative;margin-bottom:8px}
+.deliverables li::before{content:"+";position:absolute;left:0;color:var(--mint);font-family:var(--mono);font-weight:600}
+
+/* ---------- Hire: process ---------- */
+.process{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:880px){.process{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.process{grid-template-columns:1fr}}
+.process li{border-top:1px solid var(--line-strong);padding-top:18px}
+.process .step-num{font-family:var(--mono);font-size:13px;color:var(--type)}
+.process h3{font-family:var(--display);font-size:19px;font-weight:600;margin:6px 0 8px}
+.process p{color:var(--muted);font-size:14.5px}
+
+/* ---------- Hire: FAQ ---------- */
+.faq{max-width:760px}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{
+  cursor:pointer;list-style:none;font-family:var(--display);font-weight:600;font-size:18px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--faint);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--type)}
+.faq details p{color:var(--muted);margin-top:10px;max-width:64ch}
 
 /* ---------- Footer ---------- */
 footer{border-top:1px solid var(--line);padding:30px 0;font-family:var(--mono);font-size:12.5px;color:var(--faint)}
