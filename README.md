@@ -18,7 +18,9 @@ site/
     ├── content/       # the file-based content layer (see below)
     ├── components/    # Astro components
     ├── layouts/       # Base.astro
-    ├── pages/         # index.astro
+    ├── lib/           # shared project sorting and date formatting
+    ├── pages/         # index.astro, projects.astro
+    ├── scripts/       # browser code for the binder
     └── styles/        # global.css
 ```
 
@@ -30,7 +32,7 @@ and the section fills itself in, no code changes:
 | Directory                     | Drives                      |
 | :---------------------------- | :-------------------------- |
 | `src/content/experience/*.md` | the work timeline           |
-| `src/content/projects/*.md`   | the portfolio grid          |
+| `src/content/projects/*.md`   | the binder at `/projects/`  |
 | `src/content/writing/*.md`    | writing / "elsewhere" links |
 | `src/content/skills/*.json`   | the toolchain groups        |
 | `src/content/metrics/*.json`  | the headline career metrics |

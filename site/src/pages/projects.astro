@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectBinder from '../components/ProjectBinder.astro';
+import { getProjects, startYear } from '../lib/projects';
+import { site } from '../config';
+
+const projects = await getProjects();
+const since = startYear(projects[projects.length - 1]);
+---
+
+<Base
+  title={`Projects — ${site.name}`}
+  description={`A timeline of the apps and products ${site.name} has built since ${since}.`}
+>
+  <main class="binder-section">
+    <div class="wrap">
+      <header class="binder-head">
+        <p class="eyebrow">projects</p>
+        <h1>The project binder</h1>
+        <p>
+          {projects.length} projects since {since}, newest first. Flip through them, or jump to a year.
+        </p>
+      </header>
+
+      <ProjectBinder projects={projects} />
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,75 @@
+---
+/**
+ * The flip-book. Without JavaScript it is a plain vertical timeline; the script
+ * stacks the pages into one binder and turns between them.
+ */
+import '../styles/binder.css';
+import ProjectPage from './ProjectPage.astro';
+import { startYear, type Project } from '../lib/projects';
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+
+// Projects arrive newest first, so each year is a contiguous run.
+const years = [...new Set(projects.map(startYear))].map((year) => ({
+  year,
+  items: projects.filter((p) => startYear(p) === year),
+}));
+---
+
+<div class="binder" data-binder>
+  <nav class="binder-tabs" aria-label="Jump to a year" data-tabs>
+    <a href="#contents" data-goto data-tab="">index</a>
+    {years.map(({ year, items }) => (
+      <a href={`#${items[0].id}`} data-goto data-tab={year}>{year}</a>
+    ))}
+  </nav>
+
+  <div class="binder-pages" data-pages>
+    <section
+      class="bpage bpage-index"
+      id="contents"
+      data-page
+      data-year=""
+      data-label="Contents"
+      aria-labelledby="contents-title"
+      tabindex="-1"
+    >
+      <h2 id="contents-title">Contents</h2>
+      <ol class="toc">
+        {years.map(({ year, items }) => (
+          <li>
+            <span class="toc-year">{year}</span>
+            <ul>
+              {items.map((p) => (
+                <li class={`cat-${p.data.category}`}><a href={`#${p.id}`} data-goto>{p.data.title}</a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {projects.map((project, i) => <ProjectPage project={project} number={i + 1} />)}
+    <span class="binder-rings" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+
+  <div class="binder-controls" data-controls hidden>
+    <button type="button" class="btn btn-ghost" data-prev>
+      <span aria-hidden="true">←</span> Back
+    </button>
+    <p class="binder-counter" aria-hidden="true" data-counter></p>
+    <button type="button" class="btn btn-ghost" data-next>
+      Turn page <span aria-hidden="true">→</span>
+    </button>
+    <p class="binder-hint">arrow keys or swipe to flip</p>
+    <p class="sr-only" aria-live="polite" data-announce></p>
+  </div>
+</div>
+
+<script>
+  import { initBinder } from '../scripts/binder';
+  document.querySelectorAll<HTMLElement>('[data-binder]').forEach(initBinder);
+</script>

@@ -1,0 +1,67 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { categoryLabel, formatDateRange, startYear, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  number: number;
+}
+const { project, number } = Astro.props;
+const { title, category, role, cover, coverAlt, links, note, tech } = project.data;
+const { Content } = await render(project);
+const titleId = `${project.id}-title`;
+---
+
+<article
+  class={`bpage cat-${category}`}
+  id={project.id}
+  data-page
+  data-year={startYear(project)}
+  data-label={`${title}, ${startYear(project)}`}
+  aria-labelledby={titleId}
+  tabindex="-1"
+>
+  <div class="bpage-media">
+    {cover ? (
+      <div class="cover">
+        <Image src={cover} alt={coverAlt || title} widths={[320, 640]} sizes="320px" />
+      </div>
+    ) : (
+      <div class="cover cover-type" aria-hidden="true">
+        <span>{title}</span>
+      </div>
+    )}
+  </div>
+
+  <div class="bpage-info">
+    <p class="bpage-date">{formatDateRange(project)}</p>
+    <h2 id={titleId}>{title}</h2>
+    <p class="bpage-role">{role ?? categoryLabel[category]}</p>
+    <div class="bpage-body"><Content /></div>
+
+    {tech.length > 0 && (
+      <ul class="chips" aria-label="Built with">
+        {tech.map((t) => <li class="chip">{t}</li>)}
+      </ul>
+    )}
+
+    {links.length > 0 && (
+      <div class="bpage-links">
+        {links.map((link, i) => (
+          <a
+            class={i === 0 ? 'btn btn-primary' : 'btn btn-ghost'}
+            href={link.url}
+            {...(link.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            {link.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    )}
+
+    {note && <p class="bpage-note">{note}</p>}
+  </div>
+
+  <span class="bpage-num" aria-hidden="true">{String(number).padStart(2, '0')}</span>
+</article>

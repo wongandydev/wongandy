@@ -9,7 +9,7 @@ import { z } from 'astro/zod';
  * file in, and the corresponding section fills itself in. No code changes.
  *
  *   src/content/experience/*.md   → the "version history" work timeline
- *   src/content/projects/*.md     → the portfolio grid
+ *   src/content/projects/*.md     → the project binder at /projects/
  *   src/content/writing/*.md      → writing / around-the-internet links
  *   src/content/skills/*.json     → the toolchain groups
  *   src/content/metrics/*.json    → the headline career metrics
@@ -36,19 +36,38 @@ const experience = defineCollection({
 });
 
 // ── Projects ──────────────────────────────────────────────────────────────
-// One file per project. Body is the description.
+// One file per project = one page in the binder at /projects/. Body is the
+// description (Markdown). Pages are ordered by `start`, newest first.
+
+// Quote these in frontmatter: an unquoted 2017 parses as a number.
+const yearMonth = z
+  .string()
+  .regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'Use "YYYY" or "YYYY-MM", in quotes');
+
+// An outbound link. `url` is absolute, or a path on this site.
+const projectLink = z.object({
+  label: z.string(),
+  url: z.string().regex(/^(https?:\/\/|\/)/, 'Use an http(s) URL or a /path'),
+});
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      cover: image(),
+      start: yearMonth,
+      // Omit for a one-off date; 'present' for ongoing work.
+      end: z.union([yearMonth, z.literal('present')]).optional(),
+      category: z.enum(['work', 'client', 'personal']).default('personal'),
+      role: z.string().optional(),
+      // Without a cover, the page draws a typographic one from the title.
+      cover: image().optional(),
       coverAlt: z.string().default(''),
-      link: z.string().url().optional(),
-      // "client" work vs "personal" projects — groups the portfolio page.
-      category: z.enum(['client', 'personal']).default('personal'),
+      // The first link is the primary button.
+      links: z.array(projectLink).default([]),
+      // Small caveat under the links, e.g. "No longer on the App Store."
+      note: z.string().optional(),
       tech: z.array(z.string()).default([]),
-      order: z.number().default(0),
     }),
 });
 

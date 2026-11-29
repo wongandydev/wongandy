@@ -63,7 +63,10 @@ img{max-width:100%;height:auto;display:block}
   transition:transform .15s ease, box-shadow .15s ease;
 }
 .nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(240,81,56,.35)}
-@media(max-width:680px){.nav-links a:not(.cta){display:none}}
+.nav-links a[aria-current]{color:var(--text)}
+@media(max-width:680px){.nav-links a:not(.cta):not([href="/projects/"]){display:none}}
+@media(max-width:480px){.brand .tld{display:none}.nav-links{gap:16px;font-size:12.5px}.nav-links a{white-space:nowrap}.nav-links a.cta{padding:7px 12px}}
+@media(max-width:350px){.nav-links a:not(.cta){display:none}}
 
 /* ---------- Hero ---------- */
 .hero{padding:88px 0 72px;position:relative;overflow:hidden}
@@ -182,35 +185,27 @@ h2{
 /* Inline `code` in a bullet = a metric delta */
 .release-body code{font-family:var(--mono);font-size:.92em;color:var(--num)}
 
-/* ---------- Work / projects ---------- */
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:880px){.work-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.work-grid{grid-template-columns:1fr}}
-.work-card{
-  display:flex;flex-direction:column;
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;color:var(--text);
-  transition:border-color .2s ease, transform .2s ease;
+/* ---------- Projects: the closed binder on the home page ---------- */
+.teaser{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;
+  position:relative;padding:40px 40px 40px 64px;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:6px var(--radius) var(--radius) 6px;
+  /* Page edges peeking out behind the cover */
+  box-shadow:6px 6px 0 -1px #191C23, 6px 6px 0 0 var(--line-strong), 12px 12px 0 -1px #171A20, 12px 12px 0 0 var(--line);
 }
-.work-card:hover{text-decoration:none;border-color:var(--line-strong);transform:translateY(-3px)}
-.work-card .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--raised);border-bottom:1px solid var(--line)}
-.work-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-.work-card:hover .thumb img{transform:scale(1.04)}
-.work-card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.work-card .name{font-family:var(--display);font-weight:600;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.work-card .name .arrow{color:var(--faint);font-family:var(--mono);transition:transform .2s ease,color .2s ease}
-.work-card:hover .name .arrow{transform:translate(3px,-3px);color:var(--type)}
-.work-card p{color:var(--muted);font-size:14.5px;margin:0}
-.work-card .chips{margin-top:auto;padding-top:4px}
-.work-cat{
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--faint);margin-bottom:4px;
+.teaser::before{
+  content:"";position:absolute;left:20px;top:0;bottom:0;width:16px;
+  background:radial-gradient(circle at 50% 50%, var(--bg) 0 6px, var(--line-strong) 6.5px 7.5px, transparent 8px) center / 16px 33.33% repeat-y;
 }
-.work-group + .work-group{margin-top:40px}
-.work-group > h3{
-  font-family:var(--mono);font-size:13px;color:var(--comment);margin-bottom:18px;font-weight:500;
-}
-.work-group > h3::before{content:"// "}
+.teaser-range{font-family:var(--mono);font-size:13px;color:var(--num)}
+.teaser h3{font-family:var(--display);font-size:26px;line-height:1.2;margin:8px 0 22px}
+.teaser-list{list-style:none}
+.teaser-list li{border-top:1px solid var(--line)}
+.teaser-list li:last-child{border-bottom:1px solid var(--line)}
+.teaser-list a{display:flex;gap:18px;padding:11px 2px;color:var(--text)}
+.teaser-list a:hover{text-decoration:none;color:var(--type)}
+.teaser-list .year{font-family:var(--mono);font-size:13px;color:var(--faint);align-self:center}
+@media(max-width:760px){.teaser{grid-template-columns:1fr;gap:28px;padding:30px 20px 30px 46px}.teaser::before{left:10px}}
 
 /* ---------- Skills ---------- */
 .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}

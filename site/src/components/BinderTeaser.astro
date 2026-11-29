@@ -1,0 +1,33 @@
+---
+// The home page's way into the project binder: the latest few pages.
+import { getProjects, startYear } from '../lib/projects';
+
+const SHOWN = 5;
+const projects = await getProjects();
+const since = startYear(projects[projects.length - 1]);
+---
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">projects</p>
+      <h2>The project binder</h2>
+      <p>Everything I’ve built, on a timeline you can flip through.</p>
+    </div>
+
+    <div class="teaser reveal">
+      <div>
+        <p class="teaser-range">{since} — today</p>
+        <h3>{projects.length} projects, one page each</h3>
+        <a class="btn btn-primary" href="/projects/">Open the binder <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="teaser-list" aria-label="Latest projects">
+        {projects.slice(0, SHOWN).map((p) => (
+          <li>
+            <a href={`/projects/#${p.id}`}><span class="year">{startYear(p)}</span>{p.data.title}</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

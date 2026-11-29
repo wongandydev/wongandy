@@ -1,0 +1,130 @@
+/* The project binder (/projects/). Tokens come from global.css. */
+
+.binder-section{padding:56px 0 96px}
+.binder-section h1{font-size:clamp(34px,5vw,52px);margin:14px 0 12px}
+.binder-head{margin-bottom:34px}
+.binder-head > p:last-child{color:var(--muted);max-width:58ch}
+
+.binder{--spine:64px;scroll-margin-top:84px}
+.cat-work{--cat:var(--type)}
+.cat-client{--cat:var(--kw)}
+.cat-personal{--cat:var(--mint)}
+
+/* ---------- Divider tabs: one per year ---------- */
+.binder-tabs{
+  display:flex;gap:4px;overflow-x:auto;position:relative;
+  padding:0 18px 0 var(--spine,64px);
+  scrollbar-width:none;
+}
+.binder-tabs::-webkit-scrollbar{display:none}
+.binder-tabs a{
+  flex:none;font-family:var(--mono);font-size:12.5px;color:var(--faint);
+  background:#191C23;border:1px solid var(--line);border-bottom:none;
+  border-radius:9px 9px 0 0;padding:8px 14px 7px;margin-top:4px;
+  transition:color .15s ease,background .15s ease;
+}
+.binder-tabs a:hover{color:var(--text);text-decoration:none}
+.binder-tabs a:focus-visible{outline-offset:-3px}
+.binder-tabs a[aria-current]{color:var(--text);background:var(--surface);border-color:var(--line-strong);padding-top:12px;margin-top:0}
+
+/* ---------- Pages ---------- */
+.bpage{
+  position:relative;
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:44px;align-items:center;
+  min-height:580px;
+  padding:44px 44px 56px var(--spine);
+  background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:6px var(--radius) var(--radius) 6px;
+  box-shadow:0 24px 50px rgba(0,0,0,.35);
+  scroll-margin-top:84px;
+}
+/* Punched holes down the spine */
+.bpage::before{
+  content:"";position:absolute;left:20px;top:0;bottom:0;width:16px;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 50%, var(--bg) 0 6px, var(--line-strong) 6.5px 7.5px, transparent 8px)
+    center / 16px 33.33% repeat-y;
+}
+.bpage:focus{outline:none}
+.bpage:focus-visible{outline:2px solid var(--type);outline-offset:3px}
+
+/* Unstacked (no JavaScript): a timeline you scroll. */
+.binder:not(.is-flip) .bpage{margin-bottom:22px}
+
+/* Stacked: every page shares one grid cell, so the binder keeps one height. */
+.is-flip .binder-pages{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  position:relative;perspective:2400px;touch-action:pan-y pinch-zoom;
+}
+.is-flip .bpage{grid-area:1/1;visibility:hidden}
+.is-flip .bpage.is-current,
+.is-flip .bpage.is-beneath{visibility:visible;z-index:1}
+.is-flip .bpage.is-turning{
+  visibility:visible;z-index:2;
+  transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+/* Metal rings, lined up with the holes; they sit above the turning page */
+.binder-rings{display:none}
+.is-flip .binder-rings{display:block;position:absolute;z-index:3;inset:0 auto 0 -10px;width:42px;pointer-events:none}
+.binder-rings i{
+  position:absolute;left:0;right:0;height:11px;margin-top:-5.5px;border-radius:99px;
+  background:linear-gradient(180deg,#5B6272,#E9ECF2 38%,#8B93A5 62%,#353A46);
+  box-shadow:0 4px 8px rgba(0,0,0,.5);
+}
+.binder-rings i:nth-child(1){top:16.67%}
+.binder-rings i:nth-child(2){top:50%}
+.binder-rings i:nth-child(3){top:83.33%}
+
+/* ---------- Page contents ---------- */
+.bpage-media{display:flex;justify-content:center;align-items:center;min-width:0}
+.cover{
+  width:min(100%,320px);aspect-ratio:1;overflow:hidden;
+  border-radius:22%;border:1px solid var(--line-strong);background:var(--raised);
+  box-shadow:0 24px 50px rgba(0,0,0,.4);
+}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover-type{
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;
+  background:
+    radial-gradient(120% 90% at 80% 10%, color-mix(in srgb, var(--cat) 26%, transparent), transparent 60%),
+    var(--raised);
+}
+.cover-type span{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.15;letter-spacing:-.015em;overflow-wrap:anywhere}
+
+.bpage-info{min-width:0}
+.bpage-date{font-family:var(--mono);font-size:13px;color:var(--cat)}
+.bpage-info h2{margin-top:6px;font-size:clamp(26px,3.2vw,34px);line-height:1.15}
+.bpage-role{font-family:var(--mono);font-size:13px;color:var(--faint);margin-top:6px}
+.bpage-body{color:var(--muted);margin-top:18px}
+.bpage-body p + p{margin-top:12px}
+.bpage-info .chips{list-style:none;margin-top:22px}
+.bpage-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.bpage-note{font-family:var(--mono);font-size:12.5px;color:var(--faint);margin-top:16px}
+.bpage-num{position:absolute;right:20px;bottom:14px;font-family:var(--mono);font-size:12px;color:var(--faint)}
+
+/* ---------- Contents page ---------- */
+.bpage-index{display:block}
+.toc{list-style:none;margin-top:24px;columns:3 190px;column-gap:36px}
+.toc > li{break-inside:avoid;margin-bottom:20px}
+.toc-year{display:block;font-family:var(--mono);font-size:12.5px;color:var(--num);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:6px}
+.toc ul{list-style:none}
+.toc ul li{display:flex;align-items:baseline;gap:10px;padding:2px 0}
+.toc ul li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--cat);transform:translateY(-2px)}
+.toc a{color:var(--text)}
+
+/* ---------- Controls ---------- */
+.binder-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;margin-top:26px}
+.binder-controls[hidden]{display:none}
+.binder-controls button{background:transparent;cursor:pointer}
+.binder-controls button[aria-disabled="true"]{opacity:.35;cursor:default;transform:none;border-color:var(--line-strong)}
+.binder-counter{font-family:var(--mono);font-size:13.5px;color:var(--muted);min-width:7ch;text-align:center}
+.binder-hint{flex-basis:100%;text-align:center;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(max-width:760px){
+  .binder{--spine:46px}
+  .bpage{grid-template-columns:minmax(0,1fr);gap:28px;align-content:start;padding:30px 20px 48px var(--spine)}
+  .bpage::before{left:10px}
+  .is-flip .binder-rings{left:-8px;width:30px}
+  .cover{width:min(100%,220px)}
+}

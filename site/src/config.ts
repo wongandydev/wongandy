@@ -41,10 +41,11 @@ export const site = {
   },
 
   nav: [
-    { label: 'experience', href: '#experience' },
-    { label: 'work', href: '#work' },
-    { label: 'skills', href: '#skills' },
-    { label: 'elsewhere', href: '#elsewhere' },
+    // Root-relative, so they work from /projects/ too.
+    { label: 'experience', href: '/#experience' },
+    { label: 'projects', href: '/projects/' },
+    { label: 'skills', href: '/#skills' },
+    { label: 'elsewhere', href: '/#elsewhere' },
     { label: 'resume', href: '/Resume.pdf' },
   ],
 } as const;
