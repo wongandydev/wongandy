@@ -71,5 +71,10 @@ const years = [...new Set(projects.map(startYear))].map((year) => ({
 
 <script>
   import { initBinder } from '../scripts/binder';
-  document.querySelectorAll<HTMLElement>('[data-binder]').forEach(initBinder);
+  import { initDemos } from '../scripts/demo';
+
+  for (const binder of document.querySelectorAll<HTMLElement>('[data-binder]')) {
+    const demos = initDemos(binder);
+    initBinder(binder, { onLeave: demos.stopWithin });
+  }
 </script>

@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -35,6 +35,8 @@ const experience = defineCollection({
   }),
 });
 
+type ImageFunction = SchemaContext['image'];
+
 // ── Projects ──────────────────────────────────────────────────────────────
 // One file per project = one page in the binder at /projects/. Body is the
 // description (Markdown). Pages are ordered by `start`, newest first.
@@ -49,6 +51,30 @@ const projectLink = z.object({
   label: z.string(),
   url: z.string().regex(/^(https?:\/\/|\/)/, 'Use an http(s) URL or a /path'),
 });
+
+// A project's optional demo, run in a frame on its page. Pick one `kind`.
+const assetUrl = z.string().regex(/^(https:\/\/|\/)/, 'Use an https URL or a /path');
+const demoOptions = {
+  // Button text.
+  label: z.string().optional(),
+  // Shape of the frame the demo runs in.
+  frame: z.enum(['phone', 'wide']).default('phone'),
+};
+const projectDemo = (image: ImageFunction) =>
+  z.discriminatedUnion('kind', [
+    // Screenshots or GIF recordings kept in src/assets/.
+    z.object({
+      kind: z.literal('screens'),
+      screens: z.array(z.object({ src: image(), alt: z.string() })).min(1),
+      ...demoOptions,
+    }),
+    // A video file: put it in public/demos/ and give the /demos/… path.
+    z.object({ kind: z.literal('video'), src: assetUrl, poster: assetUrl.optional(), ...demoOptions }),
+    // An iframe: an in-browser simulator, a hosted web build, a video player.
+    z.object({ kind: z.literal('embed'), src: assetUrl, ...demoOptions }),
+    // An emulation written for this site, in src/demos/<module>.ts.
+    z.object({ kind: z.literal('app'), module: z.string(), ...demoOptions }),
+  ]);
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/projects' }),
@@ -68,6 +94,7 @@ const projects = defineCollection({
       // Small caveat under the links, e.g. "No longer on the App Store."
       note: z.string().optional(),
       tech: z.array(z.string()).default([]),
+      demo: projectDemo(image).optional(),
     }),
 });
 

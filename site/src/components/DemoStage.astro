@@ -1,0 +1,72 @@
+---
+// The media side of a project page that has a demo: the cover (passed as the
+// slot) until the visitor runs it, then the demo inside a device frame.
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { title } = project.data;
+const demo = project.data.demo!;
+
+if (demo.kind === 'app') {
+  // Fail the build rather than ship a button that does nothing.
+  const available = Object.keys(import.meta.glob(['../demos/*.ts', '!../demos/_*.ts']));
+  if (!available.includes(`../demos/${demo.module}.ts`)) {
+    throw new Error(`Project "${project.id}": no demo module at src/demos/${demo.module}.ts`);
+  }
+}
+
+const defaultLabel = { screens: 'View screens', video: 'Watch video', embed: 'Run demo', app: 'Run demo' };
+const runLabel = demo.label ?? defaultLabel[demo.kind];
+// Screens set their own shape; everything else takes the frame's.
+const first = demo.kind === 'screens' ? demo.screens[0].src : undefined;
+---
+
+<div class="stage" data-stage data-frame={demo.frame} data-module={demo.kind === 'app' ? demo.module : undefined}>
+  <div class="stage-idle" data-stage-idle><slot /></div>
+  <div
+    class="stage-live"
+    data-stage-live
+    style={first && `--screen:${first.width}/${first.height}`}
+    hidden
+  >
+  </div>
+
+  {/* Inert until cloned, so nothing inside is fetched early. */}
+  <template>
+    {demo.kind === 'screens' && (
+      <div class="stage-screens" tabindex="0" role="region" aria-label={`${title} screens`}>
+        {/* The original file, so GIF recordings stay animated. */}
+        {demo.screens.map(({ src, alt }) => <img src={src.src} width={src.width} height={src.height} alt={alt} />)}
+      </div>
+    )}
+    {demo.kind === 'video' && (
+      <video src={demo.src} poster={demo.poster} aria-label={`${title} demo video`} controls playsinline preload="metadata" />
+    )}
+    {demo.kind === 'embed' && (
+      <iframe
+        src={demo.src}
+        title={`${title} demo`}
+        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation"
+        referrerpolicy="strict-origin-when-cross-origin"
+      />
+    )}
+  </template>
+
+  <button
+    type="button"
+    class="btn btn-ghost stage-toggle"
+    data-stage-toggle
+    data-run-label={`▶ ${runLabel}`}
+    data-stop-label="✕ Close demo"
+    hidden
+  >▶ {runLabel}</button>
+
+  <noscript>
+    {demo.kind === 'screens' && demo.screens.map(({ src, alt }) => <a href={src.src}>{alt}</a>)}
+    {(demo.kind === 'video' || demo.kind === 'embed') && <a href={demo.src}>{runLabel}</a>}
+  </noscript>
+</div>

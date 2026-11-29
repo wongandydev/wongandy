@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
+import DemoStage from './DemoStage.astro';
 import { categoryLabel, formatDateRange, startYear, type Project } from '../lib/projects';
 
 interface Props {
@@ -8,11 +9,13 @@ interface Props {
   number: number;
 }
 const { project, number } = Astro.props;
-const { title, category, role, cover, coverAlt, links, note, tech } = project.data;
+const { title, category, role, cover, coverAlt, links, note, tech, demo } = project.data;
 const { Content } = await render(project);
 const titleId = `${project.id}-title`;
 // Square art fills the tile; anything else is shown whole.
 const square = cover && cover.width === cover.height;
+// With a demo, the cover is what shows until it runs.
+const Media = demo ? DemoStage : Fragment;
 ---
 
 <article
@@ -25,15 +28,17 @@ const square = cover && cover.width === cover.height;
   tabindex="-1"
 >
   <div class="bpage-media">
-    {cover ? (
-      <div class={square ? 'cover' : 'cover cover-whole'}>
-        <Image src={cover} alt={coverAlt || title} widths={[320, 640]} sizes="320px" />
-      </div>
-    ) : (
-      <div class="cover cover-type" aria-hidden="true">
-        <span>{title}</span>
-      </div>
-    )}
+    <Media project={project}>
+      {cover ? (
+        <div class={square ? 'cover' : 'cover cover-whole'}>
+          <Image src={cover} alt={coverAlt || title} widths={[320, 640]} sizes="320px" />
+        </div>
+      ) : (
+        <div class="cover cover-type" aria-hidden="true">
+          <span>{title}</span>
+        </div>
+      )}
+    </Media>
   </div>
 
   <div class="bpage-info">

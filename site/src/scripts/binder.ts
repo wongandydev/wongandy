@@ -10,7 +10,12 @@ const SWIPE_PX = 50;
 const FLAT: Keyframe = { transform: 'rotateY(0deg)', filter: 'brightness(1)' };
 const LIFTED: Keyframe = { transform: 'rotateY(-100deg)', filter: 'brightness(.5)' };
 
-export function initBinder(root: HTMLElement) {
+interface Options {
+  /** Called as a page is turned away. */
+  onLeave?: (page: HTMLElement) => void;
+}
+
+export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
   const stack = root.querySelector<HTMLElement>('[data-pages]')!;
   const pages = Array.from(stack.querySelectorAll<HTMLElement>(':scope > [data-page]'));
   const tabBar = root.querySelector<HTMLElement>('[data-tabs]')!;
@@ -70,6 +75,7 @@ export function initBinder(root: HTMLElement) {
     const forward = target > current;
     const hadFocus = from.contains(document.activeElement);
 
+    onLeave?.(from);
     current = target;
     update();
     history.replaceState(null, '', current ? `#${to.id}` : location.pathname + location.search);
@@ -118,7 +124,7 @@ export function initBinder(root: HTMLElement) {
   document.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     // Leave the arrows to anything that uses them itself.
-    if ((event.target as Element).closest('input, textarea, select, video, [contenteditable]')) return;
+    if ((event.target as Element).closest('input, textarea, select, video, [contenteditable], [data-stage-live]')) return;
     if (event.key === 'ArrowRight') goTo(current + 1);
     else if (event.key === 'ArrowLeft') goTo(current - 1);
     else return;
@@ -127,7 +133,9 @@ export function initBinder(root: HTMLElement) {
 
   let swipeStart: { x: number; y: number } | null = null;
   stack.addEventListener('pointerdown', (event) => {
-    const swipeable = event.pointerType !== 'mouse' && event.isPrimary;
+    // Swipes that start on a running demo belong to the demo.
+    const inDemo = (event.target as Element).closest('[data-stage-live]');
+    const swipeable = event.pointerType !== 'mouse' && event.isPrimary && !inDemo;
     swipeStart = swipeable ? { x: event.clientX, y: event.clientY } : null;
   });
   stack.addEventListener('pointercancel', () => (swipeStart = null));
