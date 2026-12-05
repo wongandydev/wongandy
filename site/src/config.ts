@@ -46,7 +46,7 @@ export const site = {
     { label: 'work', href: '/#work' },
     { label: 'skills', href: '/#skills' },
     { label: 'elsewhere', href: '/#elsewhere' },
-    { label: 'hire', href: '/hire' },
+    { label: 'hire', href: '/hire/' },
     { label: 'resume', href: '/Resume.pdf' },
   ],
 
