@@ -277,6 +277,27 @@ footer a:hover{color:var(--muted)}
 .js .work-card.reveal.in:hover,.js .link-card.reveal.in:hover,.js .skill-card.reveal.in:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none}}
 
-@media print{.js .reveal{opacity:1!important;transform:none!important}}
+@media print{
+  .js .reveal{opacity:1!important;transform:none!important}
+  /* Browsers drop backgrounds when printing, so use a light palette instead of light-on-dark text. */
+  :root{
+    --bg:#fff;--surface:#fff;--raised:#f3f3f3;
+    --line:rgba(0,0,0,.18);--line-strong:rgba(0,0,0,.32);
+    --text:#111;--muted:#444;--faint:#555;
+    --kw:#9B2393;--type:#0B5A82;--str:#B3261E;--num:#1C00CF;--mint:#17663A;--comment:#555;
+  }
+  body{background:#fff;color:#111}
+  a{color:#0B5A82;text-decoration:underline}
+  .nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero::before,.contact::before{display:none}
+  .btn-primary,.nav-links a.cta{background:none;color:#111;border:1px solid #111}
+  .code-window{background:#fff;box-shadow:none;transform:none}
+  .code-bar{background:none}
+  .tok-prop{color:#3B4C6B}
+  .tok-fn{color:#17663A}
+  .code-body .ln{color:#777}
+  .ver{background:none;border-color:rgba(23,102,58,.5)}
+  .work-card,.skill-card,.link-card,.release{break-inside:avoid}
+}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

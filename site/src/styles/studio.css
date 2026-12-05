@@ -473,4 +473,27 @@ html:not(.js) .s-marquee-toggle{display:none}
   .s-process li::before{transform:none}
 }
 
-@media print{.js [data-reveal]{opacity:1!important;transform:none!important}}
+@media print{
+  .js [data-reveal]{opacity:1!important;transform:none!important}
+  body::after,.s-hero::before,.s-cta::before,.s-cta::after{display:none}
+  .s-header{position:static;background:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+  /* Backgrounds are dropped in print, so the dark sections get paper + ink text instead. */
+  .s-ink,.s-cta{
+    background:none;color:var(--ink);
+    --on-ink:#0E0E0C;--on-ink-muted:#444;--on-ink-line:rgba(14,14,12,.25);
+  }
+  .s-cta{border:1px solid var(--ink)}
+  .s-ink .s-kicker span,.s-ink .s-h2 em,.s-cta-title em,.s-result-where{color:var(--accent)}
+  .s-pill-ink,.s-pill-accent,.s-pill-paper,.s-pill-ghost{background:none;color:var(--ink);border-color:var(--ink);box-shadow:none}
+  .s-compare thead .s-me{background:none;color:var(--accent);border-bottom-color:var(--accent)}
+  .s-marquee-toggle,.s-device,[data-copy]{display:none}
+  .s-rise{animation:none!important;opacity:1;transform:none}
+  .s-marquee-viewport{-webkit-mask-image:none;mask-image:none}
+  .s-hero-grid{grid-template-columns:1fr}
+  .s-marquee-track{animation:none!important;width:auto}
+  .s-marquee-track li[aria-hidden="true"]{display:none}
+  .s-faq details::details-content{content-visibility:visible;display:block;height:auto}
+  .s-faq details:not([open]) > p{display:block}
+  .s-faq .s-plus{display:none}
+  .s-result,.s-service,.s-faq details,.s-compare tr{break-inside:avoid}
+}
