@@ -16,7 +16,7 @@ const [before, after] = site.hero.headline.split('{accent}');
       <p class="lede" set:html={site.hero.lede}></p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={`mailto:${site.email}`}>Contact me</a>
-        <a class="btn btn-ghost" href={site.resume}>View resume ↓</a>
+        <a class="btn btn-ghost" href={site.resume}>View resume <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <div class="code-window" role="img" aria-label="Swift code introducing Andy Wong">

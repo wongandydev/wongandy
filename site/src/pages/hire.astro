@@ -142,7 +142,7 @@ const marquee = Array.from({ length: COPIES }, () => hire.clients).flat();
       <div class="s-results">
         {hire.results.map((r) => (
           <div class="s-result" data-reveal>
-            <span class="s-result-from">{'from' in r && <>from {r.from} →</>}</span>
+            <span class="s-result-from">{'from' in r && <>from {r.from} <span aria-hidden="true">→</span></>}</span>
             <p class="s-result-val">{r.value}</p>
             <p class="s-result-lbl">{r.label}</p>
             <p class="s-result-where">{r.where}</p>

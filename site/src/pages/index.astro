@@ -87,7 +87,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
                     <Image src={p.data.cover} alt="" width={480} height={300} />
                   </div>
                   <div class="body">
-                    <span class="name">{p.data.title}{p.data.link && <span class="arrow">↗</span>}</span>
+                    <span class="name">{p.data.title}{p.data.link && <><span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></>}</span>
                     <p>{p.body?.trim()}</p>
                     {p.data.tech.length > 0 && (
                       <div class="chips">
@@ -134,7 +134,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
       <div class="links-grid">
         {writing.map((entry) => (
           <a class="link-card reveal" href={entry.data.url} target="_blank" rel="noopener">
-            <span class="name">{entry.data.title} <span class="arrow">↗</span></span>
+            <span class="name">{entry.data.title} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></span>
             <p>{entry.data.description}</p>
           </a>
         ))}
@@ -150,8 +150,8 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
       <p>{site.contact.body}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
-        <a class="btn btn-ghost" href="/hire/">Freelance services →</a>
-        <a class="btn btn-ghost" href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="/hire/">Freelance services <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
       </div>
       <p class="email-line">{site.contact.note}</p>
     </div>
