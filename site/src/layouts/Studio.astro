@@ -101,7 +101,9 @@ const year = new Date().getFullYear();
         btn.addEventListener('click', () => {
           const paused = btn.getAttribute('aria-pressed') !== 'true';
           btn.setAttribute('aria-pressed', String(paused));
-          btn.closest('.s-marquee')?.classList.toggle('is-paused', paused);
+          const m = btn.closest('.s-marquee');
+          m?.classList.toggle('is-paused', paused);
+          m?.classList.toggle('is-playing', !paused);
         });
       });
 
@@ -109,6 +111,7 @@ const year = new Date().getFullYear();
       document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
         const label = btn.textContent;
         const status = document.querySelector('[data-copy-status]');
+        let timer: number | undefined;
         btn.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(btn.dataset.copy ?? '');
@@ -118,7 +121,8 @@ const year = new Date().getFullYear();
             btn.textContent = btn.dataset.copy ?? '';
             if (status) status.textContent = `Copy unavailable. Email address: ${btn.dataset.copy ?? ''}`;
           }
-          setTimeout(() => {
+          clearTimeout(timer);
+          timer = window.setTimeout(() => {
             btn.textContent = label;
             if (status) status.textContent = '';
           }, 1800);
