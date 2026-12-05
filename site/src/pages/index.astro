@@ -27,7 +27,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
   <Hero />
 
   <!-- Metrics -->
-  <div class="metrics" aria-label="Career highlights">
+  <section class="metrics" aria-label="Career highlights">
     <div class="wrap metrics-grid">
       {metrics.map((m) => (
         <div class="metric reveal">
@@ -36,7 +36,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
         </div>
       ))}
     </div>
-  </div>
+  </section>
 
   <!-- Experience -->
   <section id="experience">
