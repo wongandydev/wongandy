@@ -4,7 +4,6 @@ cover: ../../assets/images/bartleby.jpg
 coverAlt: BartleBy writing app
 category: personal
 tech: [Swift, UIKit]
-link: https://github.com/wongandydev/100DaysOfAlgorithms
 order: 4
 ---
 
