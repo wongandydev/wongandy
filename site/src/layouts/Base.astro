@@ -26,6 +26,15 @@ const year = new Date().getFullYear();
     <meta name="twitter:card" content="summary" />
     <!-- Reveal animations only hide content once we know JS will un-hide it. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Hide the SSR code snippet before first paint only when the typing animation will run. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('js-typing');
+        setTimeout(function () { d.classList.remove('js-typing'); }, 1500);
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
