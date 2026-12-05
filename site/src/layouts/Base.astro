@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
     <nav class="nav">
       <div class="wrap nav-inner">
         <a class="brand" href="#top"
-          ><span class="dot" aria-hidden="true"></span>{site.brand}<span class="tld">{site.tld}</span></a
+          ><span class="dot" aria-hidden="true"></span><span class="name">{site.brand}<span class="tld">{site.tld}</span></span></a
         >
         <div class="nav-links">
           {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
