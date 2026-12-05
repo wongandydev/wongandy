@@ -361,7 +361,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 
 /* Below the table's natural width, each row becomes a stacked card. The HTML
    keeps explicit table roles so screen readers still get table semantics. */
-@media (max-width:759px){
+@media (max-width:839px){
   .s-compare-scroll{overflow:visible;margin:0;padding:0}
   .s-compare{min-width:0;font-size:15px}
   .s-compare,.s-compare tbody,.s-compare tr,.s-compare th,.s-compare td{display:block}
