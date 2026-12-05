@@ -63,7 +63,7 @@ img{max-width:100%;height:auto;display:block}
   transition:transform .15s ease, box-shadow .15s ease;
 }
 .nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(209,70,49,.35)}
-@media(max-width:680px){.nav-links a:not(.cta){display:none}}
+@media(max-width:680px){.nav-links{gap:16px}.nav-links a:not(.cta):not([href="/hire"]){display:none}}
 
 /* ---------- Hero ---------- */
 .hero{padding:88px 0 72px;position:relative;overflow:hidden}
@@ -221,11 +221,11 @@ h2{
   transition:border-color .2s ease, transform .2s ease;
 }
 .skill-card:hover{border-color:var(--line-strong);transform:translateY(-3px)}
-.skill-card h4{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:lowercase;margin-bottom:16px}
-.skill-card:nth-child(1) h4{color:var(--type)}
-.skill-card:nth-child(2) h4{color:var(--kw)}
-.skill-card:nth-child(3) h4{color:var(--str)}
-.skill-card h4::before{content:"import "}
+.skill-card h3{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:lowercase;margin-bottom:16px}
+.skill-card:nth-child(1) h3{color:var(--type)}
+.skill-card:nth-child(2) h3{color:var(--kw)}
+.skill-card:nth-child(3) h3{color:var(--str)}
+.skill-card h3::before{content:"import "}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{
   font-family:var(--mono);font-size:12.5px;color:var(--muted);

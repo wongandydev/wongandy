@@ -114,7 +114,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
       <div class="skills-grid">
         {skills.map((group) => (
           <div class="skill-card reveal">
-            <h4>{group.data.title}</h4>
+            <h3>{group.data.title}</h3>
             <div class="chips">
               {group.data.items.map((item) => <span class="chip">{item}</span>)}
             </div>

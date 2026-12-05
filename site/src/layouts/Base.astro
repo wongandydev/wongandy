@@ -7,6 +7,7 @@ interface Props {
   description?: string;
 }
 const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const year = new Date().getFullYear();
 ---
 
@@ -17,6 +18,12 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
     <!-- Reveal animations only hide content once we know JS will un-hide it. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -40,7 +47,9 @@ const year = new Date().getFullYear();
       </div>
     </nav>
 
-    <slot />
+    <main>
+      <slot />
+    </main>
 
     <footer>
       <div class="wrap foot">
