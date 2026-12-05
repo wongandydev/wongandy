@@ -35,7 +35,16 @@ const year = new Date().getFullYear();
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#F3F0E8" />
     <!-- Reveal animations only hide content once we know JS will un-hide it. -->
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        // Safety net: if the reveal observer never starts, stop hiding content.
+        setTimeout(function () {
+          if (!d.hasAttribute('data-reveal-ready')) d.classList.remove('js');
+        }, 3000);
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -84,17 +93,27 @@ const year = new Date().getFullYear();
       window.addEventListener('scroll', onScroll, { passive: true });
 
       // Staggered reveal-on-scroll for anything marked [data-reveal].
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (!e.isIntersecting) continue;
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          }
-        },
-        { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-      );
-      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+      const revealAll = () => {
+        document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+        document.documentElement.classList.remove('js'); // also keeps the header solid
+      };
+      try {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          },
+          // threshold 0: the stacked comparison table is taller than a short viewport's 15%
+          { threshold: 0, rootMargin: '0px 0px -40px 0px' }
+        );
+        document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+      } catch {
+        revealAll();
+      }
+      document.documentElement.setAttribute('data-reveal-ready', '');
 
       // Marquee pause/play toggle (WCAG 2.2.2).
       document.querySelectorAll<HTMLButtonElement>('[data-marquee-toggle]').forEach((btn) => {

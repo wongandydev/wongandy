@@ -25,7 +25,16 @@ const year = new Date().getFullYear();
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <!-- Reveal animations only hide content once we know JS will un-hide it. -->
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        // Safety net: if the reveal observer never starts, stop hiding content.
+        setTimeout(function () {
+          if (!d.hasAttribute('data-reveal-ready')) d.classList.remove('js');
+        }, 3000);
+      })();
+    </script>
     <!-- Hide the SSR code snippet before first paint only when the typing animation will run. -->
     <script is:inline>
       (function () {
@@ -69,18 +78,26 @@ const year = new Date().getFullYear();
 
     <script>
       // Reveal-on-scroll for anything marked .reveal
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add('in');
-              io.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      const items = document.querySelectorAll('.reveal');
+      try {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          // threshold 0: a ratio would never be met by an element taller than the viewport
+          { threshold: 0 }
+        );
+        items.forEach((el) => io.observe(el));
+        document.documentElement.setAttribute('data-reveal-ready', '');
+      } catch {
+        items.forEach((el) => el.classList.add('in'));
+        document.documentElement.setAttribute('data-reveal-ready', '');
+      }
     </script>
   </body>
 </html>
