@@ -6,7 +6,7 @@
   --line-strong:rgba(233,236,242,.14);
   --text:#E9ECF2;
   --muted:#9099AB;
-  --faint:#6A7383;
+  --faint:#7C8799;
   /* Xcode-dark syntax palette, used semantically across the site */
   --kw:#FF7AB2;      /* keywords  → emphasis */
   --type:#6BDFFF;    /* types     → links, nav */
@@ -14,7 +14,7 @@
   --num:#FFC799;     /* numbers   → metrics */
   --mint:#9EF1C3;    /* success   → positive deltas */
   --comment:#7F8C98; /* comments  → eyebrows */
-  --swift:#F05138;   /* Swift orange → primary CTA */
+  --swift:#D14631;   /* Swift orange → primary CTA */
   --radius:14px;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --display:'Space Grotesk',system-ui,sans-serif;
@@ -62,7 +62,7 @@ img{max-width:100%;height:auto;display:block}
   padding:8px 16px;border-radius:8px;font-weight:600;
   transition:transform .15s ease, box-shadow .15s ease;
 }
-.nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(240,81,56,.35)}
+.nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(209,70,49,.35)}
 @media(max-width:680px){.nav-links a:not(.cta){display:none}}
 
 /* ---------- Hero ---------- */
@@ -94,7 +94,7 @@ h1 .accent{color:var(--kw)}
 }
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
 .btn-primary{background:var(--swift);color:#fff}
-.btn-primary:hover{box-shadow:0 8px 22px rgba(240,81,56,.35)}
+.btn-primary:hover{box-shadow:0 8px 22px rgba(209,70,49,.35)}
 .btn-ghost{border:1px solid var(--line-strong);color:var(--text)}
 .btn-ghost:hover{border-color:rgba(233,236,242,.3)}
 
@@ -252,7 +252,7 @@ h2{
 }
 .contact::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(640px 300px at 50% 100%, rgba(240,81,56,.10), transparent 70%);
+  background:radial-gradient(640px 300px at 50% 100%, rgba(209,70,49,.10), transparent 70%);
 }
 .contact .eyebrow{justify-content:center}
 .contact h2{font-size:clamp(32px,5vw,52px)}
