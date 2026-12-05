@@ -455,6 +455,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 /* ── Scroll reveal ──────────────────────────────────────────────────────── */
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js [data-reveal].is-in{opacity:1;transform:none}
+.js .s-service[data-reveal]{transition:opacity .9s var(--ease),transform .9s var(--ease),color .45s var(--ease)}
 .s-results [data-reveal]:nth-child(3n+2),.s-services [data-reveal]:nth-child(even){transition-delay:.08s}
 .s-results [data-reveal]:nth-child(3n){transition-delay:.16s}
 
