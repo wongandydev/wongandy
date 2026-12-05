@@ -83,6 +83,7 @@ const projects = defineCollection({
       title: z.string(),
       start: yearMonth,
       // Omit for a one-off date; 'present' for ongoing work.
+      // The timeline orders and groups projects by this, falling back to start.
       end: z.union([yearMonth, z.literal('present')]).optional(),
       category: z.enum(['work', 'client', 'personal']).default('personal'),
       role: z.string().optional(),

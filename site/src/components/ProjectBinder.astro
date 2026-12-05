@@ -5,7 +5,7 @@
  */
 import '../styles/binder.css';
 import ProjectPage from './ProjectPage.astro';
-import { startYear, type Project } from '../lib/projects';
+import { timelineYear, type Project } from '../lib/projects';
 
 interface Props {
   projects: Project[];
@@ -13,9 +13,9 @@ interface Props {
 const { projects } = Astro.props;
 
 // Projects arrive newest first, so each year is a contiguous run.
-const years = [...new Set(projects.map(startYear))].map((year) => ({
+const years = [...new Set(projects.map(timelineYear))].map((year) => ({
   year,
-  items: projects.filter((p) => startYear(p) === year),
+  items: projects.filter((p) => timelineYear(p) === year),
 }));
 ---
 

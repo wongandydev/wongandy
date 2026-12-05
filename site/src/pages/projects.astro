@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectBinder from '../components/ProjectBinder.astro';
-import { getProjects, startYear } from '../lib/projects';
+import { firstYear, getProjects } from '../lib/projects';
 import { site } from '../config';
 
 const projects = await getProjects();
-const since = startYear(projects[projects.length - 1]);
+const since = firstYear(projects);
 ---
 
 <Base

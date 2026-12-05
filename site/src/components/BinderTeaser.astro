@@ -1,10 +1,10 @@
 ---
 // The home page's way into the project binder: the latest few pages.
-import { getProjects, startYear } from '../lib/projects';
+import { firstYear, getProjects, timelineYear } from '../lib/projects';
 
 const SHOWN = 5;
 const projects = await getProjects();
-const since = startYear(projects[projects.length - 1]);
+const since = firstYear(projects);
 ---
 
 <section id="projects">
@@ -24,7 +24,7 @@ const since = startYear(projects[projects.length - 1]);
       <ol class="teaser-list" aria-label="Latest projects">
         {projects.slice(0, SHOWN).map((p) => (
           <li>
-            <a href={`/projects/#${p.id}`}><span class="year">{startYear(p)}</span>{p.data.title}</a>
+            <a href={`/projects/#${p.id}`}><span class="year">{timelineYear(p)}</span>{p.data.title}</a>
           </li>
         ))}
       </ol>

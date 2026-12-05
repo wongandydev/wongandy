@@ -47,7 +47,9 @@ To swap the résumé, replace `site/public/Resume.pdf`.
 ## Project pages and demos
 
 Each file in `src/content/projects/` is one page of the binder, ordered by
-`start` (newest first). Only `title` and `start` are required:
+when it ended (latest first). A project is filed under the year of its `end`,
+or of its `start` if it has no `end`; `end: present` files it under "now".
+Only `title` and `start` are required:
 
 ```yaml
 title: My App

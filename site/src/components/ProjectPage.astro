@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import DemoStage from './DemoStage.astro';
-import { categoryLabel, formatDateRange, startYear, type Project } from '../lib/projects';
+import { categoryLabel, formatDateRange, timelineYear, type Project } from '../lib/projects';
 
 interface Props {
   project: Project;
@@ -22,8 +22,8 @@ const Media = demo ? DemoStage : Fragment;
   class={`bpage cat-${category}`}
   id={project.id}
   data-page
-  data-year={startYear(project)}
-  data-label={`${title}, ${startYear(project)}`}
+  data-year={timelineYear(project)}
+  data-label={`${title}, ${timelineYear(project)}`}
   aria-labelledby={titleId}
   tabindex="-1"
 >
