@@ -55,8 +55,8 @@ const [before, after] = site.hero.headline.split('{accent}');
         if (ti < line.length) {
           const [t, txt] = line[ti];
           if (ci < txt.length) {
-            const chunk = txt.slice(ci, ci + 2);
-            ci += 2;
+            const chunk = txt.slice(ci, ci + 6);
+            ci += 6;
             out += `<span class="${TOKCLASS[t] ?? ''}">${esc(chunk)}</span>`;
           } else { ti++; ci = 0; }
         } else {
@@ -66,12 +66,12 @@ const [before, after] = site.hero.headline.split('{accent}');
         if (li < CODE.length) {
           codeEl.innerHTML = out + caret;
           const empty = CODE[li] && CODE[li].length === 0;
-          setTimeout(step, empty ? 60 : 14 + Math.random() * 26);
+          setTimeout(step, empty ? 24 : 10 + Math.random() * 8);
         } else {
           codeEl.innerHTML = out + caret;
         }
       };
-      setTimeout(step, 350);
+      step();
     }
   }
 </script>
