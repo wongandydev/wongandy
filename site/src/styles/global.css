@@ -273,3 +273,5 @@ footer a:hover{color:var(--muted)}
 .js .work-card.reveal,.js .link-card.reveal,.js .skill-card.reveal{transition:opacity .6s ease,transform .2s ease,border-color .2s ease}
 .js .work-card.reveal.in:hover,.js .link-card.reveal.in:hover,.js .skill-card.reveal.in:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none}}
+
+@media print{.js .reveal{opacity:1!important;transform:none!important}}

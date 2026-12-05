@@ -472,3 +472,5 @@ html:not(.js) .s-marquee-toggle{display:none}
   .s-marquee-toggle{display:none}
   .s-process li::before{transform:none}
 }
+
+@media print{.js [data-reveal]{opacity:1!important;transform:none!important}}
