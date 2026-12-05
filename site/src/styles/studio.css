@@ -51,12 +51,17 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .s-header{
   position:sticky;top:0;z-index:50;
   transition:background .3s var(--ease),border-color .3s var(--ease),backdrop-filter .3s;
-  border-bottom:1px solid transparent;
+  background:#F3F0E8; /* opaque by default so nothing shows through without JS */
+  border-bottom:1px solid var(--line-soft);
 }
-.s-header.is-scrolled{
+.js .s-header.is-scrolled{
   background:rgba(243,240,232,.92);
   backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);
-  border-bottom-color:var(--line-soft);
+}
+/* Transparent only when JS will add .is-scrolled on scroll; solid by default (no-JS). */
+.js .s-header:not(.is-scrolled){
+  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-bottom-color:transparent;
 }
 .s-header-inner{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .s-mark{display:flex;align-items:baseline;gap:10px;padding:12px 0}
