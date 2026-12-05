@@ -269,4 +269,5 @@ footer a:hover{color:var(--muted)}
 /* ---------- Reveal on scroll ---------- */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.in{opacity:1;transform:none}
+.js .work-card.reveal.in:hover,.js .link-card.reveal.in:hover,.js .skill-card.reveal.in:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none}}
