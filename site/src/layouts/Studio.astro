@@ -126,6 +126,9 @@ const year = new Date().getFullYear();
           } catch {
             btn.textContent = btn.dataset.copy ?? '';
             announce(`Copy unavailable. Email address: ${btn.dataset.copy ?? ''}`);
+            // Leave the address visible until the next click.
+            clearTimeout(timer);
+            return;
           }
           clearTimeout(timer);
           timer = window.setTimeout(() => {

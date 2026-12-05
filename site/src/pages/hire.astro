@@ -14,7 +14,7 @@ const offerings = await Promise.all(
 const mailto =
   `mailto:${site.email}` +
   `?subject=${encodeURIComponent(hire.contact.subject)}` +
-  `&body=${encodeURIComponent(hire.contact.brief)}`;
+  `&body=${encodeURIComponent(hire.contact.brief.replace(/\r?\n/g, '\r\n'))}`;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 // Marquee track is repeated so the CSS loop is seamless and still covers ultra-wide
