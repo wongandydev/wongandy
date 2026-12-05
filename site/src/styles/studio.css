@@ -214,6 +214,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .s-float-v{font-size:14px;font-weight:500;white-space:nowrap}
 .s-float-v s{color:var(--faint);font-weight:400;margin-right:4px}
 .s-float-a{top:57%;left:-10%}
+/* Two-column layout: park the card beside the ring (left of the screen content) instead of over the list. */
+@media(min-width:1021px){.s-float-a{top:41%;left:-30%}}
 .s-float-b{top:15%;right:-12%;animation-delay:-1.5s}
 @keyframes s-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media(max-width:560px){.s-float-a{left:0}.s-float-b{right:0}}
