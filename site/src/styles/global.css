@@ -131,7 +131,7 @@ h1 .accent{color:var(--kw)}
 .tok-fn{color:#A0E8B0}
 .caret{
   display:inline-block;width:8px;height:17px;vertical-align:-3px;
-  background:var(--type);animation:blink 1.05s steps(1) 4;
+  background:var(--type);animation:blink 1.05s steps(1) 2;
 }
 @keyframes blink{50%{opacity:0}}
 
