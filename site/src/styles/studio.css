@@ -227,8 +227,11 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
 }
-.s-marquee-track{display:flex;width:max-content;list-style:none;animation:s-marquee 28s linear infinite}
-.s-marquee:not(.is-playing):hover .s-marquee-track,.s-marquee.is-paused .s-marquee-track{animation-play-state:paused}
+.s-marquee-track{display:flex;width:max-content;list-style:none}
+/* Only animate when JS is available to offer the pause control. */
+.js .s-marquee-track{animation:s-marquee 28s linear infinite}
+.js .s-marquee:not(.is-playing):hover .s-marquee-track,.js .s-marquee.is-paused .s-marquee-track{animation-play-state:paused}
+html:not(.js) .s-marquee-toggle{display:none}
 .s-marquee-toggle{
   flex:none;margin-right:clamp(20px,4vw,48px);width:44px;height:44px;border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;
@@ -246,7 +249,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   display:flex;align-items:center;gap:56px;padding-right:56px;white-space:nowrap;
 }
 .s-star{font-style:normal;font-size:.4em;color:var(--accent)}
-@keyframes s-marquee{to{transform:translateX(-33.3333%)}}
+@keyframes s-marquee{to{transform:translateX(-20%)}}
 
 /* ── Sections ───────────────────────────────────────────────────────────── */
 .s-section{padding:clamp(88px,11vw,160px) 0}

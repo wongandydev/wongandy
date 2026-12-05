@@ -17,8 +17,11 @@ const mailto =
   `&body=${encodeURIComponent(hire.contact.brief)}`;
 
 const pad = (n: number) => String(n).padStart(2, '0');
-// Marquee track is duplicated so the CSS loop is seamless.
-const marquee = [...hire.clients, ...hire.clients, ...hire.clients];
+// Marquee track is repeated so the CSS loop is seamless and still covers ultra-wide
+// screens: (COPIES - 1) copies must exceed the viewport width. Keep the keyframe
+// translate at -100/COPIES %.
+const COPIES = 5;
+const marquee = Array.from({ length: COPIES }, () => hire.clients).flat();
 ---
 
 <Studio mailto={mailto}>
@@ -90,7 +93,7 @@ const marquee = [...hire.clients, ...hire.clients, ...hire.clients];
     <div class="s-marquee-viewport">
       <ul class="s-marquee-track">
         {marquee.map((c, i) => (
-          <li aria-hidden={i >= hire.clients.length ? 'true' : undefined}>{c}<span class="s-star">✦</span></li>
+          <li aria-hidden={i >= hire.clients.length ? 'true' : undefined}>{c}<span class="s-star" aria-hidden="true">✦</span></li>
         ))}
       </ul>
     </div>
