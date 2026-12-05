@@ -50,7 +50,7 @@ img{max-width:100%;height:auto;display:block}
   border-bottom:1px solid var(--line);
 }
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-family:var(--mono);font-size:14px;color:var(--text);display:flex;align-items:center}
+.brand{font-family:var(--mono);font-size:14px;color:var(--text);display:flex;align-items:center;padding:13px 0}
 .brand:hover{text-decoration:none}
 .brand .dot{margin-right:10px;width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px rgba(158,241,195,.6)}
 .brand .tld{color:var(--faint)}
@@ -63,7 +63,7 @@ img{max-width:100%;height:auto;display:block}
   transition:transform .15s ease, box-shadow .15s ease;
 }
 .nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(209,70,49,.35)}
-@media(max-width:860px){.nav-links{gap:16px}.nav-links a:not(.cta):not([href="/hire"]){display:none}}
+@media(max-width:860px){.nav-links{gap:16px}.nav-links a:not(.cta):not([href="/hire/"]){display:none}}
 
 /* ---------- Hero ---------- */
 .hero{padding:88px 0 72px;position:relative;overflow:hidden}
