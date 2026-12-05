@@ -259,7 +259,6 @@ h2{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(640px 300px at 50% 100%, rgba(209,70,49,.10), transparent 70%);
 }
-.contact .eyebrow{justify-content:center}
 .contact h2{font-size:clamp(32px,5vw,52px)}
 .contact p{color:var(--muted);max-width:46ch;margin:16px auto 0}
 .contact .hero-actions{justify-content:center}
