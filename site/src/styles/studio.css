@@ -115,6 +115,9 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .s-hero::before{
   content:"";position:absolute;width:900px;height:900px;right:-260px;top:-200px;pointer-events:none;
   background:radial-gradient(closest-side,rgba(36,56,245,.10),transparent 70%);
+  /* fade the glow in below the header so it never meets the hero's clipped top edge */
+  -webkit-mask-image:linear-gradient(180deg,transparent 200px,#000 420px);
+  mask-image:linear-gradient(180deg,transparent 200px,#000 420px);
 }
 .s-display{
   font-family:var(--sans);font-weight:500;
@@ -223,7 +226,19 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
 }
 .s-marquee-track{display:flex;width:max-content;list-style:none;animation:s-marquee 28s linear infinite}
-.s-marquee:hover .s-marquee-track{animation-play-state:paused}
+.s-marquee:hover .s-marquee-track,.s-marquee:focus-within .s-marquee-track,.s-marquee.is-paused .s-marquee-track{animation-play-state:paused}
+.s-marquee-toggle{
+  flex:none;margin-right:clamp(20px,4vw,48px);width:32px;height:32px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:10px;line-height:1;color:var(--faint);
+  background:transparent;border:1px solid var(--line);cursor:pointer;
+  transition:color .2s,border-color .2s;
+}
+.s-marquee-toggle:hover{color:var(--text);border-color:var(--faint)}
+.s-marquee-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.s-marquee-toggle .s-icon-play{display:none}
+.s-marquee-toggle[aria-pressed="true"] .s-icon-pause{display:none}
+.s-marquee-toggle[aria-pressed="true"] .s-icon-play{display:inline}
 .s-marquee-track li{
   font-family:var(--serif);font-style:italic;font-size:clamp(32px,4vw,48px);line-height:1;
   display:flex;align-items:center;gap:56px;padding-right:56px;white-space:nowrap;
@@ -343,6 +358,28 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .s-compare tbody tr:last-child .s-me{border-radius:0 0 16px 16px;box-shadow:inset 1px 0 var(--line),inset -1px 0 var(--line),inset 0 -1px var(--line)}
 .s-compare tbody .s-me::before{content:"✓";color:var(--accent);margin-right:10px;font-weight:600}
 
+/* Below the table's natural width, each row becomes a stacked card. The HTML
+   keeps explicit table roles so screen readers still get table semantics. */
+@media (max-width:759px){
+  .s-compare-scroll{overflow:visible;margin:0;padding:0}
+  .s-compare{min-width:0;font-size:15px}
+  .s-compare,.s-compare tbody,.s-compare tr,.s-compare th,.s-compare td{display:block}
+  .s-compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .s-compare tbody tr{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+  .s-compare tbody th{width:auto;padding:18px 20px 8px;border-bottom:0;font-size:17px}
+  .s-compare td{padding:10px 20px;border-bottom:0}
+  .s-compare td:last-child{padding-bottom:18px}
+  .s-compare td::before{
+    content:attr(data-label);display:block;margin-bottom:2px;
+    font-family:var(--mono);font-size:11.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);
+  }
+  .s-compare .s-me,.s-compare tbody tr:last-child .s-me{
+    border-radius:0;box-shadow:none;border-top:1px solid var(--line);margin-top:8px;
+    background:var(--card);border-left:3px solid var(--accent);
+  }
+  .s-compare tbody .s-me::before{content:"✓  " attr(data-label);margin-right:0;font-weight:400;color:var(--accent)}
+}
+
 /* ── Process ────────────────────────────────────────────────────────────── */
 .s-process{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
 @media(max-width:920px){.s-process{grid-template-columns:repeat(2,1fr)}}
@@ -424,6 +461,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.001s!important;transition-delay:0s!important}
-  [data-reveal]{opacity:1;transform:none}
+  .js [data-reveal]{opacity:1;transform:none}
+  .s-marquee-toggle{display:none}
   .s-process li::before{transform:none}
 }

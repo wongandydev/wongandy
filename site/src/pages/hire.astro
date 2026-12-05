@@ -94,6 +94,9 @@ const marquee = [...hire.clients, ...hire.clients, ...hire.clients];
         ))}
       </ul>
     </div>
+    <button class="s-marquee-toggle" type="button" aria-pressed="false" aria-label="Pause scrolling client names" data-marquee-toggle>
+      <span class="s-icon-pause" aria-hidden="true">❚❚</span><span class="s-icon-play" aria-hidden="true">▶</span>
+    </button>
   </section>
 
   <!-- ─── Services ─────────────────────────────────────────────────────── -->
@@ -156,21 +159,21 @@ const marquee = [...hire.clients, ...hire.clients, ...hire.clients];
       </div>
 
       <div class="s-compare-scroll" data-reveal>
-        <table class="s-compare">
-          <thead>
-            <tr>
-              <th scope="col"><span class="sr-only">Criteria</span></th>
+        <table class="s-compare" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader"><span class="sr-only">Criteria</span></th>
               {hire.compare.columns.map((c, i) => (
-                <th scope="col" class={i === hire.compare.columns.length - 1 ? 's-me' : undefined}>{c}</th>
+                <th scope="col" role="columnheader" class={i === hire.compare.columns.length - 1 ? 's-me' : undefined}>{c}</th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {hire.compare.rows.map(([label, ...cells]) => (
-              <tr>
-                <th scope="row">{label}</th>
+              <tr role="row">
+                <th scope="row" role="rowheader">{label}</th>
                 {cells.map((cell, i) => (
-                  <td class={i === cells.length - 1 ? 's-me' : undefined}>{cell}</td>
+                  <td role="cell" data-label={hire.compare.columns[i]} class={i === cells.length - 1 ? 's-me' : undefined}>{cell}</td>
                 ))}
               </tr>
             ))}

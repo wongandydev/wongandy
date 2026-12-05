@@ -16,6 +16,7 @@ interface Props {
 }
 const { title = site.hire.title, description = site.hire.description, mailto } = Astro.props;
 const { hire } = site;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const year = new Date().getFullYear();
 ---
 
@@ -26,6 +27,12 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#F3F0E8" />
     <!-- Reveal animations only hide content once we know JS will un-hide it. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
@@ -54,6 +61,8 @@ const year = new Date().getFullYear();
     <main id="top">
       <slot />
     </main>
+
+    <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
 
     <footer class="s-footer">
       <div class="s-wrap s-footer-inner">
@@ -87,17 +96,32 @@ const year = new Date().getFullYear();
       );
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
+      // Marquee pause/play toggle (WCAG 2.2.2).
+      document.querySelectorAll<HTMLButtonElement>('[data-marquee-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const paused = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(paused));
+          btn.closest('.s-marquee')?.classList.toggle('is-paused', paused);
+        });
+      });
+
       // Copy-email buttons.
       document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
         const label = btn.textContent;
+        const status = document.querySelector('[data-copy-status]');
         btn.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(btn.dataset.copy ?? '');
             btn.textContent = 'Copied ✓';
+            if (status) status.textContent = 'Email address copied to clipboard';
           } catch {
             btn.textContent = btn.dataset.copy ?? '';
+            if (status) status.textContent = `Copy unavailable. Email address: ${btn.dataset.copy ?? ''}`;
           }
-          setTimeout(() => (btn.textContent = label), 1800);
+          setTimeout(() => {
+            btn.textContent = label;
+            if (status) status.textContent = '';
+          }, 1800);
         });
       });
     </script>

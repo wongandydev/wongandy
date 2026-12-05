@@ -67,7 +67,6 @@ export const site = {
       { label: 'Process', href: '#process' },
       { label: 'FAQ', href: '#faq' },
     ],
-    eyebrow: 'Independent iOS engineer · New York',
     // Rendered as two lines; the second is set in italic serif.
     headline: ['Senior iOS engineering,', 'without the agency.'],
     lede: 'One senior engineer, start to finish. I design, build, and ship native iOS apps for startups and product teams, with the same standards I bring to an app used by <em>33 million people</em>.',
