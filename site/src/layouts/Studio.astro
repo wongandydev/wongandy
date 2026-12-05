@@ -137,15 +137,30 @@ const year = new Date().getFullYear();
           status.textContent = '';
           requestAnimationFrame(() => { status.textContent = msg; });
         };
+        const fallback = btn.parentElement?.querySelector<HTMLElement>('[data-copy-fallback]');
         btn.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+            if (fallback) fallback.hidden = true;
             btn.textContent = 'Copied ✓';
             announce('Email address copied to clipboard');
           } catch {
-            btn.textContent = btn.dataset.copy ?? '';
+            btn.textContent = label;
             announce(`Copy unavailable. Email address: ${btn.dataset.copy ?? ''}`);
-            // Leave the address visible until the next click.
+            // Show the address as selectable text, and leave it visible.
+            if (fallback) {
+              fallback.textContent = btn.dataset.copy ?? '';
+              fallback.hidden = false;
+              const sel = window.getSelection();
+              if (sel) {
+                const range = document.createRange();
+                range.selectNodeContents(fallback);
+                sel.removeAllRanges();
+                sel.addRange(range);
+              }
+            } else {
+              btn.textContent = btn.dataset.copy ?? '';
+            }
             clearTimeout(timer);
             return;
           }

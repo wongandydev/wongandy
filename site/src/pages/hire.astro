@@ -237,6 +237,7 @@ const marquee = Array.from({ length: COPIES }, () => hire.clients).flat();
         <div class="s-actions">
           <a class="s-pill s-pill-paper s-pill-lg" href={mailto}>Email a project brief <span aria-hidden="true">→</span></a>
           <button class="s-pill s-pill-ghost s-pill-lg" type="button" data-copy={site.email}>Copy email address</button>
+          <span class="s-copy-fallback" data-copy-fallback hidden></span>
         </div>
         <p class="s-cta-note">{hire.contact.note}</p>
       </div>
