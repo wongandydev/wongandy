@@ -76,7 +76,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .s-pill{
   display:inline-flex;align-items:center;gap:10px;
   font-family:var(--sans);font-size:14.5px;font-weight:500;line-height:1;
-  padding:12px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+  padding:12px 20px;min-height:44px;border-radius:999px;border:1px solid transparent;cursor:pointer;
   transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s,border-color .25s;
 }
 .s-pill span{transition:transform .3s var(--ease)}
