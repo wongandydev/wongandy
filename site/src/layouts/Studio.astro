@@ -112,14 +112,20 @@ const year = new Date().getFullYear();
         const label = btn.textContent;
         const status = document.querySelector('[data-copy-status]');
         let timer: number | undefined;
+        // Clear first so repeat clicks re-announce identical text.
+        const announce = (msg: string) => {
+          if (!status) return;
+          status.textContent = '';
+          requestAnimationFrame(() => { status.textContent = msg; });
+        };
         btn.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(btn.dataset.copy ?? '');
             btn.textContent = 'Copied ✓';
-            if (status) status.textContent = 'Email address copied to clipboard';
+            announce('Email address copied to clipboard');
           } catch {
             btn.textContent = btn.dataset.copy ?? '';
-            if (status) status.textContent = `Copy unavailable. Email address: ${btn.dataset.copy ?? ''}`;
+            announce(`Copy unavailable. Email address: ${btn.dataset.copy ?? ''}`);
           }
           clearTimeout(timer);
           timer = window.setTimeout(() => {

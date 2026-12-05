@@ -63,7 +63,7 @@ img{max-width:100%;height:auto;display:block}
   transition:transform .15s ease, box-shadow .15s ease;
 }
 .nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(209,70,49,.35)}
-@media(max-width:860px){.nav-links{gap:16px}.nav-links a:not(.cta):not([href="/hire/"]){display:none}}
+@media(max-width:860px){.nav-links{gap:8px}.nav-links a[href="/hire/"]{padding-inline:8px}.nav-links a:not(.cta):not([href="/hire/"]){display:none}}
 
 /* ---------- Hero ---------- */
 .hero{padding:88px 0 72px;position:relative;overflow:hidden}

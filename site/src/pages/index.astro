@@ -84,7 +84,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
               return (
                 <Tag class="work-card reveal" {...attrs}>
                   <div class="thumb">
-                    <Image src={p.data.cover} alt={p.data.coverAlt || p.data.title} width={480} height={300} />
+                    <Image src={p.data.cover} alt="" width={480} height={300} />
                   </div>
                   <div class="body">
                     <span class="name">{p.data.title}{p.data.link && <span class="arrow">↗</span>}</span>

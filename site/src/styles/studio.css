@@ -59,13 +59,13 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   border-bottom-color:var(--line-soft);
 }
 .s-header-inner{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
-.s-mark{display:flex;align-items:baseline;gap:10px}
+.s-mark{display:flex;align-items:baseline;gap:10px;padding:12px 0}
 .s-mark-name{font-family:var(--serif);font-size:26px;letter-spacing:-.01em;line-height:1}
 .s-mark-sub{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
 .s-nav{display:flex;gap:34px;font-size:14.5px;color:var(--muted)}
-.s-nav a{position:relative;transition:color .2s}
+.s-nav a{position:relative;padding:12px 0;transition:color .2s}
 .s-nav a::after{
-  content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;
+  content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;
   transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease);
 }
 .s-nav a:hover{color:var(--text)}
@@ -356,7 +356,7 @@ html:not(.js) .s-marquee-toggle{display:none}
   color:#fff;background:var(--accent);border-radius:16px 16px 0 0;box-shadow:none;border-bottom-color:var(--accent);
 }
 .s-compare tbody tr:last-child .s-me{border-radius:0 0 16px 16px;box-shadow:inset 1px 0 var(--line),inset -1px 0 var(--line),inset 0 -1px var(--line)}
-.s-compare tbody .s-me::before{content:"✓";color:var(--accent);margin-right:10px;font-weight:600}
+.s-compare tbody .s-me::before{content:"✓";content:"✓" / "";color:var(--accent);margin-right:10px;font-weight:600}
 
 /* Below the table's natural width, each row becomes a stacked card. The HTML
    keeps explicit table roles so screen readers still get table semantics. */
