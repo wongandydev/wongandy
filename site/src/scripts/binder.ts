@@ -3,12 +3,47 @@
  * The current page is mirrored in the URL hash, so every page can be linked to.
  */
 
-const TURN_MS = 700;
 const SWIPE_PX = 50;
 
-// A flat page, and one lifted past vertical (where its back face hides it).
-const FLAT: Keyframe = { transform: 'rotateY(0deg)', filter: 'brightness(1)' };
-const LIFTED: Keyframe = { transform: 'rotateY(-100deg)', filter: 'brightness(.5)' };
+// A page turn: lifting speeds away from rest, laying down settles softly.
+const LIFT = { duration: 880, easing: 'cubic-bezier(.46,.03,.52,.96)' };
+const LAY = { duration: 980, easing: 'cubic-bezier(.34,.1,.2,1)' };
+// Degrees at which a lifted page is gone: just past edge-on to its own hinge.
+const LIFTED = 92;
+const STEPS = 16;
+// How far the cast shadow's soft edge reaches past the page, as a share of its width.
+const PENUMBRA = 0.28;
+
+/**
+ * Keyframes for a page lifting from flat to gone: the page itself, the light
+ * falling across it, and the shadow it throws on the page beneath. They share
+ * offsets and easing, so they stay locked together.
+ */
+function liftFrames(width: number, perspective: number) {
+  const page: Keyframe[] = [];
+  const shade: Keyframe[] = [];
+  const shadow: Keyframe[] = [];
+  const dim: Keyframe[] = [];
+  for (let i = 0; i <= STEPS; i++) {
+    const degrees = (LIFTED * i) / STEPS;
+    const angle = (degrees * Math.PI) / 180;
+    // Where the free edge appears, with the viewer's eye level with the hinge.
+    const edge = (Math.cos(angle) * perspective) / (perspective - width * Math.sin(angle));
+    page.push({ transform: `rotateY(${-degrees}deg)` });
+    shade.push({ opacity: Math.min(Math.sin(angle) * 1.15, 1) });
+    shadow.push({ transform: `translateX(${(Math.max(edge, 0) + PENUMBRA - 1) * 100}%)` });
+    dim.push({ opacity: Math.min((LIFTED - degrees) / 34, 1) });
+  }
+  return { page, shade, shadow, dim };
+}
+
+function overlay(page: HTMLElement, className: string) {
+  const element = document.createElement('span');
+  element.className = className;
+  element.setAttribute('aria-hidden', 'true');
+  page.append(element);
+  return element;
+}
 
 interface Options {
   /** Called as a page is turned away. */
@@ -94,16 +129,23 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
     const beneath = forward ? to : from;
     turning.classList.add('is-turning');
     beneath.classList.add('is-beneath');
-    const animation = turning.animate(forward ? [FLAT, LIFTED] : [LIFTED, FLAT], {
-      duration: TURN_MS,
-      easing: 'cubic-bezier(.45,.05,.35,1)',
-      fill: 'both',
-    });
+    const shade = overlay(turning, 'turn-shade');
+    const cast = overlay(beneath, 'turn-cast');
+    const shadow = overlay(cast, 'turn-shadow');
+
+    const frames = liftFrames(turning.offsetWidth, parseFloat(getComputedStyle(stack).perspective) || 3600);
+    const timing: KeyframeAnimationOptions = { ...(forward ? LIFT : LAY), fill: 'both' };
+    const play = (element: HTMLElement, lift: Keyframe[]) =>
+      element.animate(forward ? lift : [...lift].reverse(), timing);
+    const animation = play(turning, frames.page);
+    const followers = [play(shade, frames.shade), play(shadow, frames.shadow), play(cast, frames.dim)];
 
     const done = () => {
       if (settle !== done) return;
       settle = null;
-      animation.cancel();
+      for (const running of [animation, ...followers]) running.cancel();
+      shade.remove();
+      cast.remove();
       turning.classList.remove('is-turning');
       beneath.classList.remove('is-beneath');
     };
