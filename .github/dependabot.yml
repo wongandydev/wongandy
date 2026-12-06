@@ -7,11 +7,12 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
-    # Don't propose a release until it has been public for a while, so a
+    # Don't propose a release until it has been public for 14 days, so a
     # hijacked or broken version is usually pulled before it reaches us.
-    # Security updates are not delayed.
+    # Dependabot doesn't delay security updates; the auto-merge workflow's
+    # release-age check holds those for review instead.
     cooldown:
-      default-days: 7
+      default-days: 14
     groups:
       # All security fixes in one PR instead of one PR per advisory.
       security:
@@ -28,6 +29,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 14
     groups:
       actions:
         patterns: ["*"]

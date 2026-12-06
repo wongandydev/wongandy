@@ -8,7 +8,8 @@ name: Dependabot auto-merge
 # Dependabot, every commit by Dependabot, and touching nothing but the
 # site's package.json and package-lock.json. Anything else (including a
 # commit pushed onto a Dependabot branch later) has auto-merge turned off
-# and waits for a person.
+# and waits for a person. So does any PR that brings in a package version
+# published less than 14 days ago.
 on: pull_request
 
 permissions:
@@ -59,9 +60,58 @@ jobs:
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
 
-      - if: steps.guard.outputs.ok == 'true'
+      # Every package version the lockfile adds or changes must have been
+      # on npm for at least 14 days. Anything newer, or anything whose
+      # publish date can't be found, waits for review.
+      - id: age
+        name: Check every new package version is at least 14 days old
+        if: steps.guard.outputs.ok == 'true'
+        run: |
+          gh api -H "Accept: application/vnd.github.raw" \
+            "repos/$REPO/contents/site/package-lock.json?ref=$BASE_SHA" > base-lock.json
+          gh api -H "Accept: application/vnd.github.raw" \
+            "repos/$REPO/contents/site/package-lock.json?ref=$HEAD_SHA" > head-lock.json
+          node --input-type=module <<'EOF'
+          import { readFileSync, appendFileSync } from "node:fs";
+
+          const MIN_DAYS = 14;
+          const load = (f) => JSON.parse(readFileSync(f, "utf8")).packages ?? {};
+          const base = load("base-lock.json");
+          const head = load("head-lock.json");
+
+          // Package versions that are new or changed in this PR.
+          const changed = new Map();
+          for (const [path, entry] of Object.entries(head)) {
+            if (!path || entry.link || !entry.version) continue;
+            if (base[path]?.version === entry.version) continue;
+            const name = entry.name ?? path.slice(path.lastIndexOf("node_modules/") + 13);
+            changed.set(`${name}@${entry.version}`, { name, version: entry.version });
+          }
+
+          let ok = true;
+          for (const { name, version } of changed.values()) {
+            let published;
+            try {
+              const res = await fetch(`https://registry.npmjs.org/${name.replace("/", "%2f")}`);
+              if (res.ok) published = (await res.json()).time?.[version];
+            } catch {}
+            const days = published ? (Date.now() - Date.parse(published)) / 864e5 : NaN;
+            if (!(days >= MIN_DAYS)) {
+              ok = false;
+              console.log(`::notice::${name}@${version} is too new or has no publish date (${published ?? "unknown"}).`);
+            }
+          }
+          console.log(`Checked ${changed.size} new or changed package versions.`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `ok=${ok}\n`);
+          EOF
+        env:
+          REPO: ${{ github.repository }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
+      - if: steps.guard.outputs.ok == 'true' && steps.age.outputs.ok == 'true'
         run: gh pr merge --auto --squash "$PR_URL"
 
       # A PR that stops qualifying (e.g. a later push) loses any queued merge.
-      - if: steps.guard.outputs.ok != 'true'
+      - if: steps.guard.outputs.ok != 'true' || steps.age.outputs.ok != 'true'
         run: gh pr merge --disable-auto "$PR_URL" || true
