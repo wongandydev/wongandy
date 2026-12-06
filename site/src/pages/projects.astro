@@ -13,6 +13,8 @@ const since = firstYear(projects);
   description={`A timeline of the apps and products ${site.name} has built since ${since}.`}
   theme="ink"
 >
+  {/* Hold the first paint until the binder is stacked, so it never shows as a list first. */}
+  <link slot="head" rel="expect" href="#binder-stacked" blocking="render" />
   <main class="binder-section">
     <div class="wrap">
       <header class="binder-head">

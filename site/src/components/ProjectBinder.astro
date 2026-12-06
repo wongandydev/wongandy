@@ -83,6 +83,33 @@ const folio = (project: Project) => String(projects.indexOf(project) + 1).padSta
   </div>
 </div>
 
+{/* Stacks the binder as soon as it is parsed; binder.ts takes over from here. */}
+<script is:inline>
+  (function (root) {
+    var pages = [].slice.call(root.querySelectorAll('[data-pages] > [data-page]'));
+    var controls = root.querySelector('[data-controls]');
+    var id = location.hash.slice(1);
+    var named = pages.findIndex(function (page) { return page.id === id; });
+    var current = Math.max(named, 0);
+    pages[current].classList.add('is-current');
+    root.classList.add('is-flip');
+    root.style.setProperty('--read', current / (pages.length - 1));
+    root.querySelector('[data-counter]').textContent = current ? current + ' / ' + (pages.length - 1) : 'index';
+    [].forEach.call(root.querySelectorAll('[data-tab]'), function (tab) {
+      if (tab.dataset.tab === pages[current].dataset.year) tab.setAttribute('aria-current', 'true');
+    });
+    controls.hidden = false;
+    if (named >= 0) root.scrollIntoView({ block: 'start', behavior: 'instant' });
+    // If the script that turns the pages never arrived, go back to the readable list.
+    addEventListener('load', function () {
+      if (root.dataset.ready) return;
+      root.classList.remove('is-flip');
+      controls.hidden = true;
+    });
+  })(document.currentScript.previousElementSibling);
+</script>
+<span id="binder-stacked" hidden></span>
+
 <script>
   import { initBinder } from '../scripts/binder';
   import { initDemos } from '../scripts/demo';

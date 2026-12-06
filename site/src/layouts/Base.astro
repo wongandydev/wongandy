@@ -20,6 +20,29 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    {/* Registered before first paint. Only shared elements that are on screen take part in a view transition. */}
+    <script is:inline>
+      (function () {
+        function prune(event) {
+          var transition = event.viewTransition;
+          if (!transition) return;
+          var dropped = [].filter.call(document.querySelectorAll('.book, .binder-pages, .spine'), function (el) {
+            var box = el.getBoundingClientRect();
+            if (box.bottom > 0 && box.top < innerHeight) return false;
+            el.style.viewTransitionName = 'none';
+            return true;
+          });
+          // Put the names back, including on a page later restored from history.
+          // Either way it ends: a skipped transition rejects.
+          function restore() {
+            dropped.forEach(function (el) { el.style.viewTransitionName = ''; });
+          }
+          transition.finished.then(restore, restore);
+        }
+        addEventListener('pageswap', prune);
+        addEventListener('pagereveal', prune);
+      })();
+    </script>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,6 +60,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <slot name="head" />
   </head>
   <body>
     <nav class="nav">

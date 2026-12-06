@@ -37,8 +37,33 @@ html.theme-ink,.ink{
   color:var(--text);
   font-family:var(--body);
 }
-.theme-ink{background:#0F0E0B}
+.theme-ink{background:#0F0E0B;scroll-behavior:auto}
 .theme-ink ::selection,.ink ::selection{background:var(--accent-deep);color:#fff}
+
+/* ---------- Between pages ---------- */
+/* Native cross-document view transitions: the nav holds still, and the book on
+   the home page opens out into the binder. Base.astro drops a name whose
+   element is off screen, so nothing flies in from nowhere. */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(*){animation-duration:.7s;animation-timing-function:cubic-bezier(.65,0,.2,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+}
+.nav{view-transition-name:site-nav}
+.book,.is-flip .binder-pages{view-transition-name:binder}
+.book .spine,.is-flip .spine{view-transition-name:binder-spine}
+/* The two ends differ in shape: fill the moving frame from the top rather than
+   stretch. Their text differs too, so one clears before the other arrives. */
+::view-transition-old(binder),::view-transition-new(binder){height:100%;object-fit:cover;object-position:left top;mix-blend-mode:normal}
+::view-transition-old(binder),::view-transition-old(site-nav){animation:ink-out .24s ease-out both}
+::view-transition-new(binder),::view-transition-new(site-nav){animation:ink-in .44s .18s ease-out both}
+@keyframes ink-out{to{opacity:0}}
+@keyframes ink-in{from{opacity:0}}
+/* One spine, drawn to its new length. */
+::view-transition-old(binder-spine){display:none}
+::view-transition-new(binder-spine){height:100%;animation:none}
+/* Keeps the nav's ground solid between its two sets of lettering. */
+::view-transition-group(site-nav){background:#121210}
 
 /* ---------- Shared pieces ---------- */
 .ink-kicker{

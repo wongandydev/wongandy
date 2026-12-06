@@ -198,6 +198,8 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
     if (target >= 0) goTo(target);
   });
 
+  // Already stacked by the inline script in ProjectBinder.astro; this keeps it so.
+  root.dataset.ready = 'true';
   root.classList.add('is-flip');
   controls.hidden = false;
   update();
