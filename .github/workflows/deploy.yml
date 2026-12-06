@@ -11,11 +11,9 @@ on:
   schedule:
     - cron: "0 9 * * *"
 
-# Permissions the GitHub Pages deployment needs.
+# Least privilege by default; the deploy job adds what Pages needs.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Allow one concurrent deployment; don't cancel an in-progress one.
 concurrency:
@@ -39,6 +37,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

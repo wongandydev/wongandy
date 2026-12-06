@@ -10,6 +10,7 @@ interface Props {
   theme?: 'ink';
 }
 const { title = site.title, description = site.description, theme } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const year = new Date().getFullYear();
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 ---
@@ -44,6 +45,37 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
       })();
     </script>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andy Wong" />
+    <meta name="theme-color" content="#15171C" />
+    <meta name="twitter:card" content="summary" />
+    <!-- Reveal animations only hide content once we know JS will un-hide it. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        // Safety net: if the reveal observer never starts, stop hiding content.
+        document.addEventListener('DOMContentLoaded', function () {
+          // Deferred/module scripts have run by now; a missing flag means the reveal script failed.
+          setTimeout(function () {
+            if (!d.hasAttribute('data-reveal-ready')) d.classList.remove('js');
+          }, 0);
+        });
+      })();
+    </script>
+    <!-- Hide the SSR code snippet before first paint only when the typing animation will run. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('js-typing');
+        setTimeout(function () { d.classList.remove('js-typing'); }, 1500);
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +98,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
     <nav class="nav">
       <div class="wrap nav-inner">
         <a class="brand" href="/"
-          ><span class="dot" aria-hidden="true"></span>{site.brand}<span class="tld">{site.tld}</span></a
+          ><span class="dot" aria-hidden="true"></span><span class="name">{site.brand}<span class="tld">{site.tld}</span></span></a
         >
         <div class="nav-links">
           {site.nav.map((item) => (
@@ -77,7 +109,9 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
       </div>
     </nav>
 
-    <slot />
+    <main>
+      <slot />
+    </main>
 
     <footer>
       <div class="wrap foot">
@@ -88,18 +122,26 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 
     <script>
       // Reveal-on-scroll for anything marked .reveal
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add('in');
-              io.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      const items = document.querySelectorAll('.reveal');
+      try {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          // threshold 0: a ratio would never be met by an element taller than the viewport
+          { threshold: 0 }
+        );
+        items.forEach((el) => io.observe(el));
+        document.documentElement.setAttribute('data-reveal-ready', '');
+      } catch {
+        items.forEach((el) => el.classList.add('in'));
+        document.documentElement.setAttribute('data-reveal-ready', '');
+      }
     </script>
   </body>
 </html>

@@ -21,7 +21,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
   <Hero />
 
   <!-- Metrics -->
-  <div class="metrics" aria-label="Career highlights">
+  <section class="metrics" aria-label="Career highlights">
     <div class="wrap metrics-grid">
       {metrics.map((m) => (
         <div class="metric reveal">
@@ -30,7 +30,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
         </div>
       ))}
     </div>
-  </div>
+  </section>
 
   <!-- Experience -->
   <section id="experience">
@@ -70,7 +70,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
       <div class="skills-grid">
         {skills.map((group) => (
           <div class="skill-card reveal">
-            <h4>{group.data.title}</h4>
+            <h3>{group.data.title}</h3>
             <div class="chips">
               {group.data.items.map((item) => <span class="chip">{item}</span>)}
             </div>
@@ -90,7 +90,7 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
       <div class="links-grid">
         {writing.map((entry) => (
           <a class="link-card reveal" href={entry.data.url} target="_blank" rel="noopener">
-            <span class="name">{entry.data.title} <span class="arrow">↗</span></span>
+            <span class="name">{entry.data.title} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></span>
             <p>{entry.data.description}</p>
           </a>
         ))}
@@ -106,7 +106,8 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
       <p>{site.contact.body}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
-        <a class="btn btn-ghost" href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="/hire/">Freelance services <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
       </div>
       <p class="email-line">{site.contact.note}</p>
     </div>

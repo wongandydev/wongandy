@@ -40,14 +40,99 @@ export const site = {
     medium: 'https://medium.com/@wongandydev',
   },
 
+  // Root-relative ("/#…") so the nav works from every page, not just "/".
   nav: [
     // Root-relative, so they work from /projects/ too.
     { label: 'experience', href: '/#experience' },
     { label: 'projects', href: '/projects/' },
     { label: 'skills', href: '/#skills' },
     { label: 'elsewhere', href: '/#elsewhere' },
+    { label: 'hire', href: '/hire/' },
     { label: 'resume', href: '/Resume.pdf' },
   ],
+
+  /**
+   * The freelance page at /hire — its own "studio" design language
+   * (src/layouts/Studio.astro + src/styles/studio.css), deliberately distinct
+   * from the portfolio. Offerings themselves live in src/content/services/.
+   */
+  hire: {
+    title: 'Andy Wong — Independent iOS Engineering',
+    description:
+      'Independent senior iOS engineering: new app builds, contract work, audits and rescues, and advisory. Based in New York, working with teams anywhere.',
+    studio: 'Andy Wong',
+    studioSub: 'Independent iOS',
+    nav: [
+      { label: 'Services', href: '#services' },
+      { label: 'Results', href: '#results' },
+      { label: 'Process', href: '#process' },
+      { label: 'FAQ', href: '#faq' },
+    ],
+    // Rendered as two lines; the second is set in italic serif.
+    headline: ['Senior iOS engineering,', 'without the agency.'],
+    lede: 'One senior engineer, start to finish. I design, build, and ship native iOS apps for startups and product teams, with the same standards I bring to an app used by <em>33 million people</em>.',
+    availability: 'Booking a limited number of projects',
+
+    // Companies I've shipped for — set as a slow-scrolling marquee.
+    clients: ['CLEAR', 'Helbiz', 'Membit', 'Lover'],
+
+    // Real outcomes from the experience files, phrased for a client audience.
+    results: [
+      { value: '33M', label: 'members using a TSA-approved digital ID I led on iOS', where: 'CLEAR' },
+      { value: '99.99%', from: '97%', label: 'crash-free rate after systematic stability work', where: 'CLEAR' },
+      { value: '1%', from: '20%', label: 'passport-scan failure rate after the ePassport rebuild', where: 'CLEAR' },
+      { value: '48m', from: '1h 48m', label: 'CI build time, rebuilt into a self-serve pipeline', where: 'CLEAR' },
+      { value: '+40%', label: 'app opens after launching a new in-app product', where: 'Helbiz' },
+      { value: '2', label: 'apps built from scratch as founding engineer', where: 'Lover' },
+    ],
+
+    // "Why me" comparison. Each row: [label, agency, typical freelancer, me].
+    compare: {
+      columns: ['Agency', 'Typical freelancer', 'Working with me'],
+      rows: [
+        ['Who writes the code', 'Whoever is free', 'Varies', 'A senior engineer, every line'],
+        ['Production-scale experience', 'Sometimes', 'Rarely', 'Apps used by 33M people'],
+        ['Owns release & App Store review', 'Extra phase', 'Often not', 'Included, end to end'],
+        ['Communication', 'Through an account manager', 'Inconsistent', 'Directly with me, weekly'],
+        ['Codebase you can hire onto', 'Hit or miss', 'Hit or miss', 'Documented and tested'],
+      ],
+    },
+
+    process: [
+      { step: 'Intro', when: 'Day 1', body: 'Send a short brief. I’ll reply within a day to say whether I’m a fit, and if I’m not, who might be.' },
+      { step: 'Scope', when: 'Week 1', body: 'A 30-minute call to pin down goals, timeline, and constraints, then a written proposal with a clear quote.' },
+      { step: 'Build', when: 'Weekly', body: 'Work ships in small, reviewable increments, with weekly updates and a TestFlight build you can tap through.' },
+      { step: 'Handoff', when: 'Launch', body: 'Docs, a walkthrough, and a codebase your team owns outright. I can stay on call for support if you want.' },
+    ],
+    faq: [
+      { q: 'What do you charge?', a: 'It depends on scope, so every engagement gets its own quote. Fixed-scope work is quoted as a project price, and contract or advisory work is billed by the hour or the week. Send a brief and I’ll come back with numbers.' },
+      { q: 'Do you work with teams outside New York?', a: 'Yes. I work remotely and async-first, and I overlap with US time zones.' },
+      { q: 'Do you do Android or web too?', a: 'iOS is my specialty and where I add the most value. I’m comfortable working alongside Android, web, and backend engineers, and I’ve built the APIs my apps talk to.' },
+      { q: 'Will you sign an NDA?', a: 'Of course. Send it over with your brief.' },
+      { q: 'Who owns the code?', a: 'You do. All code and IP transfer to you on payment.' },
+    ],
+    contact: {
+      // Two lines; the second is set in italic serif.
+      heading: ['Have something', 'worth building?'],
+      body: 'Send a short brief. The button opens an email with the questions already filled in, so answer what you can and I’ll take it from there.',
+      note: 'Usually replies within a day',
+      subject: 'Project inquiry',
+      brief: [
+        'Hi Andy,',
+        '',
+        'What we’re building:',
+        '',
+        'What we need help with (new build / contract / audit / advisory):',
+        '',
+        'Timeline:',
+        '',
+        'Budget range (if known):',
+        '',
+        'Links (App Store, site, repo):',
+        '',
+      ].join('\n'),
+    },
+  },
 } as const;
 
 /**

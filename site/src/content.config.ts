@@ -13,6 +13,7 @@ import { z } from 'astro/zod';
  *   src/content/writing/*.md      → writing / around-the-internet links
  *   src/content/skills/*.json     → the toolchain groups
  *   src/content/metrics/*.json    → the headline career metrics
+ *   src/content/services/*.md     → the freelance offerings on /hire
  */
 
 // ── Experience ────────────────────────────────────────────────────────────
@@ -134,4 +135,21 @@ const metrics = defineCollection({
   }),
 });
 
-export const collections = { experience, projects, writing, skills, metrics };
+// ── Services (the /hire page) ─────────────────────────────────────────────
+// One file per freelance offering. Frontmatter holds the card's structured
+// fields; the Markdown body is the one-paragraph pitch.
+const services = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/services' }),
+  schema: z.object({
+    title: z.string(),
+    // Short mono label above the title — e.g. "fixed scope", "retainer".
+    engagement: z.string(),
+    // One line: who this is for.
+    idealFor: z.string(),
+    // What the client walks away with.
+    deliverables: z.array(z.string()).default([]),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { experience, projects, writing, skills, metrics, services };

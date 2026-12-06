@@ -1,0 +1,180 @@
+---
+/**
+ * Layout for the freelance "studio" page (/hire).
+ *
+ * Deliberately a different design language from the portfolio (Base.astro):
+ * light paper + ink, an editorial serif, a single ultramarine accent. It does
+ * not import global.css, so the two styles never bleed into each other.
+ */
+import '../styles/studio.css';
+import { site } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  mailto: string;
+}
+const { title = site.hire.title, description = site.hire.description, mailto } = Astro.props;
+const { hire } = site;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en" class="studio">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andy Wong" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#F3F0E8" />
+    <!-- Reveal animations only hide content once we know JS will un-hide it. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        // Safety net: if the reveal observer never starts, stop hiding content.
+        document.addEventListener('DOMContentLoaded', function () {
+          // Deferred/module scripts have run by now; a missing flag means the reveal script failed.
+          setTimeout(function () {
+            if (!d.hasAttribute('data-reveal-ready')) d.classList.remove('js');
+          }, 0);
+        });
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="s-header" data-header>
+      <div class="s-wrap s-header-inner">
+        <a class="s-mark" href="#top">
+          <span class="s-mark-name">{hire.studio}</span>
+          <span class="s-mark-sub">{hire.studioSub}</span>
+        </a>
+        <nav class="s-nav" aria-label="Page sections">
+          {hire.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <a class="s-pill s-pill-ink" href={mailto}>Start a project <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+
+    <footer class="s-footer">
+      <div class="s-wrap s-footer-inner">
+        <span>© {year} {site.name} · {site.location}</span>
+        <span class="s-footer-links">
+          <a href="/">Portfolio</a>
+          <a href={site.resume}>Résumé</a>
+          <a href={site.socials.github} target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+          <a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      // Header gains a hairline + blur once the page scrolls.
+      const header = document.querySelector('[data-header]');
+      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Staggered reveal-on-scroll for anything marked [data-reveal].
+      const revealAll = () => {
+        document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+        document.documentElement.classList.remove('js'); // also keeps the header solid
+      };
+      try {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          },
+          // threshold 0: the stacked comparison table is taller than a short viewport's 15%
+          { threshold: 0, rootMargin: '0px 0px -40px 0px' }
+        );
+        document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+      } catch {
+        revealAll();
+      }
+      document.documentElement.setAttribute('data-reveal-ready', '');
+
+      // Marquee pause/play toggle (WCAG 2.2.2).
+      document.querySelectorAll<HTMLButtonElement>('[data-marquee-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const paused = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(paused));
+          const m = btn.closest('.s-marquee');
+          m?.classList.toggle('is-paused', paused);
+          m?.classList.toggle('is-playing', !paused);
+        });
+      });
+
+      // Copy-email buttons.
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+        const label = btn.textContent;
+        const status = document.querySelector('[data-copy-status]');
+        let timer: number | undefined;
+        // Clear first so repeat clicks re-announce identical text.
+        const announce = (msg: string) => {
+          if (!status) return;
+          status.textContent = '';
+          requestAnimationFrame(() => { status.textContent = msg; });
+        };
+        const fallback = btn.parentElement?.querySelector<HTMLElement>('[data-copy-fallback]');
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+            if (fallback) fallback.hidden = true;
+            btn.textContent = 'Copied ✓';
+            announce('Email address copied to clipboard');
+          } catch {
+            btn.textContent = label;
+            announce(`Copy unavailable. Email address: ${btn.dataset.copy ?? ''}`);
+            // Show the address as selectable text, and leave it visible.
+            if (fallback) {
+              fallback.textContent = btn.dataset.copy ?? '';
+              fallback.hidden = false;
+              const sel = window.getSelection();
+              if (sel) {
+                const range = document.createRange();
+                range.selectNodeContents(fallback);
+                sel.removeAllRanges();
+                sel.addRange(range);
+              }
+            } else {
+              btn.textContent = btn.dataset.copy ?? '';
+            }
+            clearTimeout(timer);
+            return;
+          }
+          clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            btn.textContent = label;
+            if (status) status.textContent = '';
+          }, 1800);
+        });
+      });
+    </script>
+  </body>
+</html>
