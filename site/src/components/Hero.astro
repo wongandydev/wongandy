@@ -1,24 +1,9 @@
 ---
 import { site, heroCode } from '../config';
-
-const TOKCLASS: Record<string, string> = {
-  kw: 'tok-kw', type: 'tok-type', prop: 'tok-prop',
-  str: 'tok-str', num: 'tok-num', com: 'tok-com', fn: 'tok-fn', pl: '',
-};
-
-const esc = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+import { renderCode } from '../lib/code';
 
 // Server-rendered full snippet — the no-JS / reduced-motion fallback.
-const fullCode = heroCode
-  .map((line, i) => {
-    const ln = `<span class="ln">${i + 1}</span>`;
-    const toks = line
-      .map(([t, txt]) => `<span class="${TOKCLASS[t] ?? ''}">${esc(txt)}</span>`)
-      .join('');
-    return ln + toks;
-  })
-  .join('\n');
+const fullCode = renderCode(heroCode);
 
 const [before, after] = site.hero.headline.split('{accent}');
 ---
@@ -31,10 +16,10 @@ const [before, after] = site.hero.headline.split('{accent}');
       <p class="lede" set:html={site.hero.lede}></p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={`mailto:${site.email}`}>Contact me</a>
-        <a class="btn btn-ghost" href={site.resume}>View resume ↓</a>
+        <a class="btn btn-ghost" href={site.resume}>View resume <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <div class="code-window" aria-label="Swift code introducing Andy Wong">
+    <div class="code-window" role="img" aria-label="Swift code introducing Andy Wong">
       <div class="code-bar">
         <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
         <span class="filename">AndyWong.swift</span>
@@ -47,20 +32,17 @@ const [before, after] = site.hero.headline.split('{accent}');
 </header>
 
 <script>
-  type Tok = [string, string];
-  const TOKCLASS: Record<string, string> = {
-    kw: 'tok-kw', type: 'tok-type', prop: 'tok-prop',
-    str: 'tok-str', num: 'tok-num', com: 'tok-com', fn: 'tok-fn', pl: '',
-  };
+  import { TOKCLASS, escapeHtml } from '../lib/code';
+  import type { Tok } from '../config';
+
   const dataEl = document.getElementById('hero-code');
   const codeEl = document.getElementById('code');
   if (dataEl && codeEl) {
     const CODE: Tok[][] = JSON.parse(dataEl.textContent || '[]');
-    const esc = (s: string) =>
-      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Server already rendered the full snippet; only animate when motion is allowed.
-    if (!reduced) {
+    // If the 1.5s safety already revealed the full snippet, leave it alone rather than restarting over it.
+    if (!reduced && document.documentElement.classList.contains('js-typing')) {
       let li = 0, ti = 0, ci = 0, out = '';
       const caret = '<span class="caret" aria-hidden="true"></span>';
       const lineStart = (i: number) => `<span class="ln">${i + 1}</span>`;
@@ -70,9 +52,9 @@ const [before, after] = site.hero.headline.split('{accent}');
         if (ti < line.length) {
           const [t, txt] = line[ti];
           if (ci < txt.length) {
-            const chunk = txt.slice(ci, ci + 2);
-            ci += 2;
-            out += `<span class="${TOKCLASS[t] ?? ''}">${esc(chunk)}</span>`;
+            const chunk = txt.slice(ci, ci + 6);
+            ci += 6;
+            out += `<span class="${TOKCLASS[t] ?? ''}">${escapeHtml(chunk)}</span>`;
           } else { ti++; ci = 0; }
         } else {
           li++; ti = 0; ci = 0;
@@ -81,12 +63,13 @@ const [before, after] = site.hero.headline.split('{accent}');
         if (li < CODE.length) {
           codeEl.innerHTML = out + caret;
           const empty = CODE[li] && CODE[li].length === 0;
-          setTimeout(step, empty ? 60 : 14 + Math.random() * 26);
+          setTimeout(step, empty ? 24 : 10 + Math.random() * 8);
         } else {
           codeEl.innerHTML = out + caret;
         }
       };
-      setTimeout(step, 350);
+      step();
+      document.documentElement.classList.remove('js-typing');
     }
   }
 </script>

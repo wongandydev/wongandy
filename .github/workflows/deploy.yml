@@ -6,12 +6,14 @@ on:
     branches: [main]
   # ...and allow manual runs from the Actions tab.
   workflow_dispatch:
+  # ...and daily: merges done by auto-merge use the Actions token, and
+  # GitHub doesn't start workflows for pushes made with that token.
+  schedule:
+    - cron: "0 9 * * *"
 
-# Permissions the GitHub Pages deployment needs.
+# Least privilege by default; the deploy job adds what Pages needs.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Allow one concurrent deployment; don't cancel an in-progress one.
 concurrency:
@@ -23,9 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Build Astro site
-        uses: withastro/action@v3
+        uses: withastro/action@v6
         with:
           # The Astro project lives in the site/ subdirectory of the repo.
           path: site
@@ -35,10 +37,13 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
