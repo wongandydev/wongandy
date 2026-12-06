@@ -89,9 +89,6 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
       }
     }
 
-    // How far through the binder: the progress rule and the page edges.
-    root.style.setProperty('--read', String(current / (pages.length - 1)));
-
     // The contents page is unnumbered.
     counter.textContent = current === 0 ? 'index' : `${current} / ${pages.length - 1}`;
 

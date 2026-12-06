@@ -5,7 +5,7 @@
  */
 import '../styles/binder.css';
 import ProjectPage from './ProjectPage.astro';
-import { firstYear, timelineYear, type Project } from '../lib/projects';
+import { timelineYear, type Project } from '../lib/projects';
 
 interface Props {
   projects: Project[];
@@ -17,8 +17,6 @@ const years = [...new Set(projects.map(timelineYear))].map((year) => ({
   year,
   items: projects.filter((p) => timelineYear(p) === year),
 }));
-// Page numbers, as printed in the contents and on each page.
-const folio = (project: Project) => String(projects.indexOf(project) + 1).padStart(2, '0');
 ---
 
 <div class="binder" data-binder>
@@ -38,23 +36,14 @@ const folio = (project: Project) => String(projects.indexOf(project) + 1).padSta
       data-label="Contents"
       aria-labelledby="contents-title"
     >
-      <div class="index-head">
-        <h2 class="ink-title" id="contents-title">Contents</h2>
-        <p>{firstYear(projects)} — today</p>
-      </div>
+      <h2 class="ink-title" id="contents-title">Contents</h2>
       <ol class="toc">
         {years.map(({ year, items }) => (
           <li>
-            <span class="toc-year">{year}</span>
+            <span class="toc-year ink-label">{year}</span>
             <ul>
               {items.map((p) => (
-                <li>
-                  <a class="leader" href={`#${p.id}`} data-goto>
-                    <span class="leader-title">{p.data.title}</span>
-                    <span class="leader-dots" aria-hidden="true"></span>
-                    <span class="leader-num" aria-hidden="true">{folio(p)}</span>
-                  </a>
-                </li>
+                <li><a href={`#${p.id}`} data-goto>{p.data.title}</a></li>
               ))}
             </ul>
           </li>
@@ -62,22 +51,17 @@ const folio = (project: Project) => String(projects.indexOf(project) + 1).padSta
       </ol>
     </section>
 
-    {projects.map((project) => <ProjectPage project={project} number={folio(project)} />)}
-    <span class="spine" aria-hidden="true"><span>Projects</span></span>
+    {projects.map((project) => <ProjectPage project={project} />)}
   </div>
 
   <div class="binder-controls" data-controls hidden>
-    <button type="button" class="pill" data-prev>
+    <button type="button" class="binder-btn" data-prev>
       <span aria-hidden="true">←</span> Back
     </button>
-    <div class="binder-position" aria-hidden="true">
-      <p class="binder-counter" data-counter></p>
-      <div class="binder-progress"></div>
-    </div>
-    <button type="button" class="pill" data-next>
+    <p class="binder-counter ink-label" aria-hidden="true" data-counter></p>
+    <button type="button" class="binder-btn" data-next>
       Turn page <span aria-hidden="true">→</span>
     </button>
-    <p class="binder-hint">arrow keys or swipe to flip</p>
     <p class="sr-only" aria-live="polite" data-announce></p>
   </div>
 </div>
@@ -92,7 +76,6 @@ const folio = (project: Project) => String(projects.indexOf(project) + 1).padSta
     var current = Math.max(named, 0);
     pages[current].classList.add('is-current');
     root.classList.add('is-flip');
-    root.style.setProperty('--read', current / (pages.length - 1));
     root.querySelector('[data-counter]').textContent = current ? current + ' / ' + (pages.length - 1) : 'index';
     [].forEach.call(root.querySelectorAll('[data-tab]'), function (tab) {
       if (tab.dataset.tab === pages[current].dataset.year) tab.setAttribute('aria-current', 'true');
