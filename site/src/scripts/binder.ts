@@ -100,10 +100,17 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
     next.setAttribute('aria-disabled', String(current === pages.length - 1));
   }
 
+  // A page is made focusable only as focus is sent to it. Were it focusable in
+  // the markup, arriving on a #page link would focus it and draw its frame.
+  function focus(page: HTMLElement) {
+    page.tabIndex = -1;
+    page.focus({ preventScroll: true });
+  }
+
   function goTo(target: number, { focusPage = false } = {}) {
     target = Math.min(Math.max(target, 0), pages.length - 1);
     if (target === current) {
-      if (focusPage) pages[current].focus({ preventScroll: true });
+      if (focusPage) focus(pages[current]);
       return;
     }
     settle?.();
@@ -120,7 +127,7 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
     announce.textContent = current
       ? `Page ${current} of ${pages.length - 1}: ${to.dataset.label}`
       : 'Contents';
-    if (hadFocus || focusPage) to.focus({ preventScroll: true });
+    if (hadFocus || focusPage) focus(to);
 
     if (reducedMotion.matches) return;
 
