@@ -32,20 +32,17 @@ const [before, after] = site.hero.headline.split('{accent}');
 </header>
 
 <script>
-  type Tok = [string, string];
-  const TOKCLASS: Record<string, string> = {
-    kw: 'tok-kw', type: 'tok-type', prop: 'tok-prop',
-    str: 'tok-str', num: 'tok-num', com: 'tok-com', fn: 'tok-fn', pl: '',
-  };
+  import { TOKCLASS, escapeHtml } from '../lib/code';
+  import type { Tok } from '../config';
+
   const dataEl = document.getElementById('hero-code');
   const codeEl = document.getElementById('code');
   if (dataEl && codeEl) {
     const CODE: Tok[][] = JSON.parse(dataEl.textContent || '[]');
-    const esc = (s: string) =>
-      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Server already rendered the full snippet; only animate when motion is allowed.
-    if (!reduced) {
+    // If the 1.5s safety already revealed the full snippet, leave it alone rather than restarting over it.
+    if (!reduced && document.documentElement.classList.contains('js-typing')) {
       let li = 0, ti = 0, ci = 0, out = '';
       const caret = '<span class="caret" aria-hidden="true"></span>';
       const lineStart = (i: number) => `<span class="ln">${i + 1}</span>`;
@@ -57,7 +54,7 @@ const [before, after] = site.hero.headline.split('{accent}');
           if (ci < txt.length) {
             const chunk = txt.slice(ci, ci + 6);
             ci += 6;
-            out += `<span class="${TOKCLASS[t] ?? ''}">${esc(chunk)}</span>`;
+            out += `<span class="${TOKCLASS[t] ?? ''}">${escapeHtml(chunk)}</span>`;
           } else { ti++; ci = 0; }
         } else {
           li++; ti = 0; ci = 0;

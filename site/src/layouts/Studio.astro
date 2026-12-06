@@ -32,6 +32,7 @@ const year = new Date().getFullYear();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andy Wong" />
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#F3F0E8" />
     <!-- Reveal animations only hide content once we know JS will un-hide it. -->
@@ -40,9 +41,12 @@ const year = new Date().getFullYear();
         var d = document.documentElement;
         d.classList.add('js');
         // Safety net: if the reveal observer never starts, stop hiding content.
-        setTimeout(function () {
-          if (!d.hasAttribute('data-reveal-ready')) d.classList.remove('js');
-        }, 3000);
+        document.addEventListener('DOMContentLoaded', function () {
+          // Deferred/module scripts have run by now; a missing flag means the reveal script failed.
+          setTimeout(function () {
+            if (!d.hasAttribute('data-reveal-ready')) d.classList.remove('js');
+          }, 0);
+        });
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

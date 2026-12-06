@@ -6,7 +6,8 @@ export const TOKCLASS: Record<string, string> = {
   str: 'tok-str', num: 'tok-num', com: 'tok-com', fn: 'tok-fn', pl: '',
 };
 
-const esc = (s: string) =>
+/** Escapes text for safe insertion into HTML (also used by the hero typing script). */
+export const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 /** Server-renders a tokenized snippet as line-numbered, highlighted HTML. */
@@ -15,7 +16,7 @@ export const renderCode = (code: Tok[][]) =>
     .map((line, i) => {
       const ln = `<span class="ln">${i + 1}</span>`;
       const toks = line
-        .map(([t, txt]) => `<span class="${TOKCLASS[t] ?? ''}">${esc(txt)}</span>`)
+        .map(([t, txt]) => `<span class="${TOKCLASS[t] ?? ''}">${escapeHtml(txt)}</span>`)
         .join('');
       return ln + toks;
     })
