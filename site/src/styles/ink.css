@@ -7,8 +7,9 @@
  */
 
 /* Metric-matched stand-ins, so text barely moves when the web fonts land. */
-@font-face{font-family:'Serif Fallback';src:local('Georgia');size-adjust:82%;ascent-override:121%;descent-override:38%;line-gap-override:0%}
-@font-face{font-family:'Sans Fallback';src:local('Arial');size-adjust:104%;ascent-override:97%;descent-override:28%;line-gap-override:0%}
+@font-face{font-family:'InkSerifFallback';src:local('Georgia');size-adjust:75.3%;ascent-override:131.5%;descent-override:41%;line-gap-override:0%}
+@font-face{font-family:'InkSerifFallback';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:85.6%;ascent-override:115.6%;descent-override:36%;line-gap-override:0%}
+@font-face{font-family:'InkSansFallback';src:local('Arial');size-adjust:102.6%;ascent-override:98.4%;descent-override:28.3%;line-gap-override:0%}
 
 html.theme-ink,.ink{
   --bg:#0F0E0B;
@@ -23,9 +24,9 @@ html.theme-ink,.ink{
   --accent:#9AA6FF;
   --accent-deep:#2438F5;
   --type:var(--accent);
-  --serif:'Instrument Serif','Serif Fallback',ui-serif,Georgia,serif;
+  --serif:'Instrument Serif','InkSerifFallback',ui-serif,Georgia,serif;
   --display:var(--serif);
-  --body:'Geist','Sans Fallback',ui-sans-serif,system-ui,sans-serif;
+  --body:'Geist','InkSansFallback',ui-sans-serif,system-ui,sans-serif;
   --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.2,.7,.1,1);
   /* Film grain. Painted into backgrounds, so it never sits over a moving page. */
