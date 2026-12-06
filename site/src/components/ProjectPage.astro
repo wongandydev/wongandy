@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import DemoStage from './DemoStage.astro';
+import { categoryLabel, formatDateRange, timelineYear, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { title, category, role, cover, coverAlt, links, note, tech, demo } = project.data;
+const { Content } = await render(project);
+const titleId = `${project.id}-title`;
+// Square art fills the tile; anything else is shown whole.
+const square = cover && cover.width === cover.height;
+// With a demo, the cover is what shows until it runs.
+const Media = demo ? DemoStage : Fragment;
+---
+
+<article
+  class="bpage"
+  id={project.id}
+  data-page
+  data-year={timelineYear(project)}
+  data-label={`${title}, ${timelineYear(project)}`}
+  aria-labelledby={titleId}
+>
+  <div class="bpage-media">
+    <div class="plate">
+      <Media project={project}>
+        {cover ? (
+          <div class={square ? 'cover' : 'cover cover-whole'}>
+            <Image src={cover} alt={coverAlt || title} widths={[320, 640]} sizes="320px" />
+          </div>
+        ) : (
+          <div class="cover cover-blank" aria-hidden="true"><span>{title}</span></div>
+        )}
+      </Media>
+    </div>
+  </div>
+
+  <div class="bpage-info">
+    <p class="ink-label">{formatDateRange(project)}</p>
+    <h2 class="ink-title" id={titleId}>{title}</h2>
+    <p class={role ? 'bpage-role' : 'bpage-role bpage-category'}>{role ?? categoryLabel[category]}</p>
+    <div class="bpage-body"><Content /></div>
+
+    {tech.length > 0 && (
+      <ul class="bpage-tech ink-label" aria-label="Built with">
+        {tech.map((t) => <li>{t}</li>)}
+      </ul>
+    )}
+
+    {links.length > 0 && (
+      <div class="bpage-links">
+        {links.map((link, i) => (
+          <a
+            class={i === 0 ? 'pill pill-accent' : 'ink-link'}
+            href={link.url}
+            {...(link.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            {link.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    )}
+
+    {note && <p class="bpage-note">{note}</p>}
+  </div>
+</article>

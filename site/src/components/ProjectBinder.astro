@@ -1,0 +1,106 @@
+---
+/**
+ * The flip-book. Without JavaScript it is a plain vertical timeline; the script
+ * stacks the pages into one binder and turns between them.
+ */
+import '../styles/binder.css';
+import ProjectPage from './ProjectPage.astro';
+import { timelineYear, type Project } from '../lib/projects';
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+
+// Projects arrive newest first, so each year is a contiguous run.
+const years = [...new Set(projects.map(timelineYear))].map((year) => ({
+  year,
+  items: projects.filter((p) => timelineYear(p) === year),
+}));
+---
+
+<div class="binder" data-binder>
+  <nav class="binder-tabs" aria-label="Jump to a year" data-tabs>
+    <a href="#contents" data-goto data-tab="">index</a>
+    {years.map(({ year, items }) => (
+      <a href={`#${items[0].id}`} data-goto data-tab={year}>{year}</a>
+    ))}
+  </nav>
+
+  <div class="binder-pages" data-pages>
+    <section
+      class="bpage bpage-index"
+      id="contents"
+      data-page
+      data-year=""
+      data-label="Contents"
+      aria-labelledby="contents-title"
+    >
+      <h2 class="ink-title" id="contents-title">Contents</h2>
+      <ol class="toc">
+        {years.map(({ year, items }) => (
+          <li>
+            <span class="toc-year ink-label">{year}</span>
+            <ul>
+              {items.map((p) => (
+                <li><a href={`#${p.id}`} data-goto>{p.data.title}</a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {projects.map((project) => <ProjectPage project={project} />)}
+  </div>
+
+  <div class="binder-controls" data-controls hidden>
+    <button type="button" class="binder-btn" data-prev>
+      <span aria-hidden="true">←</span> Back
+    </button>
+    <p class="binder-counter ink-label" aria-hidden="true" data-counter></p>
+    <button type="button" class="binder-btn" data-next>
+      Turn page <span aria-hidden="true">→</span>
+    </button>
+    <p class="sr-only" aria-live="polite" data-announce></p>
+  </div>
+</div>
+
+{/* Stacks the binder as soon as it is parsed; binder.ts takes over from here. */}
+<script is:inline>
+  (function (root) {
+    var pages = [].slice.call(root.querySelectorAll('[data-pages] > [data-page]'));
+    var controls = root.querySelector('[data-controls]');
+    var id = location.hash.slice(1);
+    var named = pages.findIndex(function (page) { return page.id === id; });
+    var current = Math.max(named, 0);
+    pages[current].classList.add('is-current');
+    root.classList.add('is-flip');
+    root.querySelector('[data-counter]').textContent = current ? current + ' / ' + (pages.length - 1) : 'index';
+    [].forEach.call(root.querySelectorAll('[data-tab]'), function (tab) {
+      if (tab.dataset.tab === pages[current].dataset.year) tab.setAttribute('aria-current', 'true');
+    });
+    controls.hidden = false;
+    var stack = root.querySelector('[data-pages]');
+    stack.style.height = pages[current].offsetHeight + 'px';
+    if (named >= 0) root.scrollIntoView({ block: 'start', behavior: 'instant' });
+    // If the script that turns the pages never arrived, go back to the readable list.
+    addEventListener('load', function () {
+      if (root.dataset.ready) return;
+      root.classList.remove('is-flip');
+      stack.style.height = '';
+      controls.hidden = true;
+    });
+  })(document.currentScript.previousElementSibling);
+</script>
+<span id="binder-stacked" hidden></span>
+
+<script>
+  import { initBinder } from '../scripts/binder';
+  import { initDemos } from '../scripts/demo';
+
+  for (const binder of document.querySelectorAll<HTMLElement>('[data-binder]')) {
+    const demos = initDemos(binder);
+    initBinder(binder, { onLeave: demos.stopWithin });
+  }
+</script>
