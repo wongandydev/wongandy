@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # The Astro site's npm dependencies.
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # All security fixes in one PR instead of one PR per advisory.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      # Routine minor/patch bumps in one PR; majors still come one by one.
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+
+  # Versions of the actions used in .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]

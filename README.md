@@ -17,9 +17,12 @@ site/
     ├── config.ts      # identity, hero copy, contact, nav
     ├── content/       # the file-based content layer (see below)
     ├── components/    # Astro components
+    ├── demos/         # in-page project emulations
     ├── layouts/       # Base.astro
-    ├── pages/         # index.astro
-    └── styles/        # global.css
+    ├── lib/           # shared project sorting and date formatting
+    ├── pages/         # index.astro, projects.astro
+    ├── scripts/       # browser code for the binder and demos
+    └── styles/        # global.css (site theme), ink.css (dark studio), binder.css
 ```
 
 ## Editing content
@@ -30,7 +33,7 @@ and the section fills itself in, no code changes:
 | Directory                     | Drives                      |
 | :---------------------------- | :-------------------------- |
 | `src/content/experience/*.md` | the work timeline           |
-| `src/content/projects/*.md`   | the portfolio grid          |
+| `src/content/projects/*.md`   | the binder at `/projects/`  |
 | `src/content/writing/*.md`    | writing / "elsewhere" links |
 | `src/content/skills/*.json`   | the toolchain groups        |
 | `src/content/metrics/*.json`  | the headline career metrics |
@@ -47,6 +50,36 @@ Instrument Serif + Geist, one ultramarine accent — via
 portfolio's `global.css`, so the two styles can evolve independently.
 
 To swap the résumé, replace `site/public/Resume.pdf`.
+
+## Project pages and demos
+
+Each file in `src/content/projects/` is one page of the binder, ordered by
+when it ended (latest first). A project is filed under the year of its `end`,
+or of its `start` if it has no `end`; `end: present` files it under "now".
+Only `title` and `start` are required:
+
+```yaml
+title: My App
+start: "2024-03"          # "YYYY" or "YYYY-MM", in quotes
+end: present              # optional
+category: personal        # work | client | personal
+cover: ../../assets/images/my-app.png
+links:                    # the first one is the main button
+  - { label: App Store, url: "https://apps.apple.com/..." }
+```
+
+Add a `demo` to put a run button under the cover. Nothing is loaded until a
+visitor presses it, and turning the page stops it.
+
+| `kind`    | Use it for                                          | Needs                                  |
+| :-------- | :-------------------------------------------------- | :------------------------------------- |
+| `screens` | screenshots and GIF recordings                      | `screens: [{ src, alt }]`              |
+| `video`   | a video file                                        | `src: /demos/x.mp4` (in `public/`)     |
+| `embed`   | a browser simulator, hosted web build, video player | `src:` an `https` URL or a site path   |
+| `app`     | an emulation written for this site                  | `module: x` for `src/demos/x.ts`       |
+
+All kinds accept `label` (button text) and `frame` (`phone`, the default, or
+`wide`). For `app`, start from `src/demos/_template.ts`.
 
 ## Aquaen legal and support pages
 

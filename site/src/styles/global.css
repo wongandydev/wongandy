@@ -45,8 +45,8 @@ img{max-width:100%;height:auto;display:block}
 .nav{
   position:sticky;top:0;z-index:50;
   background:rgba(21,23,28,.78);
-  backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
@@ -63,9 +63,12 @@ img{max-width:100%;height:auto;display:block}
   transition:transform .15s ease, box-shadow .15s ease;
 }
 .nav-links a.cta{white-space:nowrap}
-.nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(209,70,49,.35)}
+.nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(240,81,56,.35)}
+.nav-links a[aria-current]{color:var(--text)}
+@media(max-width:860px){.nav-links{gap:8px}.nav-links a[href="/hire/"],.nav-links a[href="/projects/"]{padding-inline:8px}.nav-links a:not(.cta):not([href="/hire/"]):not([href="/projects/"]){display:none}}
 @media(max-width:359px){.nav .wrap{padding-inline:16px}.nav-links a.cta{padding:12px 12px}.brand .dot{margin-right:6px}}
-@media(max-width:860px){.nav-links{gap:8px}.nav-links a[href="/hire/"]{padding-inline:8px}.nav-links a:not(.cta):not([href="/hire/"]){display:none}}
+@media(max-width:480px){.brand .tld{display:none}.nav-links{gap:8px;font-size:12.5px}.nav-links a{white-space:nowrap}.nav-links a.cta{padding:12px 12px}}
+@media(max-width:350px){.nav-links a:not(.cta){display:none}}
 
 /* ---------- Hero ---------- */
 .hero{padding:88px 0 72px;position:relative;overflow:hidden}
@@ -188,32 +191,6 @@ h2{
 .release-body li strong{color:var(--text);font-weight:600}
 /* Inline `code` in a bullet = a metric delta */
 .release-body code{font-family:var(--mono);font-size:.92em;color:var(--num)}
-
-/* ---------- Work / projects ---------- */
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:880px){.work-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.work-grid{grid-template-columns:1fr}}
-.work-card{
-  display:flex;flex-direction:column;
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;color:var(--text);
-  transition:border-color .2s ease, transform .2s ease;
-}
-.work-card:hover{text-decoration:none;border-color:var(--line-strong);transform:translateY(-3px)}
-.work-card .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--raised);border-bottom:1px solid var(--line)}
-.work-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-.work-card:hover .thumb img{transform:scale(1.04)}
-.work-card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.work-card .name{font-family:var(--display);font-weight:600;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.work-card .name .arrow{color:var(--faint);font-family:var(--mono);transition:transform .2s ease,color .2s ease}
-.work-card:hover .name .arrow{transform:translate(3px,-3px);color:var(--type)}
-.work-card p{color:var(--muted);font-size:14.5px;margin:0}
-.work-card .chips{margin-top:auto;padding-top:4px}
-.work-group + .work-group{margin-top:40px}
-.work-group > h3{
-  font-family:var(--mono);font-size:13px;color:var(--comment);margin-bottom:18px;font-weight:500;
-}
-.work-group > h3::before{content:"// "}
 
 /* ---------- Skills ---------- */
 .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}

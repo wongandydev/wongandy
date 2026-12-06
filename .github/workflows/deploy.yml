@@ -6,6 +6,10 @@ on:
     branches: [main]
   # ...and allow manual runs from the Actions tab.
   workflow_dispatch:
+  # ...and daily: merges done by auto-merge use the Actions token, and
+  # GitHub doesn't start workflows for pushes made with that token.
+  schedule:
+    - cron: "0 9 * * *"
 
 # Least privilege by default; the deploy job adds what Pages needs.
 permissions:

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectBinder from '../components/ProjectBinder.astro';
+import { firstYear, getProjects } from '../lib/projects';
+import { site } from '../config';
+
+const projects = await getProjects();
+const since = firstYear(projects);
+---
+
+<Base
+  title={`Projects — ${site.name}`}
+  description={`A timeline of the apps and products ${site.name} has built since ${since}.`}
+  theme="ink"
+>
+  {/* Hold the first paint until the binder is stacked, so it never shows as a list first. */}
+  <link slot="head" rel="expect" href="#binder-stacked" blocking="render" />
+  <main class="binder-section">
+    <div class="wrap">
+      <header class="binder-head">
+        <h1 class="ink-title">The project <em>binder</em></h1>
+        <p class="binder-lede">
+          {projects.length} projects since {since}, newest first. Flip through them, or jump to a year.
+        </p>
+      </header>
+
+      <ProjectBinder projects={projects} />
+    </div>
+  </main>
+</Base>

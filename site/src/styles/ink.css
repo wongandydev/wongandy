@@ -1,0 +1,130 @@
+/*
+ * Ink — the studio design language (Instrument Serif + Geist, one ultramarine
+ * accent used sparingly, quiet hairlines), in dark. Everything is scoped:
+ * `html.theme-ink` themes a whole page (/projects/), `.ink` a single section
+ * (the binder preview on the home page). The :root theme in global.css is
+ * left alone.
+ */
+
+/* Metric-matched stand-ins, so text barely moves when the web fonts land. */
+@font-face{font-family:'InkSerifFallback';src:local('Georgia');size-adjust:75.3%;ascent-override:131.5%;descent-override:41%;line-gap-override:0%}
+@font-face{font-family:'InkSerifFallback';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:85.6%;ascent-override:115.6%;descent-override:36%;line-gap-override:0%}
+@font-face{font-family:'InkSansFallback';src:local('Arial');size-adjust:102.6%;ascent-override:98.4%;descent-override:28.3%;line-gap-override:0%}
+
+html.theme-ink,.ink{
+  --bg:#0F0E0B;
+  --surface:#1A1915;
+  --paper:#EDE9DD;
+  --text:#F3F0E8;
+  --muted:#B5B1A5;
+  --faint:#948F83;
+  --line:rgba(243,240,232,.1);
+  --line-strong:rgba(243,240,232,.2);
+  --accent:#9AA6FF;
+  --accent-deep:#2438F5;
+  /* Links read as text; the accent is spent on the title word and the main button. */
+  --type:var(--text);
+  --serif:'Instrument Serif','InkSerifFallback',ui-serif,Georgia,serif;
+  --display:var(--serif);
+  --body:'Geist','InkSansFallback',ui-sans-serif,system-ui,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:dark;
+}
+.ink,.theme-ink body{color:var(--text);font-family:var(--body)}
+/* A trace of film grain on the binder page's ground. It is part of the
+   background, so nothing sits over the turning page. */
+.theme-ink body{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .88 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--bg);
+}
+.theme-ink{background:#0F0E0B;scroll-behavior:auto}
+.theme-ink ::selection,.ink ::selection{background:var(--accent-deep);color:#fff}
+
+/* ---------- Between pages ---------- */
+/* Native cross-document view transitions: the nav holds still, and the list on
+   the home page opens out into the binder. Base.astro drops a name whose
+   element is off screen, so nothing flies in from nowhere. */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(*){animation-duration:.7s;animation-timing-function:cubic-bezier(.65,0,.2,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+}
+.nav{view-transition-name:site-nav}
+.teaser-list,.is-flip .binder-pages{view-transition-name:binder}
+/* The two ends differ in shape: fill the moving frame from the top rather than
+   stretch. Their text differs too, so one clears before the other arrives. */
+::view-transition-old(binder),::view-transition-new(binder){height:100%;object-fit:cover;object-position:left top;mix-blend-mode:normal}
+::view-transition-old(binder),::view-transition-old(site-nav){animation:ink-out .24s ease-out both}
+::view-transition-new(binder),::view-transition-new(site-nav){animation:ink-in .44s .18s ease-out both}
+@keyframes ink-out{to{opacity:0}}
+@keyframes ink-in{from{opacity:0}}
+/* Keeps the nav's ground solid between its two sets of lettering. */
+::view-transition-group(site-nav){background:#121210}
+
+/* ---------- Shared pieces ---------- */
+/* The one small-label style. */
+.ink-label,.theme-ink footer{
+  font-family:var(--mono);font-size:11.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+}
+.ink-title{
+  font-family:var(--serif);font-weight:400;line-height:.95;letter-spacing:-.018em;
+}
+.ink-title em{color:var(--accent);letter-spacing:-.01em}
+/* The main button, and its quieter companion: an underlined line of text. */
+.pill,.ink-link{
+  display:inline-flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;
+  font-family:var(--body);font-size:14.5px;font-weight:500;line-height:1.2;color:var(--text);
+}
+.pill{
+  justify-content:center;padding:12px 22px;border:0;border-radius:999px;text-align:center;
+  transition:background-color .3s var(--ease),color .3s var(--ease);
+}
+.pill-accent{background:var(--accent-deep);color:#fff}
+.pill-accent:hover{background:var(--paper);color:#12110D}
+.ink-link{
+  padding:0;border:0;background:none;
+  text-decoration:underline 1px var(--line-strong);text-underline-offset:7px;transition:text-decoration-color .3s var(--ease);
+}
+.pill:hover{text-decoration:none}
+.ink-link:hover{text-decoration:underline 1px currentColor;text-underline-offset:7px}
+.pill span,.ink-link span{display:inline-block;transition:transform .35s var(--ease)}
+.pill:hover span,.ink-link:hover span{transform:translateX(3px)}
+.ink a:focus-visible,.ink button:focus-visible,.theme-ink a:focus-visible,.theme-ink button:focus-visible{outline-color:var(--accent)}
+.ink .pill:focus-visible,.theme-ink .pill:focus-visible{border-radius:999px}
+
+/* ---------- Page chrome, on fully themed pages ---------- */
+.theme-ink .nav{background:rgba(15,14,11,.84);border-bottom-color:var(--line)}
+.theme-ink .brand{font-family:var(--serif);font-size:25px;letter-spacing:-.005em;gap:11px;line-height:1}
+.theme-ink .brand .dot{width:6px;height:6px;background:var(--faint);box-shadow:none}
+.theme-ink .brand .tld{color:var(--faint);margin-left:-11px}
+.theme-ink .nav-links{font-family:var(--body);font-size:14px;text-transform:capitalize}
+.theme-ink .nav-links a{color:var(--muted);transition:color .25s var(--ease)}
+.theme-ink .nav-links a:hover,.theme-ink .nav-links a[aria-current]{color:var(--text)}
+.theme-ink .nav-links a[aria-current]{text-decoration:underline 1px;text-underline-offset:8px}
+.theme-ink .nav-links a.cta{
+  text-transform:none;font-weight:500;color:#12110D;background:var(--paper);border-radius:999px;padding:7px 17px;
+}
+.theme-ink .nav-links a.cta:hover{background:#fff;color:#12110D;box-shadow:none}
+.theme-ink footer{border-top-color:var(--line)}
+@media(max-width:480px){.theme-ink .brand{font-size:22px}.theme-ink .nav-links{font-size:13px}.theme-ink .nav-links a.cta{padding:6px 13px}}
+
+/* ---------- The binder preview on the home page ---------- */
+/* No ground of its own: it sits on the home page like its neighbours. */
+.teaser-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(48px,8vw,112px);align-items:center}
+.teaser h2{margin-top:22px;font-size:clamp(52px,6.6vw,80px)}
+.teaser h2 em{display:block}
+.teaser-lede{margin:24px 0 34px;max-width:32ch;font-size:17.5px;color:var(--muted)}
+.teaser-list{list-style:none}
+.teaser-list li + li{border-top:1px solid var(--line)}
+.teaser-list a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:22px 0;color:var(--text)}
+.teaser-list a:hover{text-decoration:none}
+.teaser-title{
+  min-width:0;font-family:var(--serif);font-size:clamp(23px,2.4vw,29px);line-height:1.15;overflow-wrap:anywhere;
+  text-decoration:underline 1px transparent;text-underline-offset:6px;transition:text-decoration-color .3s var(--ease);
+}
+.teaser-list a:hover .teaser-title{text-decoration-color:currentColor}
+.teaser-list a:focus-visible{border-radius:2px;outline-offset:2px}
+@media(max-width:880px){.teaser-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.teaser-list a{padding:17px 0}}

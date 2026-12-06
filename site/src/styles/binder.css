@@ -1,0 +1,208 @@
+/* The project binder (/projects/). Tokens and shared pieces come from ink.css.
+   One surface, the page, and one soft shadow, under whatever a page shows. */
+
+.binder-section{padding:clamp(40px,6vw,72px) 0 112px}
+.binder-head{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 64px;align-items:end;
+  margin-bottom:clamp(36px,4.5vw,56px);
+}
+.binder-head h1{margin:0;font-size:clamp(52px,6vw,72px);white-space:nowrap}
+.binder-head .binder-lede{justify-self:end;max-width:34ch;color:var(--muted);font-size:15.5px}
+@media(max-width:860px){
+  .binder-head{grid-template-columns:minmax(0,1fr)}
+  .binder-head h1{font-size:clamp(38px,12.4vw,72px);white-space:normal}
+  .binder-head .binder-lede{justify-self:start}
+}
+
+.binder{--lift:0 34px 56px -30px rgba(0,0,0,.85);scroll-margin-top:84px}
+
+/* ---------- Tabs: one per year ---------- */
+.binder-tabs{
+  display:flex;gap:30px;overflow-x:auto;margin-bottom:14px;scrollbar-width:none;
+}
+.binder-tabs::-webkit-scrollbar{display:none}
+.binder-tabs a{
+  flex:none;display:block;padding:11px 0;color:var(--faint);
+  font-size:14.5px;line-height:22px;text-transform:capitalize;transition:color .3s var(--ease);
+}
+.binder-tabs a:hover{color:var(--text);text-decoration:none}
+.binder-tabs a[aria-current]{color:var(--text);text-decoration:underline 1px;text-underline-offset:9px}
+.binder .binder-tabs a:focus-visible{outline-offset:-2px;border-radius:3px}
+
+/* ---------- Pages ---------- */
+.bpage{
+  position:relative;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  min-height:540px;
+  background:var(--surface);
+  border-radius:2px 8px 8px 2px;
+  scroll-margin-top:84px;
+}
+.bpage:focus{outline:none}
+.bpage:focus-visible{outline:1px solid var(--accent);outline-offset:-8px}
+
+/* Unstacked (no JavaScript): a timeline you scroll. */
+.binder:not(.is-flip) .bpage{margin-bottom:20px}
+
+/* Stacked: every page shares one grid cell, so the binder keeps one height. */
+.is-flip .binder-pages{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  position:relative;perspective:3600px;perspective-origin:0 50%;align-items:start;
+  touch-action:pan-y pinch-zoom;
+}
+.is-flip .bpage{
+  grid-area:1/1;visibility:hidden;scroll-margin-top:144px;
+  /* The only sign of the binding: the paper dips into it. */
+  background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 36px),var(--surface);
+}
+.is-flip .bpage.is-current,
+.is-flip .bpage.is-beneath{visibility:visible;z-index:1}
+.is-flip .bpage.is-turning{
+  visibility:visible;z-index:2;
+  transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  will-change:transform;
+}
+/* binder.ts sets the height to the current page's; it eases once the page has settled. */
+@media(prefers-reduced-motion:no-preference){
+  .binder.is-settled .binder-pages{transition:height .4s var(--ease)}
+}
+/* Added by binder.ts for the length of a turn. */
+.turn-shade,.turn-cast,.turn-shadow{position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+/* Light across the lifting sheet: shaded at the fold, a faint sheen, a lit free edge. */
+.turn-shade{
+  z-index:2;
+  background:
+    linear-gradient(270deg,rgba(243,240,232,.2) 0 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.14) 18%,rgba(243,240,232,.045) 50%,rgba(0,0,0,.12) 76%,rgba(0,0,0,.36));
+}
+/* The shadow it throws on the page beneath, trailing its free edge. */
+.turn-cast{z-index:2;overflow:hidden}
+.turn-shadow{background:linear-gradient(90deg,rgba(0,0,0,.36),rgba(0,0,0,.66) 68%,rgba(0,0,0,.3) 84%,transparent)}
+
+/* ---------- Page contents ---------- */
+.bpage-media{display:flex;justify-content:center;align-items:center;min-width:0;padding:64px 32px 64px 64px}
+.bpage-info{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;
+  padding:64px 64px 64px 40px;
+}
+.bpage-info h2{margin-top:18px;font-size:clamp(40px,4.8vw,58px);line-height:.98;overflow-wrap:anywhere;text-wrap:balance}
+.bpage-role{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.25;color:var(--muted)}
+.bpage-category::first-letter{text-transform:uppercase}
+.bpage-body{margin-top:28px;max-width:44ch;color:var(--muted);font-size:16px;line-height:1.75;text-wrap:pretty}
+.bpage-body p + p{margin-top:12px}
+.bpage-tech.ink-label{text-transform:none;letter-spacing:.05em}
+.bpage-tech{list-style:none;display:flex;flex-wrap:wrap;gap:4px 0;margin-top:28px}
+.bpage-tech li:not(:last-child)::after{content:"·";content:"·" / "";margin:0 10px}
+.bpage-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:32px}
+.bpage-note{margin-top:20px;font-size:13px;color:var(--faint)}
+
+/* ---------- Art ---------- */
+.plate{width:min(100%,320px)}
+.cover{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:25%;box-shadow:var(--lift)}
+/* Keeps dark art from dissolving into the page. */
+.cover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(243,240,232,.07)}
+.cover img{width:100%;height:100%;object-fit:cover}
+/* Art that isn't square is shown whole. */
+.cover-whole{background:#fff}
+.cover-whole img{object-fit:contain;padding:26px}
+/* No art: the project's own name, quietly, on a plain tile. */
+.cover-blank{
+  display:flex;align-items:center;justify-content:center;padding:13%;background:#211F1A;
+  font-family:var(--serif);font-style:italic;font-size:38px;line-height:1.08;text-align:center;color:var(--muted);
+}
+.cover-blank span{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+
+/* ---------- Demo stage ---------- */
+.stage{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.stage-idle{display:flex;justify-content:center;width:100%}
+.stage-idle[hidden],.stage-live[hidden],.stage-toggle[hidden]{display:none}
+.stage noscript a{display:block;font-family:var(--mono);font-size:13px;text-align:center}
+.stage-live{
+  overflow:hidden;background:#000;border:1px solid var(--line-strong);
+  box-shadow:var(--lift);
+}
+.stage[data-frame="phone"] .stage-live{
+  box-sizing:content-box;
+  width:min(calc(100% - 16px),230px);aspect-ratio:var(--screen,9/19.5);
+  border:8px solid #060606;border-radius:30px;outline:1px solid var(--line-strong);
+}
+.stage[data-frame="wide"] .stage-live{width:100%;aspect-ratio:var(--screen,16/10);border-radius:8px}
+.stage-live > *{display:block;width:100%;height:100%;border:0}
+.stage-live video{object-fit:contain}
+.stage-screens{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.stage-screens img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start}
+.stage-app{overflow:auto;background:var(--bg);color:var(--text);padding:20px}
+
+/* ---------- Contents page ---------- */
+.bpage-index{display:block;padding:52px 64px 22px}
+.bpage-index h2{margin:0 0 34px;font-size:clamp(44px,4.8vw,58px)}
+.toc{list-style:none;columns:3 190px;column-gap:48px}
+.toc > li{break-inside:avoid;padding-bottom:30px}
+.toc-year{display:block;margin-bottom:8px}
+.toc ul{list-style:none}
+.toc a{
+  display:block;padding:5px 0;color:var(--text);font-size:15px;line-height:1.4;
+  text-decoration:underline 1px transparent;text-underline-offset:5px;transition:text-decoration-color .3s var(--ease);
+}
+.toc a:hover{text-decoration:underline 1px currentColor;text-underline-offset:5px}
+.toc a:focus-visible{border-radius:2px;outline-offset:0}
+
+/* ---------- Controls ---------- */
+.binder-controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 40px;margin-top:22px}
+.binder-controls[hidden]{display:none}
+.binder-btn{
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;
+  border:0;background:none;cursor:pointer;color:var(--muted);font-family:var(--body);font-size:14.5px;white-space:nowrap;
+  transition:color .3s var(--ease),opacity .3s var(--ease);
+}
+.binder-btn span{display:inline-block;transition:transform .35s var(--ease)}
+.binder-btn:hover{color:var(--text)}
+.binder-btn[data-prev]{justify-self:end}
+.binder-btn[data-next]{justify-self:start}
+.binder-btn[data-prev]:hover span{transform:translateX(-3px)}
+.binder-btn[data-next]:hover span{transform:translateX(3px)}
+.binder-btn[aria-disabled="true"]{opacity:.3;cursor:default;color:var(--muted)}
+.binder-btn[aria-disabled="true"] span{transform:none}
+.theme-ink .binder-btn:focus-visible{border-radius:4px;outline-offset:0}
+.binder-counter{min-width:8ch;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(max-width:920px){
+  .bpage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .bpage-media{padding:48px 28px 8px}
+  .bpage-info{justify-content:flex-start;padding:36px 40px 56px}
+  .bpage-index{display:block;padding:40px 40px 24px}
+}
+@media(max-width:600px){
+  /* The page reaches a little into the margin: it needs the width. */
+  .binder{margin-inline:-12px}
+  /* The strip scrolls here: its edges fade rather than cut, and rest clear of the fade. */
+  .binder-tabs{
+    gap:24px;padding-inline:24px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 28px),transparent);
+  }
+  .bpage-media{padding:40px 22px 0}
+  .bpage-info{padding:30px 22px 48px}
+  .bpage-info h2{font-size:40px}
+  .plate{width:min(100%,224px)}
+  .cover-whole img{padding:18px}
+  .cover-blank{font-size:28px}
+  .bpage-index{padding:30px 22px 8px}
+  .bpage-index h2{margin-bottom:24px;font-size:44px}
+  .toc{columns:1}
+  .toc > li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 10px;padding-bottom:18px}
+  .toc-year{margin:0;padding-top:6px}
+  .toc a{padding:4px 0;font-size:14.5px}
+  /* The controls dock to the foot of the screen while the binder is in view. */
+  .binder-controls{
+    position:sticky;bottom:0;z-index:10;grid-template-columns:1fr auto 1fr;gap:0 8px;margin-top:12px;padding:6px 16px;
+    background:rgba(15,14,11,.9);border-top:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+  }
+  .binder-controls[hidden]{display:none}
+  .binder-btn[data-prev]{justify-self:start}
+  .binder-btn[data-next]{justify-self:end}
+  .bpage a,.bpage button{scroll-margin-bottom:76px}
+}

@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import BinderTeaser from '../components/BinderTeaser.astro';
 import { site } from '../config';
 
 // Everything below is driven by the file-based content layer.
@@ -12,12 +12,6 @@ const experience = (await getCollection('experience')).sort((a, b) => b.data.ord
 const releases = await Promise.all(
   experience.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))
 );
-
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const workGroups = [
-  { key: 'client', label: 'client work', items: projects.filter((p) => p.data.category === 'client') },
-  { key: 'personal', label: 'personal projects', items: projects.filter((p) => p.data.category === 'personal') },
-].filter((g) => g.items.length > 0);
 
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b.data.order);
@@ -63,46 +57,8 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
     </div>
   </section>
 
-  <!-- Selected work -->
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">work</p>
-        <h2>Selected work</h2>
-        <p>Products I’ve shipped — for clients and for the fun of it.</p>
-      </div>
-
-      {workGroups.map((group) => (
-        <div class="work-group">
-          <h3>{group.label}</h3>
-          <div class="work-grid">
-            {group.items.map((p) => {
-              const Tag = p.data.link ? 'a' : 'div';
-              const attrs = p.data.link
-                ? { href: p.data.link, target: '_blank', rel: 'noopener' }
-                : {};
-              return (
-                <Tag class="work-card reveal" {...attrs} aria-labelledby={p.data.link ? `work-${p.id}` : undefined}>
-                  <div class="thumb">
-                    <Image src={p.data.cover} alt="" width={480} height={300} />
-                  </div>
-                  <div class="body">
-                    <span class="name" id={p.data.link ? `work-${p.id}` : undefined}>{p.data.title}{p.data.link && <><span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></>}</span>
-                    <p>{p.body?.trim()}</p>
-                    {p.data.tech.length > 0 && (
-                      <div class="chips">
-                        {p.data.tech.map((t) => <span class="chip">{t}</span>)}
-                      </div>
-                    )}
-                  </div>
-                </Tag>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
+  <!-- Projects: a way into the binder at /projects/ -->
+  <BinderTeaser />
 
   <!-- Skills -->
   <section id="skills">

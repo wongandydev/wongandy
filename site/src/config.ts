@@ -42,8 +42,9 @@ export const site = {
 
   // Root-relative ("/#…") so the nav works from every page, not just "/".
   nav: [
+    // Root-relative, so they work from /projects/ too.
     { label: 'experience', href: '/#experience' },
-    { label: 'work', href: '/#work' },
+    { label: 'projects', href: '/projects/' },
     { label: 'skills', href: '/#skills' },
     { label: 'elsewhere', href: '/#elsewhere' },
     { label: 'hire', href: '/hire/' },
