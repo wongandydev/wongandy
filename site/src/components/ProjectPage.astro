@@ -6,7 +6,8 @@ import { categoryLabel, formatDateRange, timelineYear, type Project } from '../l
 
 interface Props {
   project: Project;
-  number: number;
+  /** Zero-padded page number. */
+  number: string;
 }
 const { project, number } = Astro.props;
 const { title, category, role, cover, coverAlt, links, note, tech, demo } = project.data;
@@ -16,10 +17,12 @@ const titleId = `${project.id}-title`;
 const square = cover && cover.width === cover.height;
 // With a demo, the cover is what shows until it runs.
 const Media = demo ? DemoStage : Fragment;
+// Neighbouring typographic plates are lit from different sides.
+const lightFrom = [82, 18, 50][Number(number) % 3];
 ---
 
 <article
-  class={`bpage cat-${category}`}
+  class="bpage"
   id={project.id}
   data-page
   data-year={timelineYear(project)}
@@ -27,29 +30,40 @@ const Media = demo ? DemoStage : Fragment;
   aria-labelledby={titleId}
   tabindex="-1"
 >
+  <p class="bpage-head">
+    <span>{categoryLabel[category]}</span>
+    <span aria-hidden="true">{timelineYear(project)}</span>
+  </p>
+
   <div class="bpage-media">
-    <Media project={project}>
-      {cover ? (
-        <div class={square ? 'cover' : 'cover cover-whole'}>
-          <Image src={cover} alt={coverAlt || title} widths={[320, 640]} sizes="320px" />
-        </div>
-      ) : (
-        <div class="cover cover-type" aria-hidden="true">
-          <span>{title}</span>
-        </div>
-      )}
-    </Media>
+    <div class="plate">
+      <Media project={project}>
+        {cover ? (
+          <div class={square ? 'cover cover-art' : 'cover cover-art cover-whole'}>
+            <Image src={cover} alt={coverAlt || title} widths={[320, 640]} sizes="320px" />
+            <span class="plate-num" aria-hidden="true">Plate {number}</span>
+          </div>
+        ) : (
+          <div class="cover cover-type" aria-hidden="true" style={`--lx:${lightFrom}%`}>
+            <span class="plate-num">Plate {number}</span>
+            <span class="plate-title">{title}</span>
+            <span class="plate-rule"></span>
+            <span class="plate-year">{timelineYear(project)}</span>
+          </div>
+        )}
+      </Media>
+    </div>
   </div>
 
   <div class="bpage-info">
     <p class="bpage-date">{formatDateRange(project)}</p>
-    <h2 id={titleId}>{title}</h2>
-    <p class="bpage-role">{role ?? categoryLabel[category]}</p>
+    <h2 class="ink-title" id={titleId}>{title}</h2>
+    {role && <p class="bpage-role">{role}</p>}
     <div class="bpage-body"><Content /></div>
 
     {tech.length > 0 && (
-      <ul class="chips" aria-label="Built with">
-        {tech.map((t) => <li class="chip">{t}</li>)}
+      <ul class="bpage-tech" aria-label="Built with">
+        {tech.map((t) => <li>{t}</li>)}
       </ul>
     )}
 
@@ -57,7 +71,7 @@ const Media = demo ? DemoStage : Fragment;
       <div class="bpage-links">
         {links.map((link, i) => (
           <a
-            class={i === 0 ? 'btn btn-primary' : 'btn btn-ghost'}
+            class={i === 0 ? 'pill pill-accent' : 'pill'}
             href={link.url}
             {...(link.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
           >
@@ -70,5 +84,5 @@ const Media = demo ? DemoStage : Fragment;
     {note && <p class="bpage-note">{note}</p>}
   </div>
 
-  <span class="bpage-num" aria-hidden="true">{String(number).padStart(2, '0')}</span>
+  <span class="bpage-num" aria-hidden="true">{number}</span>
 </article>

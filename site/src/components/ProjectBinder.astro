@@ -5,7 +5,7 @@
  */
 import '../styles/binder.css';
 import ProjectPage from './ProjectPage.astro';
-import { timelineYear, type Project } from '../lib/projects';
+import { firstYear, timelineYear, type Project } from '../lib/projects';
 
 interface Props {
   projects: Project[];
@@ -17,6 +17,8 @@ const years = [...new Set(projects.map(timelineYear))].map((year) => ({
   year,
   items: projects.filter((p) => timelineYear(p) === year),
 }));
+// Page numbers, as printed in the contents and on each page.
+const folio = (project: Project) => String(projects.indexOf(project) + 1).padStart(2, '0');
 ---
 
 <div class="binder" data-binder>
@@ -37,14 +39,23 @@ const years = [...new Set(projects.map(timelineYear))].map((year) => ({
       aria-labelledby="contents-title"
       tabindex="-1"
     >
-      <h2 id="contents-title">Contents</h2>
+      <div class="index-head">
+        <h2 class="ink-title" id="contents-title">Contents</h2>
+        <p>{firstYear(projects)} — today</p>
+      </div>
       <ol class="toc">
         {years.map(({ year, items }) => (
           <li>
             <span class="toc-year">{year}</span>
             <ul>
               {items.map((p) => (
-                <li class={`cat-${p.data.category}`}><a href={`#${p.id}`} data-goto>{p.data.title}</a></li>
+                <li>
+                  <a class="leader" href={`#${p.id}`} data-goto>
+                    <span class="leader-title">{p.data.title}</span>
+                    <span class="leader-dots" aria-hidden="true"></span>
+                    <span class="leader-num" aria-hidden="true">{folio(p)}</span>
+                  </a>
+                </li>
               ))}
             </ul>
           </li>
@@ -52,16 +63,19 @@ const years = [...new Set(projects.map(timelineYear))].map((year) => ({
       </ol>
     </section>
 
-    {projects.map((project, i) => <ProjectPage project={project} number={i + 1} />)}
-    <span class="binder-rings" aria-hidden="true"><i></i><i></i><i></i></span>
+    {projects.map((project) => <ProjectPage project={project} number={folio(project)} />)}
+    <span class="spine" aria-hidden="true"><span>Projects</span></span>
   </div>
 
   <div class="binder-controls" data-controls hidden>
-    <button type="button" class="btn btn-ghost" data-prev>
+    <button type="button" class="pill" data-prev>
       <span aria-hidden="true">←</span> Back
     </button>
-    <p class="binder-counter" aria-hidden="true" data-counter></p>
-    <button type="button" class="btn btn-ghost" data-next>
+    <div class="binder-position" aria-hidden="true">
+      <p class="binder-counter" data-counter></p>
+      <div class="binder-progress"></div>
+    </div>
+    <button type="button" class="pill" data-next>
       Turn page <span aria-hidden="true">→</span>
     </button>
     <p class="binder-hint">arrow keys or swipe to flip</p>

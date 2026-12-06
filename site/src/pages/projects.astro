@@ -11,13 +11,14 @@ const since = firstYear(projects);
 <Base
   title={`Projects — ${site.name}`}
   description={`A timeline of the apps and products ${site.name} has built since ${since}.`}
+  theme="ink"
 >
   <main class="binder-section">
     <div class="wrap">
       <header class="binder-head">
-        <p class="eyebrow">projects</p>
-        <h1>The project binder</h1>
-        <p>
+        <p class="ink-kicker">Projects</p>
+        <h1 class="ink-title">The project <em>binder</em></h1>
+        <p class="binder-lede">
           {projects.length} projects since {since}, newest first. Flip through them, or jump to a year.
         </p>
       </header>

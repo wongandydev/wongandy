@@ -1,0 +1,164 @@
+/*
+ * Ink — the studio design language (Instrument Serif + Geist, one ultramarine
+ * accent, quiet hairlines) on a warm dark ground. Everything is scoped:
+ * `html.theme-ink` themes a whole page (/projects/), `.ink` a single section
+ * (the binder preview on the home page). The :root theme in global.css is
+ * left alone.
+ */
+
+/* Metric-matched stand-ins, so text barely moves when the web fonts land. */
+@font-face{font-family:'Serif Fallback';src:local('Georgia');size-adjust:82%;ascent-override:121%;descent-override:38%;line-gap-override:0%}
+@font-face{font-family:'Sans Fallback';src:local('Arial');size-adjust:104%;ascent-override:97%;descent-override:28%;line-gap-override:0%}
+
+html.theme-ink,.ink{
+  --bg:#0F0E0B;
+  --surface:#191813;
+  --raised:#22201A;
+  --paper:#EDE9DD;
+  --text:#F3F0E8;
+  --muted:#B5B1A5;
+  --faint:#948F83;
+  --line:rgba(243,240,232,.11);
+  --line-strong:rgba(243,240,232,.22);
+  --accent:#9AA6FF;
+  --accent-deep:#2438F5;
+  --type:var(--accent);
+  --serif:'Instrument Serif','Serif Fallback',ui-serif,Georgia,serif;
+  --display:var(--serif);
+  --body:'Geist','Sans Fallback',ui-sans-serif,system-ui,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  /* Film grain. Painted into backgrounds, so it never sits over a moving page. */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .88 0 0 0 .065 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+.ink,.theme-ink body{
+  background:var(--grain),var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+}
+.theme-ink{background:#0F0E0B}
+.theme-ink ::selection,.ink ::selection{background:var(--accent-deep);color:#fff}
+
+/* ---------- Shared pieces ---------- */
+.ink-kicker{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+}
+.ink-kicker::after{content:"";flex:0 0 48px;height:1px;background:currentColor;opacity:.4}
+.ink-title{
+  font-family:var(--serif);font-weight:400;line-height:.95;letter-spacing:-.018em;
+}
+.ink-title em{color:var(--accent);letter-spacing:-.01em}
+.pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:46px;padding:12px 22px;border:1px solid var(--line-strong);border-radius:999px;
+  background:transparent;color:var(--text);cursor:pointer;
+  font-family:var(--body);font-size:14.5px;font-weight:500;line-height:1.2;text-align:center;
+  transition:background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
+}
+.pill span{transition:transform .35s var(--ease)}
+.pill:hover{text-decoration:none;border-color:var(--text)}
+.pill:hover span{transform:translateX(3px)}
+.pill:active{transform:scale(.98)}
+.pill-accent{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.pill-accent:hover{background:var(--paper);border-color:var(--paper);color:#12110D}
+.ink a:focus-visible,.ink button:focus-visible,.theme-ink a:focus-visible,.theme-ink button:focus-visible{border-radius:999px}
+
+/* A line of a table of contents: title, dotted leader, folio. */
+.leader{display:flex;align-items:baseline;gap:10px;color:var(--text)}
+.leader:hover{text-decoration:none;color:var(--accent)}
+.leader-title{min-width:0;overflow-wrap:anywhere}
+.leader-dots{flex:1 1 16px;min-width:16px;border-bottom:1px dotted var(--line-strong);transform:translateY(-4px);transition:border-color .3s var(--ease)}
+.leader:hover .leader-dots{border-color:var(--accent)}
+.leader-num{font-family:var(--mono);font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+
+/* ---------- Page chrome, on fully themed pages ---------- */
+.theme-ink .nav{background:rgba(15,14,11,.84);border-bottom-color:var(--line)}
+.theme-ink .brand{font-family:var(--serif);font-size:25px;letter-spacing:-.005em;gap:11px;line-height:1}
+.theme-ink .brand .dot{width:7px;height:7px;background:var(--accent);box-shadow:none}
+.theme-ink .brand .tld{color:var(--faint);margin-left:-11px}
+.theme-ink .nav-links{font-family:var(--body);font-size:14px;text-transform:capitalize}
+.theme-ink .nav-links a{color:var(--muted);transition:color .25s var(--ease)}
+.theme-ink .nav-links a:hover,.theme-ink .nav-links a[aria-current]{color:var(--text)}
+.theme-ink .nav-links a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:8px}
+.theme-ink .nav-links a.cta{
+  text-transform:none;font-weight:500;color:#12110D;background:var(--paper);border-radius:999px;padding:7px 17px;
+}
+.theme-ink .nav-links a.cta:hover{background:var(--accent);color:#12110D;box-shadow:none}
+.theme-ink footer{border-top-color:var(--line);font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:480px){.theme-ink .brand{font-size:22px}.theme-ink .nav-links{font-size:13px}.theme-ink .nav-links a.cta{padding:6px 13px}}
+
+/* ---------- The binder preview on the home page ---------- */
+.teaser{
+  padding:clamp(84px,10vw,136px) 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.teaser-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(48px,7vw,96px);align-items:center}
+.teaser h2{margin-top:24px;font-size:clamp(58px,7.4vw,92px);line-height:.92}
+.teaser h2 em{display:block}
+.teaser-lede{margin-top:24px;max-width:34ch;font-size:17.5px;color:var(--muted)}
+.teaser-facts{
+  margin:34px 0 30px;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:6px 28px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+}
+
+/* The monograph itself: cloth spine, a page of latest entries, page edges. */
+.book{position:relative;padding-left:34px;margin-right:10px}
+.book::before{
+  content:"";position:absolute;inset:-9px -14px -9px -4px;
+  background:#08080A;border:1px solid var(--line);border-radius:4px 12px 12px 4px;
+  box-shadow:0 50px 80px -34px rgba(0,0,0,.9),0 0 90px -20px rgba(36,56,245,.22);
+}
+.book::after{
+  content:"";position:absolute;top:5px;bottom:5px;right:-8px;width:8px;
+  background:repeating-linear-gradient(90deg,#5C584E 0 1px,#1C1B16 1px 3px);border-radius:0 3px 3px 0;
+}
+.book-page{
+  position:relative;min-width:0;padding:clamp(24px,3.4vw,42px);
+  background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 56px),var(--grain),var(--surface);
+  border-radius:0 5px 5px 0;
+}
+.book-head{
+  display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line-strong);
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+}
+.teaser-list{list-style:none}
+.teaser-list li{border-bottom:1px solid var(--line)}
+.teaser-list li:last-child{border-bottom:0}
+.teaser-list .leader{padding:17px 0;font-family:var(--serif);font-size:clamp(21px,2.2vw,26px);line-height:1.15}
+.teaser-list .year{flex:none;width:3.2em;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.teaser-list a:focus-visible{border-radius:2px;outline-offset:-2px}
+
+/* The cloth spine, shared with the binder. */
+.spine{
+  position:absolute;inset:-9px auto -9px -4px;width:38px;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.1) 24%,rgba(255,255,255,0) 55%,rgba(0,0,0,.45)),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px),
+    #1B2478;
+  border-radius:4px 0 0 4px;
+  box-shadow:5px 0 14px rgba(0,0,0,.4);
+}
+/* Rules at head and tail, and the lettering between them. */
+.spine::before,.spine::after{content:"";position:absolute;left:0;right:0;height:5px;border-block:1px solid rgba(237,233,221,.5)}
+.spine::before{top:30px}
+.spine::after{bottom:30px}
+.spine span{
+  writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;
+  font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:.04em;color:#E4E1F4;
+}
+
+@media(max-width:880px){.teaser-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){
+  .book{padding-left:24px}
+  .spine{width:28px}
+  .spine span{font-size:14px}
+  .book-page{padding:22px 16px 14px 18px}
+  .teaser-list .leader{gap:8px;flex-wrap:wrap;row-gap:2px;padding:14px 0}
+  .teaser-list .year{width:100%}
+  .teaser-list .leader-title{flex:0 1 auto;max-width:calc(100% - 52px)}
+}

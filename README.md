@@ -22,7 +22,7 @@ site/
     ├── lib/           # shared project sorting and date formatting
     ├── pages/         # index.astro, projects.astro
     ├── scripts/       # browser code for the binder and demos
-    └── styles/        # global.css
+    └── styles/        # global.css (site theme), ink.css (dark studio), binder.css
 ```
 
 ## Editing content

@@ -185,28 +185,6 @@ h2{
 /* Inline `code` in a bullet = a metric delta */
 .release-body code{font-family:var(--mono);font-size:.92em;color:var(--num)}
 
-/* ---------- Projects: the closed binder on the home page ---------- */
-.teaser{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;
-  position:relative;padding:40px 40px 40px 64px;
-  background:var(--surface);border:1px solid var(--line-strong);border-radius:6px var(--radius) var(--radius) 6px;
-  /* Page edges peeking out behind the cover */
-  box-shadow:6px 6px 0 -1px #191C23, 6px 6px 0 0 var(--line-strong), 12px 12px 0 -1px #171A20, 12px 12px 0 0 var(--line);
-}
-.teaser::before{
-  content:"";position:absolute;left:20px;top:0;bottom:0;width:16px;
-  background:radial-gradient(circle at 50% 50%, var(--bg) 0 6px, var(--line-strong) 6.5px 7.5px, transparent 8px) center / 16px 33.33% repeat-y;
-}
-.teaser-range{font-family:var(--mono);font-size:13px;color:var(--num)}
-.teaser h3{font-family:var(--display);font-size:26px;line-height:1.2;margin:8px 0 22px}
-.teaser-list{list-style:none}
-.teaser-list li{border-top:1px solid var(--line)}
-.teaser-list li:last-child{border-bottom:1px solid var(--line)}
-.teaser-list a{display:flex;gap:18px;padding:11px 2px;color:var(--text)}
-.teaser-list a:hover{text-decoration:none;color:var(--type)}
-.teaser-list .year{font-family:var(--mono);font-size:13px;color:var(--faint);align-self:center}
-@media(max-width:760px){.teaser{grid-template-columns:1fr;gap:28px;padding:30px 20px 30px 46px}.teaser::before{left:10px}}
-
 /* ---------- Skills ---------- */
 .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:880px){.skills-grid{grid-template-columns:1fr}}
