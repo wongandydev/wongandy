@@ -1,43 +1,46 @@
 ---
-// The home page's way into the project binder: the latest few pages.
-import { firstYear, getProjects, timelineYear } from '../lib/projects';
+// The home page's way into the project binder: the most recent work.
+import { firstYear, getProjects, timelineYear, type Project } from '../lib/projects';
 
 const SHOWN = 5;
 const projects = await getProjects();
 const since = firstYear(projects);
+
+// Neighbours whose titles open with the same word share a row, so one long
+// engagement doesn't fill the list. Its link goes to the first of its pages.
+const firstWord = (project: Project) => project.data.title.split(' ')[0];
+const runs: Project[][] = [];
+for (const project of projects) {
+  const run = runs.at(-1);
+  if (run && firstWord(run[0]) === firstWord(project)) run.push(project);
+  else runs.push([project]);
+}
+const rows = runs.slice(0, SHOWN).map((run) => ({
+  id: run[0].id,
+  year: timelineYear(run[0]),
+  title: run.length > 1 ? `${firstWord(run[0])} · ${run.length} projects` : run[0].data.title,
+}));
 ---
 
 <section id="projects" class="ink teaser">
   <div class="wrap teaser-grid">
     <div class="reveal">
-      <p class="ink-kicker">Projects</p>
+      <p class="ink-label">Since {since}</p>
       <h2 class="ink-title">The project <em>binder</em></h2>
       <p class="teaser-lede">The apps and products I’ve built, on a timeline you can flip through.</p>
-      <p class="teaser-facts">
-        <span>{since} — today</span>
-        <span>{projects.length} projects, one page each</span>
-      </p>
       <a class="pill pill-accent" href="/projects/">Open the binder <span aria-hidden="true">→</span></a>
     </div>
 
     {/* Not .reveal: the view transition needs it painted the moment the page shows. */}
-    <div class="book">
-      <div class="book-page">
-        <p class="book-head" aria-hidden="true"><span>Latest pages</span><span>Folio</span></p>
-        <ol class="teaser-list" aria-label="Latest projects">
-          {projects.slice(0, SHOWN).map((p, i) => (
-            <li>
-              <a class="leader" href={`/projects/#${p.id}`}>
-                <span class="year">{timelineYear(p)}</span>
-                <span class="leader-title">{p.data.title}</span>
-                <span class="leader-dots" aria-hidden="true"></span>
-                <span class="leader-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <span class="spine" aria-hidden="true"><span>Projects</span></span>
-    </div>
+    <ol class="teaser-list" aria-label="Latest projects">
+      {rows.map((row) => (
+        <li>
+          <a href={`/projects/#${row.id}`}>
+            <span class="teaser-title">{row.title}</span>
+            <span class="ink-label">{row.year}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
