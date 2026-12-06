@@ -21,7 +21,7 @@
   --body:'Manrope',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -62,7 +62,9 @@ img{max-width:100%;height:auto;display:block}
   padding:12px 16px;border-radius:8px;font-weight:600;
   transition:transform .15s ease, box-shadow .15s ease;
 }
+.nav-links a.cta{white-space:nowrap}
 .nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(209,70,49,.35)}
+@media(max-width:359px){.nav .wrap{padding-inline:16px}.nav-links a.cta{padding:12px 12px}.brand .dot{margin-right:6px}}
 @media(max-width:860px){.nav-links{gap:8px}.nav-links a[href="/hire/"]{padding-inline:8px}.nav-links a:not(.cta):not([href="/hire/"]){display:none}}
 
 /* ---------- Hero ---------- */
@@ -117,13 +119,13 @@ h1 .accent{color:var(--kw)}
 }
 .tl{width:11px;height:11px;border-radius:50%}
 .tl.r{background:#FF5F57}.tl.y{background:#FEBC2E}.tl.g{background:#28C840}
-.code-bar .filename{margin-left:auto;margin-right:auto;color:var(--faint);font-size:12.5px}
+.code-bar .filename{margin-left:auto;margin-right:auto;color:var(--muted);font-size:12.5px}
 .code-bar .spacer{width:49px}
 .js-typing .code-body{visibility:hidden}
 .code-body{padding:18px 20px 22px;line-height:1.75;min-height:324px;white-space:pre;overflow-x:auto}
 .code-body .ln{display:inline-block;width:2ch;margin-right:2ch;color:#3E4452;text-align:right;user-select:none}
 /* Fit the full snippet (+ caret) with no horizontal scroll: fluid size on phones, slightly smaller in the narrow two-column band. */
-@media(max-width:480px){.code-window{font-size:clamp(10px,calc((100vw - 96px)/26.1),11.5px)}.code-body{padding:16px 14px 20px}.code-body .ln{margin-right:1.5ch}}
+@media(max-width:480px){.code-window{font-size:clamp(10px,calc((100vw - 96px)/26.8),11.5px)}.code-body{padding:16px 14px 20px}.code-body .ln{margin-right:1.5ch}}
 @media(max-width:359px){.hero .wrap{padding-inline:20px}.code-body{padding:16px 12px 20px}.code-body .ln{display:none}}
 @media(min-width:961px) and (max-width:1023px){.code-window{font-size:13px}}
 .tok-kw{color:var(--kw)}
@@ -207,10 +209,6 @@ h2{
 .work-card:hover .name .arrow{transform:translate(3px,-3px);color:var(--type)}
 .work-card p{color:var(--muted);font-size:14.5px;margin:0}
 .work-card .chips{margin-top:auto;padding-top:4px}
-.work-cat{
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--faint);margin-bottom:4px;
-}
 .work-group + .work-group{margin-top:40px}
 .work-group > h3{
   font-family:var(--mono);font-size:13px;color:var(--comment);margin-bottom:18px;font-weight:500;
