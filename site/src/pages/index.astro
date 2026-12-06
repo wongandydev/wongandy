@@ -82,12 +82,12 @@ const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b
                 ? { href: p.data.link, target: '_blank', rel: 'noopener' }
                 : {};
               return (
-                <Tag class="work-card reveal" {...attrs}>
+                <Tag class="work-card reveal" {...attrs} aria-labelledby={p.data.link ? `work-${p.id}` : undefined}>
                   <div class="thumb">
                     <Image src={p.data.cover} alt="" width={480} height={300} />
                   </div>
                   <div class="body">
-                    <span class="name">{p.data.title}{p.data.link && <><span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></>}</span>
+                    <span class="name" id={p.data.link ? `work-${p.id}` : undefined}>{p.data.title}{p.data.link && <><span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></>}</span>
                     <p>{p.body?.trim()}</p>
                     {p.data.tech.length > 0 && (
                       <div class="chips">
