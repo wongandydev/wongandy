@@ -7,6 +7,11 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    # Don't propose a release until it has been public for a while, so a
+    # hijacked or broken version is usually pulled before it reaches us.
+    # Security updates are not delayed.
+    cooldown:
+      default-days: 7
     groups:
       # All security fixes in one PR instead of one PR per advisory.
       security:

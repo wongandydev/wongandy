@@ -3,6 +3,12 @@ name: Dependabot auto-merge
 # Queue Dependabot's patch and minor PRs to merge themselves once the
 # required "Build site" check passes. Major bumps are left for review
 # (or for the weekly agent to fix up).
+#
+# Only a PR that is purely a Dependabot npm bump qualifies: opened by
+# Dependabot, every commit by Dependabot, and touching nothing but the
+# site's package.json and package-lock.json. Anything else (including a
+# commit pushed onto a Dependabot branch later) has auto-merge turned off
+# and waits for a person.
 on: pull_request
 
 permissions:
@@ -13,11 +19,49 @@ jobs:
   auto-merge:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
+    env:
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - id: meta
         uses: dependabot/fetch-metadata@v3
-      - if: steps.meta.outputs.update-type != 'version-update:semver-major'
-        run: gh pr merge --auto --squash "$PR_URL"
+
+      - id: guard
+        name: Check the PR only bumps site dependencies
+        run: |
+          ok=true
+
+          # An author GitHub can't tie to an account counts as unknown.
+          others=$(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/commits" \
+            --jq '.[] | (.author.login // "unknown"), (.committer.login // "unknown")' \
+            | sort -u | grep -vxE 'dependabot\[bot\]|web-flow' | paste -sd, - || true)
+          if [ -n "$others" ]; then
+            echo "::notice::Commits by someone other than Dependabot ($others)."
+            ok=false
+          fi
+
+          extra=$(gh pr diff "$PR_URL" --name-only \
+            | grep -vxE 'site/package\.json|site/package-lock\.json' || true)
+          if [ -n "$extra" ]; then
+            echo "::notice::Changes files outside the allowlist:"
+            echo "$extra"
+            ok=false
+          fi
+
+          if [ "$UPDATE_TYPE" = "version-update:semver-major" ]; then
+            echo "::notice::Major version bump."
+            ok=false
+          fi
+
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
         env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
+      - if: steps.guard.outputs.ok == 'true'
+        run: gh pr merge --auto --squash "$PR_URL"
+
+      # A PR that stops qualifying (e.g. a later push) loses any queued merge.
+      - if: steps.guard.outputs.ok != 'true'
+        run: gh pr merge --disable-auto "$PR_URL" || true
