@@ -45,8 +45,8 @@ img{max-width:100%;height:auto;display:block}
 .nav{
   position:sticky;top:0;z-index:50;
   background:rgba(21,23,28,.78);
-  backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
