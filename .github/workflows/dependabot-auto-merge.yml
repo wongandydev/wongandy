@@ -49,8 +49,8 @@ jobs:
             ok=false
           fi
 
-          if [ "$UPDATE_TYPE" = "version-update:semver-major" ]; then
-            echo "::notice::Major version bump."
+          if [ -z "$UPDATE_TYPE" ] || [ "$UPDATE_TYPE" = "version-update:semver-major" ]; then
+            echo "::notice::Major version bump, or the update type is unknown."
             ok=false
           fi
 
@@ -112,6 +112,7 @@ jobs:
       - if: steps.guard.outputs.ok == 'true' && steps.age.outputs.ok == 'true'
         run: gh pr merge --auto --squash "$PR_URL"
 
-      # A PR that stops qualifying (e.g. a later push) loses any queued merge.
-      - if: steps.guard.outputs.ok != 'true' || steps.age.outputs.ok != 'true'
+      # A PR that stops qualifying (e.g. a later push) loses any queued merge,
+      # and so does one where a check above errored out.
+      - if: always() && (steps.guard.outputs.ok != 'true' || steps.age.outputs.ok != 'true')
         run: gh pr merge --disable-auto "$PR_URL" || true
