@@ -71,6 +71,14 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
   let current = Math.max(pageForHash(location.hash), 0);
   // Ends the turn in progress, if any.
   let settle: (() => void) | null = null;
+  // The pages on show: both while one turns over the other, else the current one.
+  let showing: HTMLElement[] = [];
+
+  // The binder is as tall as what it shows, so a short page doesn't float in a tall box.
+  function fit() {
+    const shown = showing.length ? showing : [pages[current]];
+    stack.style.height = `${Math.max(...shown.map((page) => page.offsetHeight))}px`;
+  }
 
   function update() {
     pages.forEach((page, i) => {
@@ -83,7 +91,8 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
       if (active) {
         tab.setAttribute('aria-current', 'true');
         // Scroll the tab strip only; scrollIntoView would move the window too.
-        tabBar.scrollTo({ left: tab.offsetLeft - (tabBar.clientWidth - tab.offsetWidth) / 2 });
+        const centred = tab.offsetLeft - (tabBar.clientWidth - tab.offsetWidth) / 2;
+        tabBar.scrollTo({ left: Math.min(Math.max(centred, 0), tabBar.scrollWidth - tabBar.clientWidth) });
       } else {
         tab.removeAttribute('aria-current');
       }
@@ -111,6 +120,7 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
       return;
     }
     settle?.();
+    showing = [];
 
     const from = pages[current];
     const to = pages[target];
@@ -126,7 +136,12 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
       : 'Contents';
     if (hadFocus || focusPage) focus(to);
 
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches) {
+      fit();
+      return;
+    }
+    showing = [from, to];
+    fit();
 
     // Forward lifts the old page away; backward lays the new one back down.
     const turning = forward ? from : to;
@@ -147,6 +162,8 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
     const done = () => {
       if (settle !== done) return;
       settle = null;
+      showing = [];
+      fit();
       for (const running of [animation, ...followers]) running.cancel();
       shade.remove();
       cast.remove();
@@ -207,6 +224,11 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
   root.classList.add('is-flip');
   controls.hidden = false;
   update();
+  fit();
+  const sizes = new ResizeObserver(fit);
+  for (const page of pages) sizes.observe(page);
+  // Ease later changes in height, not the first fit.
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-settled')));
   // A deep link scrolled to the page's place in the unstacked list; correct it.
   if (location.hash && pageForHash(location.hash) >= 0) {
     root.scrollIntoView({ block: 'start', behavior: 'instant' });

@@ -81,11 +81,14 @@ const years = [...new Set(projects.map(timelineYear))].map((year) => ({
       if (tab.dataset.tab === pages[current].dataset.year) tab.setAttribute('aria-current', 'true');
     });
     controls.hidden = false;
+    var stack = root.querySelector('[data-pages]');
+    stack.style.height = pages[current].offsetHeight + 'px';
     if (named >= 0) root.scrollIntoView({ block: 'start', behavior: 'instant' });
     // If the script that turns the pages never arrived, go back to the readable list.
     addEventListener('load', function () {
       if (root.dataset.ready) return;
       root.classList.remove('is-flip');
+      stack.style.height = '';
       controls.hidden = true;
     });
   })(document.currentScript.previousElementSibling);

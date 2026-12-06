@@ -33,7 +33,7 @@ const Media = demo ? DemoStage : Fragment;
             <Image src={cover} alt={coverAlt || title} widths={[320, 640]} sizes="320px" />
           </div>
         ) : (
-          <div class="cover cover-blank" aria-hidden="true">{title[0]}</div>
+          <div class="cover cover-blank" aria-hidden="true"><span>{title}</span></div>
         )}
       </Media>
     </div>
