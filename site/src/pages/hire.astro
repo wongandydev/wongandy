@@ -25,7 +25,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <Studio>
-  <!-- ─── Hero: the giant foil number ──────────────────────────────────── -->
+  {/* ─── Hero: the giant foil number ──────────────────────────────────── */}
   <section class="h-hero" aria-labelledby="hire-title">
     <Moire uid="hero" class="h-hero-moire" />
     <div class="h-wrap h-hero-inner">
@@ -51,7 +51,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- ─── Clients ──────────────────────────────────────────────────────── -->
+  {/* ─── Clients ──────────────────────────────────────────────────────── */}
   <section class="h-clients" aria-label={hire.clientsLabel}>
     <div class="h-wrap h-clients-row">
       <span class="h-label" aria-hidden="true">{hire.clientsLabel}</span>
@@ -63,7 +63,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- ─── Services (paper) ─────────────────────────────────────────────── -->
+  {/* ─── Services (paper) ─────────────────────────────────────────────── */}
   <section class="h-band h-paper" id="services" aria-labelledby="services-title">
     <div class="h-wrap h-stack">
       <SectionHeader kicker={sec.services.kicker} tone="paper" id="services-title">{sec.services.title[0]}<i>{sec.services.title[1]}</i></SectionHeader>
@@ -93,7 +93,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- ─── Results ──────────────────────────────────────────────────────── -->
+  {/* ─── Results ──────────────────────────────────────────────────────── */}
   <section class="h-band" id="results" aria-labelledby="results-title">
     <div class="h-wrap h-stack">
       <SectionHeader kicker={sec.results.kicker} id="results-title">{sec.results.title[0]}<i class="foil">{sec.results.title[1]}</i></SectionHeader>
@@ -113,7 +113,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- ─── Compare ──────────────────────────────────────────────────────── -->
+  {/* ─── Compare ──────────────────────────────────────────────────────── */}
   <section class="h-band h-raised" id="why" aria-labelledby="why-title">
     <div class="h-wrap h-stack">
       <SectionHeader kicker={sec.why.kicker} id="why-title">{sec.why.title[0]}<i>{sec.why.title[1]}</i></SectionHeader>
@@ -143,7 +143,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- ─── Process ──────────────────────────────────────────────────────── -->
+  {/* ─── Process ──────────────────────────────────────────────────────── */}
   <section class="h-band" id="process" aria-labelledby="process-title">
     <div class="h-wrap h-stack">
       <SectionHeader kicker={sec.process.kicker} id="process-title">{sec.process.title[0]}<i class="foil">{sec.process.title[1]}</i></SectionHeader>
@@ -159,7 +159,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- ─── FAQ (paper) ──────────────────────────────────────────────────── -->
+  {/* ─── FAQ (paper) ──────────────────────────────────────────────────── */}
   <section class="h-band h-paper" id="faq" aria-labelledby="faq-title">
     <div class="h-wrap h-faq-grid">
       <div class="h-stack">
@@ -177,7 +177,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- ─── CTA ──────────────────────────────────────────────────────────── -->
+  {/* ─── CTA ──────────────────────────────────────────────────────────── */}
   <section class="h-cta" id="contact" aria-labelledby="contact-title">
     <Moire uid="cta" class="h-cta-moire" />
     <div class="h-wrap h-cta-inner">

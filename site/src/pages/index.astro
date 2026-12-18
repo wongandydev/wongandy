@@ -54,7 +54,7 @@ const process = site.hire.process;
 
 <Base hero="split" jsonLd={person}>
   <div class="home">
-    <!-- Hero -->
+    {/* Hero */}
     <header class="hero" id="top">
       <div class="hero-motif" aria-hidden="true"><Motif id="hero-m" /></div>
       <div class="home-wrap hero-grid">
@@ -76,12 +76,12 @@ const process = site.hire.process;
       </div>
     </header>
 
-    <!-- Metric ledger -->
+    {/* Metric ledger */}
     <section class="ledger" aria-label="Career highlights">
       <div class="home-wrap"><MetricStrip items={metrics.map((m) => ({ value: m.data.value, label: m.data.label }))} /></div>
     </section>
 
-    <!-- Selected work -->
+    {/* Selected work */}
     <section class="paper" id="work" aria-labelledby="work-h">
       <div class="home-wrap stack">
         <SectionHeader kicker={home.work.kicker} tone="paper" id="work-h">
@@ -90,7 +90,7 @@ const process = site.hire.process;
         </SectionHeader>
 
         <article class="plate">
-          <div class="plate-media" data-picture-slot={lead.project.data.cover ? undefined : 'todo'}>
+          <div class="plate-media" data-placeholder={lead.project.data.cover ? undefined : 'lead-plate'}>
             {lead.project.data.cover ? (
               <Image src={lead.project.data.cover} alt={lead.project.data.coverAlt} widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 640px" loading="lazy" />
             ) : (
@@ -126,7 +126,7 @@ const process = site.hire.process;
       </div>
     </section>
 
-    <!-- Two ways to work with me -->
+    {/* Two ways to work with me */}
     <section id="engage" aria-labelledby="engage-h">
       <div class="home-wrap stack">
         <SectionHeader kicker={home.engage.kicker} id="engage-h">Two ways to <i class="foil-text">work with me.</i></SectionHeader>
@@ -166,7 +166,7 @@ const process = site.hire.process;
       </div>
     </section>
 
-    <!-- Experience -->
+    {/* Experience */}
     <section id="experience" class="band" aria-labelledby="exp-h">
       <div class="home-wrap stack">
         <SectionHeader kicker="Experience" id="exp-h">Version <i>history</i></SectionHeader>
@@ -190,11 +190,11 @@ const process = site.hire.process;
       </div>
     </section>
 
-    <!-- About + skills -->
+    {/* About + skills */}
     <section class="paper" id="about" aria-labelledby="about-h">
       <div class="home-wrap about">
-        <!-- TODO(content): replace with a real portrait: <Image src={portrait} alt={home.about.portraitAlt} /> (src/assets/images/portrait.jpg) -->
-        <div class="portrait" data-picture-slot="todo" role="img" aria-label="Portrait placeholder"><span>Portrait</span></div>
+        {/* TODO(content): replace with a real portrait: <Image src={portrait} alt={home.about.portraitAlt} /> (src/assets/images/portrait.jpg) */}
+        <div class="portrait" data-placeholder="portrait" aria-hidden="true"><span>Portrait</span></div>
         <div class="about-body">
           <span class="kick kick--paper">{home.about.kicker}</span>
           <h2 id="about-h" class="about-quote">{home.about.quote}</h2>
@@ -217,7 +217,7 @@ const process = site.hire.process;
       </div>
     </section>
 
-    <!-- Elsewhere -->
+    {/* Elsewhere */}
     <section id="elsewhere" aria-labelledby="else-h">
       <div class="home-wrap stack">
         <SectionHeader kicker="Elsewhere" id="else-h">Around the <i>internet</i></SectionHeader>
@@ -232,7 +232,7 @@ const process = site.hire.process;
       </div>
     </section>
 
-    <!-- Contact -->
+    {/* Contact */}
     <section class="contact" id="contact" aria-labelledby="contact-h">
       <div class="contact-motif" aria-hidden="true"><Motif id="contact-m" /></div>
       <div class="home-wrap contact-inner">
@@ -246,7 +246,7 @@ const process = site.hire.process;
       </div>
     </section>
 
-    <!-- Mobile: the hire path never leaves the screen -->
+    {/* Mobile: the hire path never leaves the screen */}
     <div class="hirebar" role="region" aria-label="Hire me">
       <Button href="/hire/" track="hire_cta" size="lg" class="hirebar-main">Hire me</Button>
       <Button href={`mailto:${site.email}`} track="contact" variant="ghost" size="lg">Email</Button>

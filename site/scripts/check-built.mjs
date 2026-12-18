@@ -25,5 +25,20 @@ need((await read('sitemap-0.xml')).includes('https://wongandy.com/hire/'), 'site
 need((await read('CNAME')).trim() === 'wongandy.com', 'CNAME');
 need((await readdir(dist)).includes('og.png'), 'og.png');
 
+// lib/skin.ts SKIN_BG (the head script runs before the CSS) must match each skin's --bg in themes.css.
+const skinSrc = await read('../src/lib/skin.ts');
+const themesCss = await read('../src/styles/themes.css');
+const bgMap = /SKIN_BG[^=]*=\s*\{([^}]*)\}/.exec(skinSrc)?.[1] ?? '';
+for (const [, skin, hex] of bgMap.matchAll(/(\w+):\s*'(#[0-9a-fA-F]{6})'/g)) {
+  const block = new RegExp(`data-theme=["']?${skin}["']?[^{]*\\{([^}]*)\\}`).exec(themesCss)?.[1] ?? '';
+  const css = /--bg:\s*(#[0-9a-fA-F]{6})/.exec(block)?.[1];
+  need(css && css.toLowerCase() === hex.toLowerCase(), `SKIN_BG.${skin} (${hex}) does not match --bg in themes.css (${css ?? 'not found'})`);
+}
+need(bgMap.length > 0, 'could not read SKIN_BG from lib/skin.ts');
+
+// Non-failing: every visible placeholder still on the site (owner decision pending).
+const placeholders = [...html.matchAll(/data-placeholder="([^"]+)"/g)].map((m) => m[1]);
+if (placeholders.length) console.warn(`  ⚠ WARNING: ${placeholders.length} data-placeholder marker(s) in dist: ${[...new Set(placeholders)].map((k) => `${k} ×${placeholders.filter((x) => x === k).length}`).join(', ')}`);
+
 console.log(problems.length ? problems.map((p) => '  ✗ ' + p).join('\n') : 'check-built: ok');
 process.exit(problems.length ? 1 : 0);
