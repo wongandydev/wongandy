@@ -9,7 +9,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "og": "node scripts/og.mjs",
+    "check:built": "node scripts/check-built.mjs",
+    "axe": "node scripts/axe.mjs",
+    "lhci": "lhci autorun",
+    "quality": "npm run build && npm run check:built && npm run axe && npm run lhci"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

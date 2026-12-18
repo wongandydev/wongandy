@@ -1,0 +1,29 @@
+// Sanity checks on dist/ (run `npm run build` first): share image tags, JSON-LD, sitemap,
+// robots, CNAME and the six analytics events wired in markup/script.
+import { readFile, readdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+const read = (p) => readFile(join(dist, p), 'utf8');
+const problems = [];
+const need = (ok, msg) => { if (!ok) problems.push(msg); };
+
+const pages = ['index.html', 'hire/index.html', 'projects/index.html', 'projects/work/index.html', 'projects/personal/index.html', 'projects/clear/index.html', 'projects/clear-epassport/index.html', 'projects/clear-release-pipeline/index.html'];
+let html = '';
+for (const p of pages) {
+  const h = await read(p);
+  html += h;
+  for (const tag of ['og:image', 'og:title', 'og:description', 'og:url', 'twitter:image', 'twitter:card']) need(h.includes(`"${tag}"`), `${p}: missing ${tag}`);
+  need(/<link rel="canonical" href="https:\/\/wongandy\.com\//.test(h), `${p}: canonical`);
+}
+need((await read('index.html')).includes('"@type":"Person"'), 'home: Person JSON-LD');
+for (const ev of ['hire_cta', 'work_cta', 'contact', 'resume', 'project_open']) need(html.includes(`data-track="${ev}"`), `no data-track="${ev}" in built HTML`);
+need((await read('../src/scripts/track.ts')).includes("track('skin_override')"), 'skin_override is not fired in scripts/track.ts');
+need((await read('robots.txt')).includes('Sitemap: https://wongandy.com/sitemap-index.xml'), 'robots.txt sitemap line');
+need((await read('sitemap-0.xml')).includes('https://wongandy.com/hire/'), 'sitemap lacks /hire/');
+need((await read('CNAME')).trim() === 'wongandy.com', 'CNAME');
+need((await readdir(dist)).includes('og.png'), 'og.png');
+
+console.log(problems.length ? problems.map((p) => '  ✗ ' + p).join('\n') : 'check-built: ok');
+process.exit(problems.length ? 1 : 0);
