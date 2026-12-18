@@ -34,6 +34,17 @@ export const site = {
     note: '// usually replies within a day',
   },
 
+  /**
+   * Optional cookieless analytics. Disabled until an owner picks a vendor: set `provider`
+   * to 'umami' or 'plausible' and fill in that vendor's fields. While `provider` is empty
+   * no script tag is rendered at all. The six events are wired in scripts/track.ts.
+   */
+  analytics: {
+    provider: '' as '' | 'umami' | 'plausible',
+    umami: { src: 'https://cloud.umami.is/script.js', websiteId: '' },
+    plausible: { src: 'https://plausible.io/js/script.js', domain: 'wongandy.com' },
+  },
+
   socials: {
     github: 'https://github.com/wongandydev',
     linkedin: 'https://www.linkedin.com/in/wongandydev',

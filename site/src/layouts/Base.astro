@@ -5,6 +5,8 @@ import '../styles/base.css';
 import ThemeHead from '../components/ThemeHead.astro';
 import Nav from '../components/ui/Nav.astro';
 import Footer from '../components/ui/Footer.astro';
+import SeoHead from '../components/SeoHead.astro';
+import AnalyticsHead from '../components/AnalyticsHead.astro';
 import { site } from '../config';
 
 interface Props {
@@ -12,9 +14,10 @@ interface Props {
   description?: string;
   /** Which hero the page shows, for analytics: 'split' (home) or 'foil' (/hire). */
   hero?: 'split' | 'foil' | 'none';
+  /** Structured data for the page (JSON-LD). */
+  jsonLd?: Record<string, unknown>;
 }
-const { title = site.title, description = site.description, hero = 'none' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const { title = site.title, description = site.description, hero = 'none', jsonLd } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,8 +25,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
+    <SeoHead title={title} description={description} jsonLd={jsonLd} />
     <ThemeHead hero={hero} />
+    <AnalyticsHead />
     {/* Registered before first paint. Only shared elements that are on screen take part in a view transition. */}
     <script is:inline>
       (function () {
@@ -47,14 +51,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         addEventListener('pagereveal', prune);
       })();
     </script>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Andy Wong" />
-        <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <slot name="head" />
   </head>

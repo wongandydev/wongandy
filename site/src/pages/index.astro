@@ -24,6 +24,21 @@ const featured = home.work.featured.map((f, i) => {
 });
 const [lead, ...more] = featured;
 
+// Structured data for search engines: who this site is about.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  image: `${site.url}/og.png`,
+  jobTitle: site.role,
+  description: site.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'New York', addressRegion: 'NY', addressCountry: 'US' },
+  worksFor: { '@type': 'Organization', name: 'CLEAR' },
+  knowsAbout: ['iOS development', 'Swift', 'SwiftUI', 'UIKit', 'Digital identity'],
+  sameAs: Object.values(site.socials),
+};
+
 const experience = (await getCollection('experience')).sort((a, b) => b.data.order - a.data.order);
 const releases = await Promise.all(
   experience.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))
@@ -35,7 +50,7 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
 const process = site.hire.process;
 ---
 
-<Base hero="split">
+<Base hero="split" jsonLd={person}>
   <div class="home">
     <!-- Hero -->
     <header class="hero" id="top">

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://wongandy.com/sitemap-index.xml

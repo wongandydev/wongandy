@@ -1,0 +1,14 @@
+---
+/**
+ * Injects the configured analytics provider's cookieless script, and nothing when
+ * site.analytics.provider is empty (the default). Scripts are `defer`, so they run
+ * before the page's deferred track module and window.umami / window.plausible exist
+ * by the time scripts/track.ts fires its first event.
+ */
+import { site } from '../config';
+
+const { provider, umami, plausible } = site.analytics;
+---
+
+{provider === 'umami' && umami.websiteId && <script defer src={umami.src} data-website-id={umami.websiteId}></script>}
+{provider === 'plausible' && plausible.domain && <script defer src={plausible.src} data-domain={plausible.domain}></script>}
