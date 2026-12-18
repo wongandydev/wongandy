@@ -1,12 +1,28 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import BinderTeaser from '../components/BinderTeaser.astro';
-import { site } from '../config';
+import Button from '../components/ui/Button.astro';
+import Chip from '../components/ui/Chip.astro';
+import MetricStrip from '../components/ui/MetricStrip.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import StatusPill from '../components/ui/StatusPill.astro';
+import Credential from '../components/home/Credential.astro';
+import Motif from '../components/home/Motif.astro';
+import { home, site } from '../config';
+import '../styles/home.css';
 
+// TODO(content): add a CLEAR Digital ID screenshot (cover: in src/content/projects/clear.md); the lead plate shows a placeholder until then.
 // Everything below is driven by the file-based content layer.
 const metrics = (await getCollection('metrics')).sort((a, b) => a.data.order - b.data.order);
+
+const projects = await getCollection('projects');
+const featured = home.work.featured.map((f, i) => {
+  const project = projects.find((p) => p.id === f.id);
+  if (!project) throw new Error(`home.work.featured: no project "${f.id}" in src/content/projects`);
+  return { ...f, n: String(i + 1).padStart(2, '0'), project };
+});
+const [lead, ...more] = featured;
 
 const experience = (await getCollection('experience')).sort((a, b) => b.data.order - a.data.order);
 const releases = await Promise.all(
@@ -15,101 +31,212 @@ const releases = await Promise.all(
 
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b.data.order);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const process = site.hire.process;
 ---
 
 <Base hero="split">
-  <Hero />
-
-  <!-- Metrics -->
-  <section class="metrics" aria-label="Career highlights">
-    <div class="wrap metrics-grid">
-      {metrics.map((m) => (
-        <div class="metric reveal">
-          <div class="val">{m.data.value}</div>
-          <div class="lbl">{m.data.label}</div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Experience -->
-  <section id="experience">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">experience</p>
-        <h2>Version history</h2>
-        <p>Every release of my career, App Store style — what shipped, and what changed because of it.</p>
-      </div>
-
-      {releases.map(({ entry, Content }) => (
-        <article class="release reveal">
-          <div class="meta">
-            <span class={entry.data.current ? 'ver' : 'ver archived'}>{entry.data.versionLabel}</span><br />
-            {entry.data.dateRange}{entry.data.location && (<><br />{entry.data.location}</>)}
+  <div class="home">
+    <!-- Hero -->
+    <header class="hero" id="top">
+      <div class="hero-motif" aria-hidden="true"><Motif id="hero-m" /></div>
+      <div class="home-wrap hero-grid">
+        <div class="hero-copy">
+          <StatusPill>{home.availability}</StatusPill>
+          <h1 class="hero-title">
+            <span class="blk">{home.headline.before}</span>
+            <span class="blk foil-text">{home.headline.accent}</span>
+            <span class="blk">{home.headline.after}</span>
+          </h1>
+          <p class="hero-lede"><span class="lede-long">{home.lede}</span><span class="lede-short">{home.ledeShort}</span></p>
+          <div class="hero-actions">
+            <Button href="/hire/" track="hire_cta" size="lg">Hire me <span aria-hidden="true">→</span></Button>
+            <Button href="#work" track="work_cta" variant="ghost" size="lg">Selected work</Button>
+            <Button href={site.resume} track="resume" variant="link" class="hero-resume">Résumé (PDF)</Button>
           </div>
-          <div>
-            <h3>{entry.data.company}</h3>
-            <p class="role">{entry.data.role}</p>
-            <div class="release-body"><Content /></div>
+        </div>
+        <div class="hero-card"><Credential /></div>
+      </div>
+    </header>
+
+    <!-- Metric ledger -->
+    <section class="ledger" aria-label="Career highlights">
+      <div class="home-wrap"><MetricStrip items={metrics.map((m) => ({ value: m.data.value, label: m.data.label }))} /></div>
+    </section>
+
+    <!-- Selected work -->
+    <section class="paper" id="work" aria-labelledby="work-h">
+      <div class="home-wrap stack">
+        <SectionHeader kicker={home.work.kicker} tone="paper" id="work-h">
+          Work I’d put my <i>name</i> on.
+          <a slot="action" class="under" href="/projects/" data-track="work_cta">More work · all {projects.length} projects →</a>
+        </SectionHeader>
+
+        <article class="plate">
+          <div class="plate-media" data-picture-slot={lead.project.data.cover ? undefined : 'todo'}>
+            {lead.project.data.cover ? (
+              <Image src={lead.project.data.cover} alt={lead.project.data.coverAlt} widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 640px" loading="lazy" />
+            ) : (
+              <div class="plate-ph"><div class="plate-ph-motif" aria-hidden="true"><Motif id="plate-m" /></div><span>Plate {lead.n} · {lead.project.data.title} screenshot</span></div>
+            )}
+          </div>
+          <div class="plate-body">
+            <span class="kick kick--paper">Plate {lead.n} · {lead.place}</span>
+            <h3 class="plate-title">{lead.project.data.title}</h3>
+            <p class="plate-text">{lead.project.body?.split('\n\n')[0]}</p>
+            <div class="chips">{lead.tags.map((t) => <Chip>{t}</Chip>)}</div>
+            <a class="under under--strong" href={`/projects/#${lead.id}`} data-track="project_open" data-track-label={lead.id}>{lead.cta} →</a>
           </div>
         </article>
-      ))}
-    </div>
-  </section>
 
-  <!-- Projects: a way into the binder at /projects/ -->
-  <BinderTeaser />
-
-  <!-- Skills -->
-  <section id="skills">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">skills</p>
-        <h2>The toolchain</h2>
+        <ol class="rows">
+          {more.map((f) => (
+            <li>
+              <a class="row" href={`/projects/#${f.id}`} data-track="project_open" data-track-label={f.id}>
+                <span class="row-n">{f.n}</span>
+                <span class="row-main">
+                  <span class="row-title">{f.title}</span>
+                  <span class="row-result row-result--sm">{f.result}</span>
+                </span>
+                <span class="row-stack">{f.stack}</span>
+                <span class="row-result">{f.result}</span>
+                {f.project.data.cover && <Image class="row-thumb" src={f.project.data.cover} alt="" width={64} height={64} loading="lazy" />}
+                <span class="row-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
-      <div class="skills-grid">
-        {skills.map((group) => (
-          <div class="skill-card reveal">
-            <h3>{group.data.title}</h3>
-            <div class="chips">
-              {group.data.items.map((item) => <span class="chip">{item}</span>)}
+    </section>
+
+    <!-- Two ways to work with me -->
+    <section id="engage" aria-labelledby="engage-h">
+      <div class="home-wrap stack">
+        <SectionHeader kicker={home.engage.kicker} id="engage-h">Two ways to <i class="foil-text">work with me.</i></SectionHeader>
+        <div class="two">
+          <div class="card card--paper">
+            <span class="kick kick--paper">{home.engage.fullTime.label}</span>
+            <h3>{home.engage.fullTime.title}</h3>
+            <p>{home.engage.fullTime.body}</p>
+            <dl class="kv">
+              {home.engage.fullTime.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <div class="card-actions">
+              <Button href={`mailto:${site.email}`} track="contact" variant="ink" size="lg">Email me</Button>
+              <a class="under" href={site.resume} data-track="resume">Résumé (PDF) ↓</a>
             </div>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
+          <div class="card card--dark">
+            <span class="kick kick--accent">{home.engage.independent.label}</span>
+            <h3>{home.engage.independent.title}</h3>
+            <p>{home.engage.independent.body}</p>
+            <ul class="svc">
+              {services.map((s) => <li><span>{s.data.title}</span><span class="mono">{s.data.engagement}</span></li>)}
+            </ul>
+            <div><Button href="/hire/" track="hire_cta" size="lg">Start a project <span aria-hidden="true">→</span></Button></div>
+          </div>
+        </div>
 
-  <!-- Elsewhere -->
-  <section id="elsewhere">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">elsewhere</p>
-        <h2>Around the internet</h2>
+        <ol class="steps">
+          {process.map((p, i) => (
+            <li>
+              <span class="kick kick--accent">{String(i + 1).padStart(2, '0')} · {p.when}</span>
+              <h3>{p.step}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-      <div class="links-grid">
-        {writing.map((entry) => (
-          <a class="link-card reveal" href={entry.data.url} target="_blank" rel="noopener">
-            <span class="name">{entry.data.title} <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></span>
-            <p>{entry.data.description}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact -->
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <p class="eyebrow">contact</p>
-      <h2>{site.contact.heading}</h2>
-      <p>{site.contact.body}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
-        <a class="btn btn-ghost" href="/hire/">Freelance services <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+    <!-- Experience -->
+    <section id="experience" class="band" aria-labelledby="exp-h">
+      <div class="home-wrap stack">
+        <SectionHeader kicker="Experience" id="exp-h">Version <i>history</i></SectionHeader>
+        <p class="sec-sub">Every release of my career, App Store style: what shipped, and what changed because of it.</p>
+        <div class="releases">
+          {releases.map(({ entry, Content }) => (
+            <article class="release">
+              <div class="release-meta">
+                <span class={entry.data.current ? 'ver' : 'ver ver--old'}>{entry.data.versionLabel}</span>
+                <span>{entry.data.dateRange}</span>
+                {entry.data.location && <span>{entry.data.location}</span>}
+              </div>
+              <div>
+                <h3>{entry.data.company}</h3>
+                <p class="role">{entry.data.role}</p>
+                <div class="release-body"><Content /></div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-      <p class="email-line">{site.contact.note}</p>
+    </section>
+
+    <!-- About + skills -->
+    <section class="paper" id="about" aria-labelledby="about-h">
+      <div class="home-wrap about">
+        <!-- TODO(content): replace with a real portrait: <Image src={portrait} alt={home.about.portraitAlt} /> (src/assets/images/portrait.jpg) -->
+        <div class="portrait" data-picture-slot="todo" role="img" aria-label="Portrait placeholder"><span>Portrait</span></div>
+        <div class="about-body">
+          <span class="kick kick--paper">{home.about.kicker}</span>
+          <h2 id="about-h" class="about-quote">{home.about.quote}</h2>
+          <p class="about-text">{home.about.body}</p>
+          <div class="skills" id="skills">
+            {skills.map((g) => (
+              <div>
+                <div class="kick kick--paper">{g.data.title}</div>
+                <p>{g.data.items.join(' · ')}</p>
+              </div>
+            ))}
+          </div>
+          <div class="about-links">
+            <a href={site.socials.github} target="_blank" rel="noopener">GitHub ↗<span class="sr-only"> (opens in new tab)</span></a>
+            <a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (opens in new tab)</span></a>
+            <a href={site.socials.medium} target="_blank" rel="noopener">Medium ↗<span class="sr-only"> (opens in new tab)</span></a>
+            <a href={site.resume} data-track="resume">Résumé ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elsewhere -->
+    <section id="elsewhere" aria-labelledby="else-h">
+      <div class="home-wrap stack">
+        <SectionHeader kicker="Elsewhere" id="else-h">Around the <i>internet</i></SectionHeader>
+        <div class="links-3">
+          {writing.map((e) => (
+            <a class="link-card" href={e.data.url} target="_blank" rel="noopener">
+              <span class="link-name">{e.data.title} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></span>
+              <span class="link-desc">{e.data.description}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="contact-motif" aria-hidden="true"><Motif id="contact-m" /></div>
+      <div class="home-wrap contact-inner">
+        <span class="kick kick--accent">{home.contact.kicker}</span>
+        <h2 id="contact-h" class="contact-title">{home.contact.heading[0]}<br /><i class="foil-text">{home.contact.heading[1]}</i></h2>
+        <div class="contact-actions">
+          <Button href={`mailto:${site.email}`} track="contact" size="lg">{site.email} <span aria-hidden="true">→</span></Button>
+          <Button href="/hire/" track="hire_cta" variant="ghost" size="lg">Freelance details</Button>
+        </div>
+        <span class="mono muted">Usually replies within a day</span>
+      </div>
+    </section>
+
+    <!-- Mobile: the hire path never leaves the screen -->
+    <div class="hirebar" role="region" aria-label="Hire me">
+      <Button href="/hire/" track="hire_cta" size="lg" class="hirebar-main">Hire me</Button>
+      <Button href={`mailto:${site.email}`} track="contact" variant="ghost" size="lg">Email</Button>
     </div>
-  </section>
+  </div>
+
+  <script>
+    import '../scripts/home';
+  </script>
 </Base>

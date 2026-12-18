@@ -1,0 +1,26 @@
+---
+/** The guilloche rosette: 36 rotated ellipses plus an inner set, drawn in skin tokens. Decorative. */
+interface Props { id: string }
+const { id } = Astro.props;
+const outer = Array.from({ length: 36 }, (_, i) => i * 5);
+const inner = Array.from({ length: 36 }, (_, i) => i * 5 + 2.5);
+---
+
+<svg viewBox="-200 -200 400 400" fill="none" aria-hidden="true" focusable="false" class="motif">
+  <defs>
+    <ellipse id={`${id}-a`} rx="190" ry="62" />
+    <ellipse id={`${id}-b`} rx="132" ry="40" />
+  </defs>
+  <g stroke="var(--accent)" stroke-width="0.6" opacity="0.5">
+    {outer.map((r) => <use href={`#${id}-a`} transform={`rotate(${r})`} />)}
+  </g>
+  <g stroke="var(--paper)" stroke-width=".5" opacity=".2">
+    {inner.map((r) => <use href={`#${id}-b`} transform={`rotate(${r})`} />)}
+  </g>
+  <circle r="196" stroke="var(--accent)" stroke-width=".8" opacity=".6" />
+  <circle r="26" stroke="var(--accent)" stroke-width=".8" opacity=".6" />
+</svg>
+
+<style>
+  .motif { display: block; width: 100%; height: auto; max-width: 100%; }
+</style>
