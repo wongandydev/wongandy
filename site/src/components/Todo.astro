@@ -1,0 +1,18 @@
+---
+/**
+ * A marked gap in a case study: copy or a screenshot the site owner still owes.
+ * Every one carries data-placeholder, so `grep -r data-placeholder dist/` lists what is left.
+ */
+interface Props {
+  /** Machine-readable name of the gap, e.g. "challenge" or "hero-screenshot". */
+  kind: string;
+  /** Layout: a line of copy, or a picture slot. */
+  as?: 'copy' | 'picture';
+}
+const { kind, as = 'copy' } = Astro.props;
+---
+
+<div class:list={['cs-todo', `cs-todo--${as}`]} data-placeholder={kind}>
+  <span class="cs-todo-tag">TODO</span>
+  <p><slot /></p>
+</div>
