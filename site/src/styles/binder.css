@@ -197,7 +197,7 @@
   /* The controls dock to the foot of the screen while the binder is in view. */
   .binder-controls{
     position:sticky;bottom:0;z-index:10;grid-template-columns:1fr auto 1fr;gap:0 8px;margin-top:12px;padding:6px 16px;
-    background:rgba(15,14,11,.9);border-top:1px solid var(--line);
+    background:color-mix(in srgb,var(--bg) 90%,transparent);border-top:1px solid var(--line);
     -webkit-backdrop-filter:blur(14px);
     backdrop-filter:blur(14px);
   }

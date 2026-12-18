@@ -34,7 +34,7 @@ body{
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:rgba(107,223,255,.25)}
+::selection{background:color-mix(in srgb,var(--accent) 25%,transparent)}
 a{color:var(--type);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--type);outline-offset:3px;border-radius:4px}
@@ -44,7 +44,7 @@ img{max-width:100%;height:auto;display:block}
 /* ---------- Nav ---------- */
 .nav{
   position:sticky;top:0;z-index:50;
-  background:rgba(21,23,28,.78);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
@@ -52,7 +52,7 @@ img{max-width:100%;height:auto;display:block}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font-family:var(--mono);font-size:14px;color:var(--text);display:flex;align-items:center;padding:13px 0}
 .brand:hover{text-decoration:none}
-.brand .dot{margin-right:10px;width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px rgba(158,241,195,.6)}
+.brand .dot{margin-right:10px;width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent)}
 .brand .tld{color:var(--faint)}
 .nav-links{display:flex;gap:26px;align-items:center;font-family:var(--mono);font-size:13.5px}
 .nav-links a{color:var(--muted);padding:12px 0}
@@ -63,7 +63,7 @@ img{max-width:100%;height:auto;display:block}
   transition:transform .15s ease, box-shadow .15s ease;
 }
 .nav-links a.cta{white-space:nowrap}
-.nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(240,81,56,.35)}
+.nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .nav-links a[aria-current]{color:var(--text)}
 @media(max-width:860px){.nav-links{gap:8px}.nav-links a[href="/hire/"],.nav-links a[href="/projects/"]{padding-inline:8px}.nav-links a:not(.cta):not([href="/hire/"]):not([href="/projects/"]){display:none}}
 @media(max-width:359px){.nav .wrap{padding-inline:16px}.nav-links a.cta{padding:12px 12px}.brand .dot{margin-right:6px}}
@@ -75,8 +75,8 @@ img{max-width:100%;height:auto;display:block}
 .hero::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(560px 360px at 85% 12%, rgba(107,223,255,.07), transparent 65%),
-    radial-gradient(520px 380px at 8% 90%, rgba(255,122,178,.06), transparent 65%);
+    radial-gradient(560px 360px at 85% 12%, color-mix(in srgb,var(--accent) 7%,transparent), transparent 65%),
+    radial-gradient(520px 380px at 8% 90%, color-mix(in srgb,var(--accent) 6%,transparent), transparent 65%);
 }
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;position:relative}
 @media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:44px}}
@@ -99,7 +99,7 @@ h1 .accent{color:var(--kw)}
 }
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
 .btn-primary{background:var(--swift);color:var(--on-accent,#fff)}
-.btn-primary:hover{box-shadow:0 8px 22px rgba(209,70,49,.35)}
+.btn-primary:hover{box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 35%,transparent)}
 .btn-ghost{border:1px solid var(--line-strong);color:var(--text)}
 .btn-ghost:hover{border-color:rgba(233,236,242,.3)}
 
@@ -176,8 +176,8 @@ h2{
 .release .meta{font-family:var(--mono);font-size:13.5px;color:var(--faint);line-height:2}
 .ver{
   display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:600;
-  color:var(--mint);border:1px solid rgba(158,241,195,.3);border-radius:99px;
-  padding:3px 12px;margin-bottom:10px;background:rgba(158,241,195,.05);
+  color:var(--mint);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:99px;
+  padding:3px 12px;margin-bottom:10px;background:color-mix(in srgb,var(--accent) 5%,transparent);
 }
 .ver.archived{color:var(--faint);border-color:var(--line-strong);background:transparent}
 .release h3{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.01em}
@@ -232,7 +232,7 @@ h2{
 }
 .contact::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(640px 300px at 50% 100%, rgba(209,70,49,.10), transparent 70%);
+  background:radial-gradient(640px 300px at 50% 100%, color-mix(in srgb,var(--accent) 10%,transparent), transparent 70%);
 }
 .contact h2{font-size:clamp(32px,5vw,52px)}
 .contact p{color:var(--muted);max-width:46ch;margin:16px auto 0}

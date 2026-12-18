@@ -40,7 +40,7 @@ html.theme-ink,.ink{
     var(--bg);
 }
 .theme-ink{background:#0F0E0B;scroll-behavior:auto}
-.theme-ink ::selection,.ink ::selection{background:var(--accent-deep);color:#fff}
+.theme-ink ::selection,.ink ::selection{background:var(--accent-deep);color:var(--on-accent,#fff)}
 
 /* ---------- Between pages ---------- */
 /* Native cross-document view transitions: the nav holds still, and the list on
@@ -81,7 +81,7 @@ html.theme-ink,.ink{
   justify-content:center;padding:12px 22px;border:0;border-radius:999px;text-align:center;
   transition:background-color .3s var(--ease),color .3s var(--ease);
 }
-.pill-accent{background:var(--accent-deep);color:#fff}
+.pill-accent{background:var(--accent-deep);color:var(--on-accent,#fff)}
 .pill-accent:hover{background:var(--paper);color:#12110D}
 .ink-link{
   padding:0;border:0;background:none;
@@ -95,7 +95,7 @@ html.theme-ink,.ink{
 .ink .pill:focus-visible,.theme-ink .pill:focus-visible{border-radius:999px}
 
 /* ---------- Page chrome, on fully themed pages ---------- */
-.theme-ink .nav{background:rgba(15,14,11,.84);border-bottom-color:var(--line)}
+.theme-ink .nav{background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom-color:var(--line)}
 .theme-ink .brand{font-family:var(--serif);font-size:25px;letter-spacing:-.005em;gap:11px;line-height:1}
 .theme-ink .brand .dot{width:6px;height:6px;background:var(--faint);box-shadow:none}
 .theme-ink .brand .tld{color:var(--faint);margin-left:-11px}

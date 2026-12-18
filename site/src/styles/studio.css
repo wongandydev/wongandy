@@ -16,7 +16,7 @@
   --line:rgba(14,14,12,.12);
   --line-soft:rgba(14,14,12,.07);
   --accent:#2438F5;
-  --accent-soft:rgba(36,56,245,.08);
+  --accent-soft:color-mix(in srgb,var(--accent) 8%,transparent);
   --on-ink:#F3F0E8;
   --on-ink-muted:rgba(243,240,232,.62);
   --on-ink-line:rgba(243,240,232,.14);
@@ -92,7 +92,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .s-pill-lg{padding:17px 28px;font-size:16px}
 .s-pill-ink{background:var(--ink);color:var(--paper)}
 .s-pill-ink:hover{background:var(--accent)}
-.s-pill-accent{background:var(--accent);color:#fff;box-shadow:0 10px 30px -10px rgba(36,56,245,.6)}
+.s-pill-accent{background:var(--accent);color:#fff;box-shadow:0 10px 30px -10px color-mix(in srgb,var(--accent) 60%,transparent)}
 .s-pill-accent:hover{background:var(--ink);box-shadow:0 14px 34px -12px rgba(14,14,12,.5)}
 .s-pill-paper{background:var(--paper);color:var(--ink)}
 .s-pill-paper:hover{background:#fff}
@@ -123,7 +123,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .s-hero{padding:clamp(40px,6vw,88px) 0 clamp(64px,7vw,104px);position:relative;overflow:hidden}
 .s-hero::before{
   content:"";position:absolute;width:900px;height:900px;right:-260px;top:-200px;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(36,56,245,.10),transparent 70%);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%);
   /* fade the glow in below the header so it never meets the hero's clipped top edge */
   -webkit-mask-image:linear-gradient(180deg,transparent 200px,#000 420px);
   mask-image:linear-gradient(180deg,transparent 200px,#000 420px);
@@ -168,7 +168,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   box-shadow:
     0 0 0 1.5px #3A3A36 inset,
     0 50px 90px -30px rgba(14,14,12,.45),
-    0 30px 40px -30px rgba(36,56,245,.35);
+    0 30px 40px -30px color-mix(in srgb,var(--accent) 35%,transparent);
   transform:rotate(-3deg);transition:transform .8s var(--ease);
 }
 .s-device:hover .s-phone{transform:rotate(0deg) translateY(-6px)}
@@ -446,7 +446,7 @@ html:not(.js) [data-copy]{display:none}
 }
 .s-cta::before{
   content:"";position:absolute;z-index:-1;width:900px;height:900px;right:-300px;bottom:-500px;
-  background:radial-gradient(closest-side,rgba(36,56,245,.55),transparent 70%);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent-2) 55%,transparent),transparent 70%);
 }
 .s-cta::after{
   content:"";position:absolute;z-index:-1;inset:0;opacity:.5;
