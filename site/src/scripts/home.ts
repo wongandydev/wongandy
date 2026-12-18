@@ -20,7 +20,7 @@ if (card) {
   btn.className = 'cred-flip';
   btn.setAttribute('aria-pressed', 'false');
   btn.setAttribute('aria-label', 'Flip the credential card to see contact details');
-  card.appendChild(btn);
+  card.insertBefore(btn, inner);
   card.dataset.ready = '';
 
   const sync = () => {
@@ -34,6 +34,14 @@ if (card) {
   sync();
 
   btn.addEventListener('click', () => { flipped = !flipped; sync(); });
+  // The flip button is inert while flipped so the back links are reachable;
+  // a click on the back face (not on a link) flips the card back.
+  back.addEventListener('click', (e) => {
+    if (!flipped || (e.target as Element).closest('a')) return;
+    flipped = false;
+    sync();
+    btn.focus();
+  });
   if (!reduced) {
     card.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;

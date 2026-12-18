@@ -71,6 +71,7 @@
 .home .cred-links-back a { font: 500 13px/1 var(--font-body); color: var(--accent-2); display: inline-flex; align-items: center; min-height: 32px; text-decoration: none; }
 .home .cred-valid { margin-top: auto; font: 400 8.5px/1.5 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--paper) 70%, transparent); }
 .home .cred-flip { position: absolute; inset: 0; z-index: 1; border: 0; border-radius: 22px; background: transparent; cursor: pointer; padding: 0; }
+.home .cred.is-flipped .cred-flip { pointer-events: none; }
 .home .cred-back, .home .cred-front { z-index: 0; }
 .home .cred-back .cred-pad { z-index: 2; }
 .home .cred-links { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 4px 18px; font: 500 14px/1 var(--font-body); }
