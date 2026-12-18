@@ -1,5 +1,5 @@
 // Accessibility check on the built site (run `npm run build` first).
-// axe-core: wcag2a + wcag2aa + color-contrast, every page in all three skins, at
+// axe-core: the full WCAG 2.0/2.1/2.2 A + AA rule set, every page in all three skins, at
 // desktop and 390px, plus the mobile menu sheet while it is OPEN. Exits 1 on any violation.
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
@@ -16,7 +16,7 @@ const failures = [];
 let checks = 0;
 
 const scan = async (page, label) => {
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).withRules(['color-contrast']).analyze();
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   checks++;
   for (const v of results.violations) failures.push(`${label}: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
 };
