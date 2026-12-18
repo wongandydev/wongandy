@@ -1,6 +1,6 @@
 /**
  * Site-level configuration — the singular, non-repeating content:
- * identity, hero copy, contact details, nav, and the Swift hero animation.
+ * identity, contact details, nav, and the page copy for / and /hire.
  *
  * Repeating content (jobs, projects, writing, skills, metrics) lives in the
  * file-based collections under src/content/ — see src/content.config.ts.
@@ -8,8 +8,6 @@
 
 export const site = {
   name: 'Andy Wong',
-  brand: 'wongandy',
-  tld: '.com',
   title: 'Andy Wong — Senior iOS Engineer',
   description:
     'Andy Wong is a Senior iOS Engineer in New York City. Currently building digital identity at CLEAR for 33M+ members.',
@@ -19,20 +17,6 @@ export const site = {
   location: 'New York, NY',
   role: 'Senior iOS Engineer',
   resume: '/Resume.pdf',
-
-  hero: {
-    eyebrow: 'New York, NY · Senior iOS Engineer',
-    // {accent} marks the phrase highlighted in the keyword color.
-    headline: 'I ship iOS apps that {accent} people rely on.',
-    accent: '33 million',
-    lede: 'I’m Andy Wong. For the last 7 years I’ve taken iOS products from idea to the App Store — currently leading workstreams on <strong>digital identity at CLEAR</strong>, where my work runs at airport-security scale with a <strong>99.99% crash-free rate</strong>.',
-  },
-
-  contact: {
-    heading: 'Let’s build something.',
-    body: 'Whether it’s a full-time role, a contract project, or a quick question about iOS — my inbox is open.',
-    note: '// usually replies within a day',
-  },
 
   /**
    * Optional cookieless analytics. Disabled until an owner picks a vendor: set `provider`
@@ -53,7 +37,6 @@ export const site = {
 
   // Root-relative ("/#…") so the nav works from every page, not just "/".
   nav: [
-    // Root-relative, so they work from /projects/ too.
     { label: 'experience', href: '/#experience' },
     { label: 'projects', href: '/projects/' },
     { label: 'skills', href: '/#skills' },
@@ -71,8 +54,6 @@ export const site = {
     title: 'Andy Wong — Independent iOS Engineering',
     description:
       'Independent senior iOS engineering: new app builds, contract work, audits and rescues, and advisory. Based in New York, working with teams anywhere.',
-    studio: 'Andy Wong',
-    studioSub: 'Independent iOS',
     nav: [
       { label: 'Services', href: '#services' },
       { label: 'Results', href: '#results' },
@@ -174,26 +155,6 @@ export const site = {
   },
 } as const;
 
-/**
- * The typed Swift snippet in the hero code window.
- * Each line is an array of [tokenType, text] pairs.
- * Token types map to the Xcode-dark palette (see global.css .tok-*).
- */
-export type Tok = [string, string];
-export const heroCode: Tok[][] = [
-  [['kw', 'import'], ['pl', ' '], ['type', 'Foundation']],
-  [],
-  [['kw', 'struct'], ['pl', ' '], ['type', 'AndyWong'], ['pl', ': '], ['type', 'Engineer'], ['pl', ' {']],
-  [['pl', '    '], ['kw', 'let'], ['pl', ' '], ['prop', 'role'], ['pl', ' = '], ['str', '"Senior iOS Engineer"']],
-  [['pl', '    '], ['kw', 'let'], ['pl', ' '], ['prop', 'location'], ['pl', ' = '], ['str', '"New York, NY"']],
-  [['pl', '    '], ['kw', 'let'], ['pl', ' '], ['prop', 'yearsShipping'], ['pl', ' = '], ['num', '7']],
-  [],
-  [['pl', '    '], ['kw', 'func'], ['pl', ' '], ['fn', 'ship'], ['pl', '() -> '], ['type', 'App'], ['pl', ' {']],
-  [['pl', '        '], ['com', '// 33M users · 99.99% crash-free']],
-  [['pl', '        '], ['kw', 'return'], ['pl', ' '], ['type', 'App'], ['pl', '(quality: .'], ['prop', 'obsessive'], ['pl', ')']],
-  [['pl', '    }']],
-  [['pl', '}']],
-];
 
 /**
  * The home page (/): split hero with the credential card, featured work,
