@@ -182,8 +182,8 @@ export const home = {
     // text or from the experience files. The first entry is the lead plate.
     featured: [
       { id: 'clear', place: 'CLEAR · 2021 — present', tags: ['33M members', 'TSA-approved', 'PII-compliant'], cta: 'Read the case study' },
-      { id: 'clear-epassport', title: 'ePassport scanning', stack: 'Swift · cross-platform', result: 'Scan failures 20% → 1%' },
-      { id: 'clear-release-pipeline', title: 'Release pipeline', stack: 'GitHub Actions · CI/CD', result: 'CI build 1h 48m → 48m' },
+      { id: 'clear-epassport', title: 'ePassport scanning', stack: 'Cross-platform', result: 'Scan failures 20% → 1%' },
+      { id: 'clear-release-pipeline', title: 'Release pipeline', stack: 'CI/CD · self-serve', result: 'CI build 1h 48m → 48m' },
       { id: 'helbiz-kitchen', title: 'Helbiz Kitchen', stack: 'Swift · Foursquare SDK', result: 'Retention +30%, opens +40%' },
       { id: 'membit', title: 'Membit AR', stack: 'ARKit', result: 'Hudson Yards activation' },
     ],
