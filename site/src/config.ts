@@ -155,3 +155,67 @@ export const heroCode: Tok[][] = [
   [['pl', '    }']],
   [['pl', '}']],
 ];
+
+/**
+ * The home page (/): split hero with the credential card, featured work,
+ * "two ways to work with me" and the about block. Repeating content (metrics,
+ * experience, skills, writing, services) still comes from src/content/.
+ */
+export const home = {
+  availability: 'Now booking · full-time & select freelance',
+  headline: { before: 'Apps that', accent: '33 million', after: 'people rely on.' },
+  lede: 'I’m Andy Wong, a senior iOS engineer in New York. Seven years taking products from idea to App Store; today, digital identity at CLEAR, at airport-security scale.',
+  ledeShort: 'Andy Wong, senior iOS engineer in New York. Digital identity at CLEAR, at airport-security scale.',
+
+  // The credential card. Front is the hero object; the back (flip) lists real contact links.
+  credential: {
+    number: 'Credential · Nº 0033M',
+    verified: '✓ Verified · ships',
+    mrz: ['P<IOS<WONG<<ANDY<<<<<<<<<<<<<<<<<<<<<<<<', '0033M99997<NYC<SWIFTUI<<<<<<<<<<<<<<<<<<<<'],
+    backLabel: 'Contact · issued by Andy Wong',
+    valid: 'This card is valid for: full-time roles · freelance iOS · coffee chats about Swift',
+  },
+
+  work: {
+    kicker: '01 — Selected work',
+    // `id` is a project in src/content/projects. `result` is a real outcome from that project's
+    // text or from the experience files. The first entry is the lead plate.
+    featured: [
+      { id: 'clear', place: 'CLEAR · 2021 — present', tags: ['33M members', 'TSA-approved', 'PII-compliant'], cta: 'Read the case study' },
+      { id: 'clear-epassport', title: 'ePassport scanning', stack: 'Swift · cross-platform', result: 'Scan failures 20% → 1%' },
+      { id: 'clear-release-pipeline', title: 'Release pipeline', stack: 'GitHub Actions · CI/CD', result: 'CI build 1h 48m → 48m' },
+      { id: 'helbiz-kitchen', title: 'Helbiz Kitchen', stack: 'Swift · Foursquare SDK', result: 'Retention +30%, opens +40%' },
+      { id: 'membit', title: 'Membit AR', stack: 'ARKit', result: 'Hudson Yards activation' },
+    ],
+  },
+
+  engage: {
+    kicker: '02 — Engagements',
+    fullTime: {
+      label: 'I · Full-time',
+      title: 'Join your team.',
+      body: 'Looking for a senior iOS engineer who owns outcomes, not tickets? I led the iOS workstream for a credential used by 33 million people.',
+      rows: [
+        ['Roles', 'Senior / Staff iOS'],
+        ['Strengths', 'SwiftUI architecture, CI/CD, mentoring'],
+        ['Where', 'New York · remote-friendly'],
+      ],
+    },
+    independent: {
+      label: 'II · Independent iOS',
+      title: 'Engage me directly.',
+      body: 'Senior iOS engineering without the agency. Every engagement is quoted per project, with weekly updates and a clean handoff.',
+    },
+  },
+
+  about: {
+    kicker: '03 — About',
+    quote: 'Crash rates, build times, and codebases the next engineer can pick up. That’s what I care about.',
+    body: 'Founding engineer at Lover. ARKit at Membit. A food-delivery launch at Helbiz. Now senior iOS at CLEAR, leading workstreams on digital identity.',
+    // TODO(content): drop a real portrait at src/assets/images/portrait.jpg and pass it to the
+    // picture slot in pages/index.astro. Until then the slot renders a token-styled placeholder.
+    portraitAlt: 'Portrait of Andy Wong',
+  },
+
+  contact: { kicker: '04 — Contact', heading: ['Let’s build something', 'worth trusting.'] },
+} as const;
