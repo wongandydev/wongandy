@@ -17,7 +17,7 @@ html[data-theme]{
 /* Studio (/hire) is a paper-on-ink page: ink text, deep skin colour as its accent. */
 html.studio[data-theme]{
   --card:var(--paper-2);
-  --text:var(--ink); --ink-2:var(--surface); --muted:var(--mist-ink); --faint:var(--mist-ink);
+  --text:var(--ink); --ink-2:var(--surface); --muted:color-mix(in srgb,var(--ink) 74%,var(--paper)); --faint:color-mix(in srgb,var(--ink) 68%,var(--paper));
   --line:color-mix(in srgb,var(--ink) 14%,transparent);
   --line-soft:color-mix(in srgb,var(--ink) 8%,transparent);
   --accent:var(--surface-2); --accent-soft:color-mix(in srgb,var(--surface-2) 10%,transparent);
@@ -27,3 +27,10 @@ html.studio[data-theme]{
 }
 /* The ink binder (/projects/ and the home preview) used Instrument Serif + Geist, no longer loaded. */
 html[data-theme],html[data-theme] .ink{--serif:var(--font-display);--display:var(--font-display);--body:var(--font-body);--mono:var(--font-mono)}
+/* .ink sections (home binder preview) take the active skin instead of their own palette. */
+html[data-theme] .ink{
+  --bg:inherit; --surface:inherit; --paper:inherit; --accent:inherit; --accent-deep:inherit;
+  --text:var(--paper); --muted:var(--mist); --faint:var(--mist); --type:var(--text);
+  --line:color-mix(in srgb,var(--paper) 10%,transparent);
+  --line-strong:color-mix(in srgb,var(--paper) 20%,transparent);
+}

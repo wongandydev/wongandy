@@ -9,6 +9,7 @@
   --ink:#04120E; --paper:#F1EEDC; --paper-2:#E1DDC6;
   --mist:#A5BAB0; --mist-ink:#5E7168; --accent:#CDAA5E; --accent-2:#E0C27D;
   --foil:linear-gradient(100deg,#EEDDA6,#CDAA5E 28%,#A6E3C4 52%,#BFE8D0 72%,#FFF2C7);
+  --on-accent:var(--ink);
   color-scheme:dark;
 }
 :root[data-theme="bordeaux"]{
@@ -16,6 +17,7 @@
   --ink:#1A0A10; --paper:#F6EFE6; --paper-2:#E8DDCF;
   --mist:#C2ABB1; --mist-ink:#7A6068; --accent:#E3C28A; --accent-2:#EFD6A4;
   --foil:linear-gradient(100deg,#F8E9CC,#E3C28A 28%,#F1B7C0 52%,#F6E6CF 72%,#FFF3DC);
+  --on-accent:var(--ink);
   color-scheme:dark;
 }
 :root[data-theme="graphite"]{
@@ -23,5 +25,6 @@
   --ink:#0A0C12; --paper:#F2F3F7; --paper-2:#E1E4EC;
   --mist:#A5ABBA; --mist-ink:#626878; --accent:#C9CEDB; --accent-2:#AEB8FF;
   --foil:linear-gradient(100deg,#E3E8FA,#C9CEDB 28%,#F2A6E4 52%,#8EE8F5 72%,#EEF0FA);
+  --on-accent:var(--ink);
   color-scheme:dark;
 }

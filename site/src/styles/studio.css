@@ -321,7 +321,7 @@ html:not(.js) [data-copy]{display:none}
 .s-service:hover .s-service-list li{color:var(--on-ink-muted)}
 .s-service:hover .s-service-list li{border-color:var(--on-ink-line)}
 .s-service:hover .s-service-list li::before,
-.s-service:hover .s-service-num{color:#9AA6FF}
+.s-service:hover .s-service-num{color:var(--accent-2)}
 .s-service:hover .s-tag{border-color:var(--on-ink-line)}
 @media(max-width:1020px){
   .s-service{grid-template-columns:56px minmax(0,1fr);gap:18px 20px}
@@ -337,7 +337,7 @@ html:not(.js) [data-copy]{display:none}
 /* ── Results (ink band) ─────────────────────────────────────────────────── */
 .s-ink{background:var(--ink);color:var(--on-ink)}
 .s-ink .s-kicker,.s-ink .s-head-note{color:var(--on-ink-muted)}
-.s-ink .s-kicker span,.s-ink .s-h2 em{color:#9AA6FF}
+.s-ink .s-kicker span,.s-ink .s-h2 em{color:var(--accent-2)}
 .s-results{
   display:grid;grid-template-columns:repeat(3,1fr);
   border-top:1px solid var(--on-ink-line);
@@ -358,7 +358,7 @@ html:not(.js) [data-copy]{display:none}
 }
 .s-result-val{font-family:var(--serif);font-size:clamp(64px,7vw,104px);line-height:.95;letter-spacing:-.02em}
 .s-result-lbl{color:var(--on-ink-muted);font-size:15.5px;margin-top:18px;max-width:30ch}
-.s-result-where{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#9AA6FF;margin-top:16px}
+.s-result-where{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);margin-top:16px}
 
 /* ── Compare table ──────────────────────────────────────────────────────── */
 .s-compare-scroll{overflow-x:auto;margin:0 -8px;padding:0 8px}
@@ -459,7 +459,7 @@ html:not(.js) [data-copy]{display:none}
   font-weight:500;letter-spacing:-.045em;line-height:.98;
   font-size:clamp(46px,8vw,120px);margin-top:28px;
 }
-.s-cta-title em{color:#9AA6FF;letter-spacing:-.015em;font-size:1.06em}
+.s-cta-title em{color:var(--accent-2);letter-spacing:-.015em;font-size:1.06em}
 .s-cta-body{color:var(--on-ink-muted);max-width:48ch;margin-top:28px;font-size:18px}
 .s-cta .s-actions{margin-top:44px;gap:14px}
 .s-copy-fallback{font-family:var(--mono);font-size:15px;color:var(--on-ink);-webkit-user-select:all;user-select:all;padding:0 6px}

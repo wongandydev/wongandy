@@ -15,3 +15,6 @@ export const SKIN_TYPE: Record<Skin, TypePair> = { emerald: 'soft', bordeaux: 'e
 /** How long a random pick is remembered in the browser. */
 export const PICK_TTL_MS = 24 * 60 * 60 * 1000;
 export const PICK_KEY = 'aw-skin';
+
+/** Browser-chrome colour per skin (each skin's --bg). Kept here because the head script runs before the CSS. */
+export const SKIN_BG: Record<Skin, string> = { emerald: '#04120E', bordeaux: '#13070C', graphite: '#08090D' };

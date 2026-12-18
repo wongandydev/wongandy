@@ -17,7 +17,7 @@ const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.d
 const writing = (await getCollection('writing')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Base>
+<Base hero="split">
   <Hero />
 
   <!-- Metrics -->

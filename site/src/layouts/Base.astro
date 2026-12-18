@@ -12,20 +12,22 @@ interface Props {
   description?: string;
   /** 'ink' dresses the whole page in the dark studio theme (styles/ink.css). */
   theme?: 'ink';
+  /** Which hero the page shows, for analytics: 'split' (home) or 'foil' (/hire). */
+  hero?: 'split' | 'foil' | 'none';
 }
-const { title = site.title, description = site.description, theme } = Astro.props;
+const { title = site.title, description = site.description, theme, hero = 'none' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const year = new Date().getFullYear();
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
 <!doctype html>
-<html lang="en" class={theme && `theme-${theme}`} data-theme="emerald" data-type="soft" data-hero="split">
+<html lang="en" class={theme && `theme-${theme}`} data-theme="emerald" data-type="soft" data-hero={hero}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <ThemeHead hero="split" />
+    <ThemeHead hero={hero} />
     {/* Registered before first paint. Only shared elements that are on screen take part in a view transition. */}
     <script is:inline>
       (function () {
@@ -56,8 +58,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Andy Wong" />
-    <meta name="theme-color" content="#15171C" />
-    <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary" />
     <!-- Reveal animations only hide content once we know JS will un-hide it. -->
     <script is:inline>
       (function () {
