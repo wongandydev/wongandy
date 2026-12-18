@@ -41,3 +41,14 @@ export const categoryLabel: Record<Project['data']['category'], string> = {
   client: 'client work',
   personal: 'personal project',
 };
+
+/**
+ * The two shelves of the binder. Client work is work too, so it shelves with it.
+ * Their pages are /projects/work/ and /projects/personal/.
+ */
+export type Shelf = 'work' | 'personal';
+export const shelfOf = (project: Project): Shelf => (project.data.category === 'personal' ? 'personal' : 'work');
+
+/** A project is a case study when its file carries a `caseStudy` block. Its page is /projects/<id>/. */
+export const hasCaseStudy = (project: Project) => project.data.caseStudy !== undefined;
+export const caseStudyHref = (project: Project) => `/projects/${project.id}/`;

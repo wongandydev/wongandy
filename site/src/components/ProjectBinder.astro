@@ -36,11 +36,11 @@ const years = [...new Set(projects.map(timelineYear))].map((year) => ({
       data-label="Contents"
       aria-labelledby="contents-title"
     >
-      <h2 class="ink-title" id="contents-title">Contents</h2>
+      <h2 class="bp-title" id="contents-title">Contents</h2>
       <ol class="toc">
         {years.map(({ year, items }) => (
           <li>
-            <span class="toc-year ink-label">{year}</span>
+            <span class="toc-year bp-label">{year}</span>
             <ul>
               {items.map((p) => (
                 <li><a href={`#${p.id}`} data-goto>{p.data.title}</a></li>
@@ -58,7 +58,7 @@ const years = [...new Set(projects.map(timelineYear))].map((year) => ({
     <button type="button" class="binder-btn" data-prev>
       <span aria-hidden="true">←</span> Back
     </button>
-    <p class="binder-counter ink-label" aria-hidden="true" data-counter></p>
+    <p class="binder-counter bp-label" aria-hidden="true" data-counter></p>
     <button type="button" class="binder-btn" data-next>
       Turn page <span aria-hidden="true">→</span>
     </button>
