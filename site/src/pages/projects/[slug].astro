@@ -145,7 +145,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <h2 id="h-outcome" class="cs-sr">Outcome</h2>
             <dl>
               {study.outcomes.map((o) => (
-                <div><dd>{o.value}</dd><dt>{o.label}</dt></div>
+                <div><dt>{o.label}</dt><dd>{o.value}</dd></div>
               ))}
             </dl>
           </section>

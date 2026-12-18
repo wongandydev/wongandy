@@ -68,7 +68,7 @@
 .cs-related li{flex:1 1 260px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;border:1px solid var(--cs-rule);border-radius:20px;color:var(--ink)}
 .cs-related h3{margin:0;font:500 28px/1.1 var(--font-display);letter-spacing:-.01em;color:var(--ink)}
 .cs-related p{margin:0;font:400 15px/1.55 var(--font-body);color:var(--cs-text);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.cs-related a{margin-top:auto;display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);font:600 15px/1 var(--font-body);text-decoration:underline 1px var(--cs-rule);text-underline-offset:6px}
+.cs-related a{margin-top:auto;display:inline-flex;gap:6px;align-items:center;min-height:var(--tap);color:var(--ink);font:600 15px/1 var(--font-body);text-decoration:underline 1px var(--cs-rule);text-underline-offset:6px}
 .cs-related a:hover{text-decoration-color:currentColor}
 .cs-next{padding-bottom:var(--space-9)}
 .cs-next a{display:flex;flex-direction:column;gap:10px;padding:28px 0;border-top:1px solid var(--cs-rule);color:var(--ink);text-decoration:none}
@@ -101,3 +101,8 @@
   .cs-prose,.cs-prose p{font-size:17px}
   .cs-related,.cs-next{padding-bottom:var(--space-8)}
 }
+
+/* The link-style button is set for dark grounds; on paper it reads as ink. */
+.cs-links .ui-btn--link{color:var(--ink);text-decoration-color:var(--cs-rule)}
+.cs-links .ui-btn--link:hover{text-decoration-color:currentColor}
+.cs-links .ui-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
