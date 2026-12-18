@@ -2,6 +2,8 @@
 title: SecuredNotes
 start: "2018-08"
 category: personal
+cover: ../../assets/images/securednotes.png
+coverAlt: SecuredNotes list of dated, locked notes
 tech: [Swift]
 links:
   - { label: Source on GitHub, url: "https://github.com/wongandydev/SecuredNotes" }

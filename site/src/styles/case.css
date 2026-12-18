@@ -1,0 +1,108 @@
+/* Case-study pages (/projects/<id>/). Skin tokens only: no hex, no font names.
+   Dark hero and outcome on --bg/--ink, the reading column on --paper. */
+
+.cs{--cs-text:color-mix(in srgb,var(--ink) 84%,var(--paper));--cs-soft:color-mix(in srgb,var(--ink) 74%,var(--paper));--cs-rule:color-mix(in srgb,var(--ink) 16%,transparent)}
+.cs-wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--space-6);box-sizing:border-box}
+.cs-label,.cs-num{font:500 11.5px/1.4 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+
+/* ---------- Hero ---------- */
+.cs-hero{position:relative;overflow:hidden;background:radial-gradient(55% 80% at 85% 30%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%),var(--bg)}
+.cs-hero .cs-wrap{display:flex;flex-direction:column;gap:var(--space-6);padding-top:56px;padding-bottom:72px}
+.cs-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4)}
+.cs-back{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--accent-2);font:500 14px/1 var(--font-body);text-decoration:underline 1px color-mix(in srgb,var(--accent-2) 50%,transparent);text-underline-offset:5px}
+.cs-back:focus-visible,.cs a:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+.cs-title{margin:0;font:500 clamp(48px,9vw,128px)/.94 var(--font-display);letter-spacing:-.035em;color:var(--paper);overflow-wrap:anywhere}
+.cs-title i{font-style:italic;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.1em}
+.cs-lede{margin:0;max-width:760px;font:400 clamp(18px,2vw,22px)/1.55 var(--font-body);color:var(--mist)}
+.cs-facts{display:flex;flex-wrap:wrap;gap:0 28px;margin:8px 0 0}
+.cs-facts>div{flex:1 1 200px;padding:22px 24px 22px 0;border-top:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.cs-facts dt{font:500 10.5px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2)}
+.cs-facts dd{margin:10px 0 0;font:400 17px/1.4 var(--font-body);color:var(--paper)}
+
+.cs-heroimg{padding-bottom:96px}
+.cs-heroimg img{width:100%;height:auto;border-radius:28px;border:1px solid var(--hairline)}
+
+/* ---------- Paper ---------- */
+.cs-paper{background:var(--paper);color:var(--ink)}
+.cs-paper a:focus-visible{outline-color:var(--ink)}
+.cs-paper .cs-num{color:var(--cs-soft)}
+.cs-grid{display:flex;flex-wrap:wrap;gap:56px 80px;padding-top:110px;padding-bottom:110px;align-items:flex-start}
+.cs-toc{flex:0 0 220px;display:flex;flex-direction:column;gap:8px;position:sticky;top:96px}
+.cs-toc .cs-label{color:var(--cs-soft);margin-bottom:12px}
+.cs-toc a{
+  display:flex;gap:14px;align-items:center;min-height:var(--tap);padding-left:16px;
+  border-left:2px solid var(--cs-rule);color:var(--cs-soft);font:500 15px/1.2 var(--font-body);text-decoration:none;
+}
+.cs-toc a span{font:400 11px/1 var(--font-mono)}
+.cs-toc a:hover{color:var(--ink);text-decoration:none}
+.cs-toc a[aria-current]{color:var(--ink);border-left-color:var(--accent)}
+.cs-paper .cs-toc a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cs-body{flex:1 1 640px;min-width:0;max-width:780px;display:flex;flex-direction:column;gap:64px}
+.cs-sec{display:flex;flex-direction:column;gap:18px;scroll-margin-top:96px}
+.cs-sec h2{margin:0;font:500 clamp(34px,4.4vw,46px)/1.05 var(--font-display);letter-spacing:-.02em;color:var(--ink)}
+.cs-prose,.cs-prose p{margin:0;font:400 19px/1.75 var(--font-body);color:var(--cs-text)}
+.cs-prose p+p{margin-top:14px}
+.cs-links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5);margin-top:var(--space-2)}
+
+
+.cs-did{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font:400 18px/1.6 var(--font-body);color:var(--cs-text)}
+.cs-did li{padding:16px 0;border-top:1px solid var(--cs-rule)}
+.cs-did li:last-child{border-bottom:1px solid var(--cs-rule)}
+.cs-did strong{color:var(--ink)}
+.cs-screens{list-style:none;margin:var(--space-3) 0 0;padding:0;display:flex;gap:var(--space-4);overflow-x:auto}
+.cs-screens li{flex:0 0 min(70%,240px);display:flex;flex-direction:column;gap:8px;font:400 14px/1.4 var(--font-body);color:var(--cs-soft)}
+.cs-screens img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--cs-rule)}
+
+/* The outcome card: dark on paper. */
+.cs-outcome{background:var(--ink);border-radius:28px;padding:44px;gap:28px}
+.cs-outcome dl{display:flex;flex-wrap:wrap;gap:28px 40px;margin:0}
+.cs-outcome dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-width:0}
+.cs-outcome dd{margin:0;font:600 clamp(40px,6vw,64px)/1 var(--font-display);letter-spacing:-.03em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.06em}
+.cs-outcome dt{margin-top:10px;font:400 15px/1.4 var(--font-body);color:var(--mist);max-width:22ch}
+.cs-paper .cs-num--dark{color:var(--accent)}
+.cs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Related and next ---------- */
+.cs-related{padding-bottom:var(--space-9);display:flex;flex-direction:column;gap:32px}
+.cs-related ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:20px}
+.cs-related li{flex:1 1 260px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;border:1px solid var(--cs-rule);border-radius:20px;color:var(--ink)}
+.cs-related h3{margin:0;font:500 28px/1.1 var(--font-display);letter-spacing:-.01em;color:var(--ink)}
+.cs-related p{margin:0;font:400 15px/1.55 var(--font-body);color:var(--cs-text);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cs-related a{margin-top:auto;display:inline-flex;gap:6px;align-items:center;min-height:var(--tap);color:var(--ink);font:600 15px/1 var(--font-body);text-decoration:underline 1px var(--cs-rule);text-underline-offset:6px}
+.cs-related a:hover{text-decoration-color:currentColor}
+.cs-next{padding-bottom:var(--space-9)}
+.cs-next a{display:flex;flex-direction:column;gap:10px;padding:28px 0;border-top:1px solid var(--cs-rule);color:var(--ink);text-decoration:none}
+.cs-next a:hover strong{text-decoration:underline 1px;text-underline-offset:8px}
+.cs-next .cs-label{color:var(--cs-soft)}
+.cs-next strong{font:500 clamp(28px,4vw,44px)/1.1 var(--font-display);letter-spacing:-.02em}
+
+/* ---------- TODO placeholders ---------- */
+.cs-todo{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;border:1.5px dashed currentColor;border-radius:var(--radius);color:var(--cs-soft);font:400 15px/1.5 var(--font-body)}
+.cs-todo p{margin:0}
+.cs-todo-tag{flex:none;padding:3px 8px;border-radius:4px;background:currentColor;font:600 11px/1.3 var(--font-mono);letter-spacing:.14em}
+.cs-todo-tag{color:var(--paper);background:var(--cs-soft)}
+.cs-todo--picture{align-items:center;justify-content:center;min-height:180px;text-align:left}
+/* On the dark hero slot. */
+.cs-heroimg .cs-todo{aspect-ratio:21/9;min-height:0;border-radius:28px;background:var(--surface);color:var(--mist);border-color:var(--mist)}
+.cs-heroimg .cs-todo-tag{background:var(--mist);color:var(--ink)}
+
+@media(max-width:880px){
+  .cs-wrap{padding:0 var(--space-5)}
+  .cs-hero .cs-wrap{padding-top:32px;padding-bottom:48px}
+  .cs-heroimg{padding-bottom:56px}
+  .cs-heroimg .cs-todo{aspect-ratio:auto;min-height:160px;border-radius:20px}
+  .cs-heroimg img{border-radius:20px}
+  .cs-grid{padding-top:64px;padding-bottom:64px;gap:40px}
+  .cs-toc{position:static;flex:1 1 100%;flex-direction:row;flex-wrap:wrap;gap:0 var(--space-4)}
+  .cs-toc .cs-label{flex:1 1 100%;margin-bottom:0}
+  .cs-toc a{border-left:0;padding-left:0}
+  .cs-toc a[aria-current]{box-shadow:inset 0 -2px 0 var(--accent)}
+  .cs-outcome{padding:28px 22px;border-radius:20px}
+  .cs-prose,.cs-prose p{font-size:17px}
+  .cs-related,.cs-next{padding-bottom:var(--space-8)}
+}
+
+/* The link-style button is set for dark grounds; on paper it reads as ink. */
+.cs-links .ui-btn--link{color:var(--ink);text-decoration-color:var(--cs-rule)}
+.cs-links .ui-btn--link:hover{text-decoration-color:currentColor}
+.cs-links .ui-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}

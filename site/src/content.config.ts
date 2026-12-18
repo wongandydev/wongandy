@@ -77,6 +77,34 @@ const projectDemo = (image: ImageFunction) =>
     z.object({ kind: z.literal('app'), module: z.string(), ...demoOptions }),
   ]);
 
+// A project becomes a full case study at /projects/<id>/ when its file has a
+// `caseStudy` block. Everything is optional except the lede: a missing piece
+// renders as a marked TODO placeholder (data-placeholder) rather than vanishing,
+// so unfinished copy and screenshots are easy to spot and grep for.
+// The project's Markdown body is the overview; role, dates and tech come from
+// the project's own fields above.
+const caseStudy = (image: ImageFunction) =>
+  z.object({
+    // One or two sentences under the title.
+    lede: z.string(),
+    // The "Impact" cell of the facts strip, e.g. "33M members".
+    impact: z.string().optional(),
+    // The hero screenshot, shown under the title.
+    hero: z.object({ src: image(), alt: z.string() }).optional(),
+    // "The challenge" section.
+    challenge: z.string().optional(),
+    // "What I did": one line each.
+    did: z.array(z.string()).default([]),
+    // One decision worth explaining, and why. Shown under "What I did".
+    decision: z.string().optional(),
+    // Screenshots shown in a gallery after "What I did".
+    screens: z.array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() })).default([]),
+    // The headline numbers of "Outcome". Only facts that are in the project file or experience.
+    outcomes: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    // Ids of other projects to link to under "Related work".
+    related: z.array(z.string()).default([]),
+  });
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
@@ -97,6 +125,7 @@ const projects = defineCollection({
       note: z.string().optional(),
       tech: z.array(z.string()).default([]),
       demo: projectDemo(image).optional(),
+      caseStudy: caseStudy(image).optional(),
     }),
 });
 
