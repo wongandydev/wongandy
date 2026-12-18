@@ -41,35 +41,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--type);outline-offse
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
-/* ---------- Nav ---------- */
-.nav{
-  position:sticky;top:0;z-index:50;
-  background:color-mix(in srgb,var(--bg) 78%,transparent);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-family:var(--mono);font-size:14px;color:var(--text);display:flex;align-items:center;padding:13px 0}
-.brand:hover{text-decoration:none}
-.brand .dot{margin-right:10px;width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent)}
-.brand .tld{color:var(--faint)}
-.nav-links{display:flex;gap:26px;align-items:center;font-family:var(--mono);font-size:13.5px}
-.nav-links a{color:var(--muted);padding:12px 0}
-.nav-links a:hover{color:var(--text);text-decoration:none}
-.nav-links a.cta{
-  color:var(--on-accent,#fff);background:var(--swift);
-  padding:12px 16px;border-radius:8px;font-weight:600;
-  transition:transform .15s ease, box-shadow .15s ease;
-}
-.nav-links a.cta{white-space:nowrap}
-.nav-links a.cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
-.nav-links a[aria-current]{color:var(--text)}
-@media(max-width:860px){.nav-links{gap:8px}.nav-links a[href="/hire/"],.nav-links a[href="/projects/"]{padding-inline:8px}.nav-links a:not(.cta):not([href="/hire/"]):not([href="/projects/"]){display:none}}
-@media(max-width:359px){.nav .wrap{padding-inline:16px}.nav-links a.cta{padding:12px 12px}.brand .dot{margin-right:6px}}
-@media(max-width:480px){.brand .tld{display:none}.nav-links{gap:8px;font-size:12.5px}.nav-links a{white-space:nowrap}.nav-links a.cta{padding:12px 12px}}
-@media(max-width:350px){.nav-links a:not(.cta){display:none}}
-
 /* ---------- Hero ---------- */
 .hero{padding:88px 0 72px;position:relative;overflow:hidden}
 .hero::before{
@@ -239,12 +210,6 @@ h2{
 .contact .hero-actions{justify-content:center}
 .email-line{font-family:var(--mono);font-size:14px;color:var(--faint);margin-top:26px}
 
-/* ---------- Footer ---------- */
-footer{border-top:1px solid var(--line);padding:30px 0;font-family:var(--mono);font-size:12.5px;color:var(--faint)}
-.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-footer a{color:var(--faint)}
-footer a:hover{color:var(--muted)}
-
 /* ---------- Reveal on scroll ---------- */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.in{opacity:1;transform:none}
@@ -263,9 +228,8 @@ footer a:hover{color:var(--muted)}
   }
   body{background:#fff;color:#111}
   a{color:#0B5A82;text-decoration:underline}
-  .nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
   .hero::before,.contact::before{display:none}
-  .btn-primary,.nav-links a.cta{background:none;color:#111;border:1px solid #111}
+  .btn-primary{background:none;color:#111;border:1px solid #111}
   .code-window{background:#fff;box-shadow:none;transform:none}
   .code-bar{background:none}
   .tok-prop{color:#3B4C6B}

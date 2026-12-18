@@ -20,7 +20,7 @@ html.studio[data-theme]{
   --text:var(--ink); --ink-2:var(--surface); --muted:color-mix(in srgb,var(--ink) 74%,var(--paper)); --faint:color-mix(in srgb,var(--ink) 68%,var(--paper));
   --line:color-mix(in srgb,var(--ink) 14%,transparent);
   --line-soft:color-mix(in srgb,var(--ink) 8%,transparent);
-  --accent:var(--surface-2); --accent-soft:color-mix(in srgb,var(--surface-2) 10%,transparent);
+  --s-accent:var(--surface-2); --accent-soft:color-mix(in srgb,var(--surface-2) 10%,transparent);
   --on-ink:var(--paper); --on-ink-muted:color-mix(in srgb,var(--paper) 66%,transparent);
   --on-ink-line:color-mix(in srgb,var(--paper) 16%,transparent);
   --serif:var(--font-display); --sans:var(--font-body); --mono:var(--font-mono);

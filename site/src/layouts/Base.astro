@@ -5,6 +5,8 @@ import '../styles/global.css';
 import '../styles/ink.css';
 import '../styles/legacy-bridge.css';
 import ThemeHead from '../components/ThemeHead.astro';
+import Nav from '../components/ui/Nav.astro';
+import Footer from '../components/ui/Footer.astro';
 import { site } from '../config';
 
 interface Props {
@@ -17,8 +19,6 @@ interface Props {
 }
 const { title = site.title, description = site.description, theme, hero = 'none' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const year = new Date().getFullYear();
-const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
 <!doctype html>
@@ -86,30 +86,13 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
     <slot name="head" />
   </head>
   <body>
-    <nav class="nav">
-      <div class="wrap nav-inner">
-        <a class="brand" href="/"
-          ><span class="dot" aria-hidden="true"></span><span class="name">{site.brand}<span class="tld">{site.tld}</span></span></a
-        >
-        <div class="nav-links">
-          {site.nav.map((item) => (
-            <a href={item.href} aria-current={item.href === currentPath ? 'page' : undefined}>{item.label}</a>
-          ))}
-          <a class="cta" href={`mailto:${site.email}`}>Get in touch</a>
-        </div>
-      </div>
-    </nav>
+    <Nav />
 
     <main>
       <slot />
     </main>
 
-    <footer>
-      <div class="wrap foot">
-        <span>© <span>{year}</span> {site.name} · {site.location}</span>
-        <span>Built with Astro &amp; a folder full of Markdown.</span>
-      </div>
-    </footer>
+    <Footer />
 
     <script>
       import '../scripts/track';

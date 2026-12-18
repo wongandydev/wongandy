@@ -1,0 +1,47 @@
+---
+/**
+ * The one button. Renders <a> when href is given, <button> otherwise.
+ * variant: foil (primary, the gradient pill) | ghost (outline) | ink (dark on paper) | link (underlined text).
+ * track: one of the data-track events from scripts/track.ts.
+ */
+interface Props {
+  href?: string;
+  variant?: 'foil' | 'ghost' | 'ink' | 'link';
+  size?: 'md' | 'lg';
+  track?: 'hire_cta' | 'work_cta' | 'contact' | 'resume' | 'project_open';
+  type?: 'button' | 'submit';
+  class?: string;
+  [attr: string]: unknown;
+}
+const { href, variant = 'foil', size = 'md', track, type = 'button', class: extra, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const attrs = href ? { href } : { type };
+---
+
+<Tag class:list={['ui-btn', `ui-btn--${variant}`, `ui-btn--${size}`, extra]} data-track={track} {...attrs} {...rest}>
+  <slot />
+</Tag>
+
+<style>
+  .ui-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    min-height: var(--tap); padding: 0 var(--space-5);
+    border: 1px solid transparent; border-radius: 999px;
+    font: 600 15px/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: filter var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+  .ui-btn:hover { text-decoration: none; }
+  .ui-btn:active { transform: scale(.98); }
+  .ui-btn--lg { min-height: 54px; padding: 0 30px; }
+  .ui-btn--foil { background: var(--foil); color: var(--on-accent); }
+  .ui-btn--foil:hover { filter: brightness(1.07); }
+  .ui-btn--ghost { background: transparent; color: var(--paper); border-color: color-mix(in srgb, var(--paper) 30%, transparent); font-weight: 500; }
+  .ui-btn--ghost:hover { border-color: var(--accent); }
+  .ui-btn--ink { background: var(--ink); color: var(--paper); }
+  .ui-btn--ink:hover { filter: brightness(1.25); }
+  .ui-btn--link { padding: 0 var(--space-2); border-radius: var(--radius-sm); background: none; color: var(--accent-2); font-weight: 500;
+    text-decoration: underline; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, var(--accent-2) 50%, transparent); }
+  .ui-btn--link:hover { text-decoration: underline; }
+  .ui-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .ui-btn { transition: none; } }
+</style>

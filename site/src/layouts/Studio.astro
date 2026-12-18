@@ -11,17 +11,18 @@ import '../styles/themes.css';
 import '../styles/studio.css';
 import '../styles/legacy-bridge.css';
 import ThemeHead from '../components/ThemeHead.astro';
+import Nav from '../components/ui/Nav.astro';
+import Footer from '../components/ui/Footer.astro';
 import { site } from '../config';
 
 interface Props {
   title?: string;
   description?: string;
-  mailto: string;
+  mailto?: string;
 }
 const { title = site.hire.title, description = site.hire.description, mailto } = Astro.props;
 const { hire } = site;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const year = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -56,18 +57,7 @@ const year = new Date().getFullYear();
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <header class="s-header" data-header>
-      <div class="s-wrap s-header-inner">
-        <a class="s-mark" href="#top">
-          <span class="s-mark-name">{hire.studio}</span>
-          <span class="s-mark-sub">{hire.studioSub}</span>
-        </a>
-        <nav class="s-nav" aria-label="Page sections">
-          {hire.nav.map((item) => <a href={item.href}>{item.label}</a>)}
-        </nav>
-        <a class="s-pill s-pill-ink" href={mailto}>Start a project <span aria-hidden="true">→</span></a>
-      </div>
-    </header>
+    <Nav sections={hire.nav} sectionsLabel="On this page" />
 
     <main id="top">
       <slot />
@@ -75,32 +65,16 @@ const year = new Date().getFullYear();
 
     <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
 
-    <footer class="s-footer">
-      <div class="s-wrap s-footer-inner">
-        <span>© {year} {site.name} · {site.location}</span>
-        <span class="s-footer-links">
-          <a href="/">Portfolio</a>
-          <a href={site.resume}>Résumé</a>
-          <a href={site.socials.github} target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
-          <a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
-        </span>
-      </div>
-    </footer>
+    <Footer />
 
     <script>
       import '../scripts/track';
     </script>
     <script>
-      // Header gains a hairline + blur once the page scrolls.
-      const header = document.querySelector('[data-header]');
-      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-
       // Staggered reveal-on-scroll for anything marked [data-reveal].
       const revealAll = () => {
         document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
-        document.documentElement.classList.remove('js'); // also keeps the header solid
+        document.documentElement.classList.remove('js');
       };
       try {
         const io = new IntersectionObserver(
