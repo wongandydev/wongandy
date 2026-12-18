@@ -52,9 +52,9 @@ export const site = {
   ],
 
   /**
-   * The freelance page at /hire — its own "studio" design language
-   * (src/layouts/Studio.astro + src/styles/studio.css), deliberately distinct
-   * from the portfolio. Offerings themselves live in src/content/services/.
+   * The freelance page at /hire, built on the shared skin tokens
+   * (src/layouts/Studio.astro + src/styles/hire.css). All of its copy lives here
+   * and in src/content/services/ (the offerings).
    */
   hire: {
     title: 'Andy Wong — Independent iOS Engineering',
@@ -68,6 +68,31 @@ export const site = {
       { label: 'Process', href: '#process' },
       { label: 'FAQ', href: '#faq' },
     ],
+    // The giant foil number that leads the hero, and its caption.
+    hero: {
+      stat: '33M',
+      statSpoken: '33 million',
+      caption: 'people rely on the iOS apps I ship',
+      cta: 'Start a project',
+      secondary: 'Explore services',
+    },
+    // The strip under the hero: label, value.
+    facts: [
+      ['Crash-free', '99.99%, up from 97%'],
+      ['CI build', '1h 48m → 48m'],
+      ['Experience', '7 years shipping iOS'],
+      ['Stack', 'Swift · SwiftUI · UIKit'],
+    ],
+    clientsLabel: 'Shipped for',
+    // Section headings: [kicker, plain part, italic part]. The italic part is set in the display italic.
+    sections: {
+      services: { kicker: '01 — Services', title: ['Four ways to ', 'work together.'], note: 'Every engagement is scoped to what you actually need and quoted on its own. No retainers you don’t use, no layers between you and the work.' },
+      results: { kicker: '02 — Results', title: ['Outcomes, ', 'not output.'], note: 'A few numbers from products I’ve shipped. The same habits come with every engagement.' },
+      why: { kicker: '03 — Why me', title: ['A studio ', 'of one.'], note: 'Agencies add layers. Marketplaces add roulette. You get one senior engineer who has shipped at scale, accountable for every line.' },
+      process: { kicker: '04 — Process', title: ['From first email ', 'to the App Store.'] },
+      faq: { kicker: '05 — FAQ', title: ['Good ', 'questions.'], note: 'Something else on your mind?', noteLink: 'Just ask.' },
+    },
+    labels: { idealFor: 'Ideal for', youGet: 'You get', criteria: 'Criteria' },
     // Rendered as two lines; the second is set in italic serif.
     headline: ['Senior iOS engineering,', 'without the agency.'],
     lede: 'One senior engineer, start to finish. I design, build, and ship native iOS apps for startups and product teams, with the same standards I bring to an app used by <em>33 million people</em>.',
@@ -114,6 +139,9 @@ export const site = {
     contact: {
       // Two lines; the second is set in italic serif.
       heading: ['Have something', 'worth building?'],
+      kicker: '06 — Start a project',
+      cta: 'Send a brief',
+      copy: 'Copy email address',
       body: 'Send a short brief. The button opens an email with the questions already filled in, so answer what you can and I’ll take it from there.',
       note: 'Usually replies within a day',
       subject: 'Project inquiry',

@@ -1,0 +1,21 @@
+---
+/** Decorative moiré of rotated ellipses, drawn in the skin's accent. Used behind the hero and the final CTA. */
+interface Props { class?: string; uid: string }
+const { class: extra, uid } = Astro.props;
+const turns = Array.from({ length: 36 }, (_, i) => i * 5);
+---
+
+<svg class:list={['h-moire', extra]} viewBox="-200 -200 400 400" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <ellipse id={`a${uid}`} rx="190" ry="62" />
+    <ellipse id={`b${uid}`} rx="132" ry="40" />
+  </defs>
+  <g stroke="var(--accent)" stroke-width="0.6" opacity="0.5">
+    {turns.map((r) => <use href={`#a${uid}`} transform={`rotate(${r})`} />)}
+  </g>
+  <g stroke="var(--paper)" stroke-width="0.5" opacity="0.2">
+    {turns.map((r) => <use href={`#b${uid}`} transform={`rotate(${r + 2.5})`} />)}
+  </g>
+  <circle r="196" stroke="var(--accent)" stroke-width="0.8" opacity="0.6" />
+  <circle r="26" stroke="var(--accent)" stroke-width="0.8" opacity="0.6" />
+</svg>
