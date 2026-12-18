@@ -57,5 +57,5 @@ jobs:
       # axe-core (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa): every page x 3 skins, desktop + 390px, menu sheet open.
       - run: npx playwright install --with-deps chromium
       - run: npm run axe
-      # Lighthouse, mobile emulation (the default): each category must score >= 95.
+      # Lighthouse, mobile emulation (the default): accessibility, best-practices and SEO must score >= 95; performance only warns.
       - run: npm run lhci

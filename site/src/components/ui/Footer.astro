@@ -10,9 +10,9 @@ const year = new Date().getFullYear();
     <nav class="ui-foot-links" aria-label="Elsewhere">
       <a href={`mailto:${site.email}`} data-track="contact">Email</a>
       <a href={site.resume} data-track="resume">Résumé</a>
-      <a href={site.socials.github} target="_blank" rel="noopener">GitHub<span class="ui-sr"> (opens in new tab)</span></a>
-      <a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn<span class="ui-sr"> (opens in new tab)</span></a>
-      <a href={site.socials.medium} target="_blank" rel="noopener">Medium<span class="ui-sr"> (opens in new tab)</span></a>
+      <a href={site.socials.github} target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+      <a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+      <a href={site.socials.medium} target="_blank" rel="noopener">Medium<span class="sr-only"> (opens in new tab)</span></a>
     </nav>
     <span class="ui-foot-note">© {year} · {site.location} · Hand-built with Astro</span>
   </div>
@@ -33,6 +33,5 @@ const year = new Date().getFullYear();
   .ui-foot-links a:hover { color: var(--paper); text-decoration: none; }
   .ui-foot-links a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
   .ui-foot-note { font: 400 12.5px/1.5 var(--font-mono); }
-  .ui-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (max-width: 860px) { .ui-foot-inner { padding-inline: var(--space-5); } }
+  @media (max-width: 900px) { .ui-foot-inner { padding-inline: var(--space-5); } }
 </style>

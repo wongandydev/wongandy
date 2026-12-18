@@ -56,9 +56,9 @@
 /* The outcome card: dark on paper. */
 .cs-outcome{background:var(--ink);border-radius:28px;padding:44px;gap:28px}
 .cs-outcome dl{display:flex;flex-wrap:wrap;gap:28px 40px;margin:0}
-.cs-outcome dl>div{display:flex;flex-direction:column;min-width:0}
+.cs-outcome dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-width:0}
 .cs-outcome dd{margin:0;font:600 clamp(40px,6vw,64px)/1 var(--font-display);letter-spacing:-.03em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.06em}
-.cs-outcome dt{margin-bottom:10px;font:400 15px/1.4 var(--font-body);color:var(--mist);max-width:22ch}
+.cs-outcome dt{margin-top:10px;font:400 15px/1.4 var(--font-body);color:var(--mist);max-width:22ch}
 .cs-paper .cs-num--dark{color:var(--accent)}
 
 /* ---------- Related and next ---------- */

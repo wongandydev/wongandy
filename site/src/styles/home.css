@@ -258,4 +258,4 @@
   html:has(.hirebar) { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 @media print { .home .hirebar { display: none; } .home .rv { opacity: 1; transform: none; } }
-.home .paper .ui-sec-kicker { color: var(--faint-on-paper); }
+.home .cred.is-flipped .cred-back{cursor:pointer}

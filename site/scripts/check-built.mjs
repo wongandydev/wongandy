@@ -29,7 +29,9 @@ need((await readdir(dist)).includes('og.png'), 'og.png');
 const skinSrc = await read('../src/lib/skin.ts');
 const themesCss = await read('../src/styles/themes.css');
 const bgMap = /SKIN_BG[^=]*=\s*\{([^}]*)\}/.exec(skinSrc)?.[1] ?? '';
-for (const [, skin, hex] of bgMap.matchAll(/(\w+):\s*'(#[0-9a-fA-F]{6})'/g)) {
+const bgEntries = [...bgMap.matchAll(/(\w+):\s*'(#[0-9a-fA-F]{6})'/g)];
+need(bgEntries.length === 3, `SKIN_BG: expected 3 skins, found ${bgEntries.length}`);
+for (const [, skin, hex] of bgEntries) {
   const block = new RegExp(`data-theme=["']?${skin}["']?[^{]*\\{([^}]*)\\}`).exec(themesCss)?.[1] ?? '';
   const css = /--bg:\s*(#[0-9a-fA-F]{6})/.exec(block)?.[1];
   need(css && css.toLowerCase() === hex.toLowerCase(), `SKIN_BG.${skin} (${hex}) does not match --bg in themes.css (${css ?? 'not found'})`);
