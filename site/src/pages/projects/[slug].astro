@@ -65,7 +65,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <a href="/projects/" class="cs-back">← All projects</a>
           <span class="cs-label">Plate {pad(position)} · Case study</span>
         </div>
-        <h1 class="cs-title">{first} <i>{rest.join(' ')}</i></h1>
+        <h1 class="cs-title">{first}{rest.length > 0 && <> <i>{rest.join(' ')}</i></>}</h1>
         <p class="cs-lede">{study.lede}</p>
         <dl class="cs-facts">
           {facts.map(([k, v]) => (
@@ -99,11 +99,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <div class="cs-prose"><Content /></div>
             {links.length > 0 && (
               <div class="cs-links">
-                {links.map((l, i) => (
-                  <Button href={l.url} variant={i === 0 ? 'ink' : 'link'} track="project_open" data-track-label={project.id} target="_blank" rel="noopener">
-                    {l.label} <span aria-hidden="true">↗</span>
-                  </Button>
-                ))}
+                {links.map((l, i) => {
+                  const external = /^https?:\/\//.test(l.url);
+                  return (
+                    <Button href={l.url} variant={i === 0 ? 'ink' : 'link'} track="project_open" data-track-label={project.id} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+                      {l.label} <span aria-hidden="true">↗</span>{external && <span class="sr-only"> (opens in new tab)</span>}
+                    </Button>
+                  );
+                })}
               </div>
             )}
           </section>
@@ -121,10 +124,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <section id="did" class="cs-sec" aria-labelledby="h-did">
             <span class="cs-num">03 — What I did</span>
             <h2 id="h-did">What I did</h2>
-            <ul class="cs-did">
-              {study.did.map((line) => <li>{line}</li>)}
-              {study.decision ? <li class="cs-decision"><strong>A decision I stand by.</strong> {study.decision}</li> : null}
-            </ul>
+            {study.did.length > 0 || study.decision ? (
+              <ul class="cs-did">
+                {study.did.map((line) => <li>{line}</li>)}
+                {study.decision ? <li class="cs-decision"><strong>A decision I stand by.</strong> {study.decision}</li> : null}
+              </ul>
+            ) : (
+              <Todo kind="did">What you did, in two to four plain lines. Facts only, in your words.</Todo>
+            )}
             {!study.decision && <Todo kind="decision">One decision you are proud of, and why.</Todo>}
             {study.screens.length > 0 ? (
               <ul class="cs-screens" aria-label="Screens">
@@ -142,19 +149,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
           <section id="outcome" class="cs-sec cs-outcome" aria-labelledby="h-outcome">
             <span class="cs-num cs-num--dark">04 — Outcome</span>
-            <h2 id="h-outcome" class="cs-sr">Outcome</h2>
-            <dl>
-              {study.outcomes.map((o) => (
-                <div><dt>{o.label}</dt><dd>{o.value}</dd></div>
-              ))}
-            </dl>
+            <h2 id="h-outcome" class="sr-only">Outcome</h2>
+            {study.outcomes.length > 0 ? (
+              <dl>
+                {study.outcomes.map((o) => (
+                  <div><dt>{o.label}</dt><dd>{o.value}</dd></div>
+                ))}
+              </dl>
+            ) : (
+              <Todo kind="outcomes">Two or three results, each a number and a short label. Only figures you can stand behind.</Todo>
+            )}
           </section>
         </div>
       </div>
 
       {related.length > 0 && (
         <section id="related" class="cs-wrap cs-related" aria-labelledby="h-related">
-          <span class="cs-num" id="h-related">05 — Related work at CLEAR</span>
+          <h2 class="cs-num" id="h-related">05 — Related work</h2>
           <ul>
             {related.map((p) => (
               <li>
@@ -170,12 +181,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </section>
       )}
 
-      <div class="cs-wrap cs-next">
-        <a href={caseStudyHref(next)} data-track="project_open" data-track-label={next.id}>
-          <span class="cs-label">Next plate · {pad(((position) % total) + 1)}</span>
-          <strong>{next.data.title} <span aria-hidden="true">→</span></strong>
-        </a>
-      </div>
+      {total > 1 && (
+        <div class="cs-wrap cs-next">
+          <a href={caseStudyHref(next)} data-track="project_open" data-track-label={next.id}>
+            <span class="cs-label">Next plate · {pad(((position) % total) + 1)}</span>
+            <strong>{next.data.title} <span aria-hidden="true">→</span></strong>
+          </a>
+        </div>
+      )}
     </div>
   </article>
 

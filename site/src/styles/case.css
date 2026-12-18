@@ -56,14 +56,14 @@
 /* The outcome card: dark on paper. */
 .cs-outcome{background:var(--ink);border-radius:28px;padding:44px;gap:28px}
 .cs-outcome dl{display:flex;flex-wrap:wrap;gap:28px 40px;margin:0}
-.cs-outcome dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-width:0}
+.cs-outcome dl>div{display:flex;flex-direction:column;min-width:0}
 .cs-outcome dd{margin:0;font:600 clamp(40px,6vw,64px)/1 var(--font-display);letter-spacing:-.03em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.06em}
-.cs-outcome dt{margin-top:10px;font:400 15px/1.4 var(--font-body);color:var(--mist);max-width:22ch}
+.cs-outcome dt{margin-bottom:10px;font:400 15px/1.4 var(--font-body);color:var(--mist);max-width:22ch}
 .cs-paper .cs-num--dark{color:var(--accent)}
-.cs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- Related and next ---------- */
 .cs-related{padding-bottom:var(--space-9);display:flex;flex-direction:column;gap:32px}
+.cs-related h2{margin:0}
 .cs-related ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:20px}
 .cs-related li{flex:1 1 260px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;border:1px solid var(--cs-rule);border-radius:20px;color:var(--ink)}
 .cs-related h3{margin:0;font:500 28px/1.1 var(--font-display);letter-spacing:-.01em;color:var(--ink)}
@@ -79,8 +79,8 @@
 /* ---------- TODO placeholders ---------- */
 .cs-todo{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;border:1.5px dashed currentColor;border-radius:var(--radius);color:var(--cs-soft);font:400 15px/1.5 var(--font-body)}
 .cs-todo p{margin:0}
-.cs-todo-tag{flex:none;padding:3px 8px;border-radius:4px;background:currentColor;font:600 11px/1.3 var(--font-mono);letter-spacing:.14em}
-.cs-todo-tag{color:var(--paper);background:var(--cs-soft)}
+.cs-todo-tag{flex:none;padding:3px 8px;border-radius:4px;color:var(--paper);background:var(--cs-soft);font:500 11px/1.3 var(--font-mono);letter-spacing:.14em}
+.cs-outcome .cs-todo{color:var(--mist)}
 .cs-todo--picture{align-items:center;justify-content:center;min-height:180px;text-align:left}
 /* On the dark hero slot. */
 .cs-heroimg .cs-todo{aspect-ratio:21/9;min-height:0;border-radius:28px;background:var(--surface);color:var(--mist);border-color:var(--mist)}
