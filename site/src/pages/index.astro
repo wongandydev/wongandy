@@ -10,6 +10,7 @@ import StatusPill from '../components/ui/StatusPill.astro';
 import Credential from '../components/home/Credential.astro';
 import Motif from '../components/home/Motif.astro';
 import { home, site } from '../config';
+import { caseStudyHref, hasCaseStudy, type Project } from '../lib/projects';
 import '../styles/home.css';
 
 // TODO(content): add a CLEAR Digital ID screenshot (cover: in src/content/projects/clear.md); the lead plate shows a placeholder until then.
@@ -23,6 +24,7 @@ const featured = home.work.featured.map((f, i) => {
   return { ...f, n: String(i + 1).padStart(2, '0'), project };
 });
 const [lead, ...more] = featured;
+const workHref = (p: Project) => (hasCaseStudy(p) ? caseStudyHref(p) : `/projects/#${p.id}`);
 
 // Structured data for search engines: who this site is about.
 const person = {
@@ -100,14 +102,14 @@ const process = site.hire.process;
             <h3 class="plate-title">{lead.project.data.title}</h3>
             <p class="plate-text">{lead.project.body?.split('\n\n')[0]}</p>
             <div class="chips">{lead.tags.map((t) => <Chip>{t}</Chip>)}</div>
-            <a class="under under--strong" href={`/projects/#${lead.id}`} data-track="project_open" data-track-label={lead.id}>{lead.cta} →</a>
+            <a class="under under--strong" href={workHref(lead.project)} data-track="project_open" data-track-label={lead.id}>{lead.cta} →</a>
           </div>
         </article>
 
         <ol class="rows">
           {more.map((f) => (
             <li>
-              <a class="row" href={`/projects/#${f.id}`} data-track="project_open" data-track-label={f.id}>
+              <a class="row" href={workHref(f.project)} data-track="project_open" data-track-label={f.id}>
                 <span class="row-n">{f.n}</span>
                 <span class="row-main">
                   <span class="row-title">{f.title}</span>
