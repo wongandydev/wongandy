@@ -1,7 +1,7 @@
 /*
  * Home (/) — WS2. Reads only the themed tokens (tokens.css / themes.css); no hex values, no font names.
- * Everything is scoped under .home so it can't leak into /hire or /projects, and it outranks the
- * old global.css element rules (section, h1–h3, a) that still serve the other pages.
+ * Everything is scoped under .home so it can't leak into /projects or the case studies, and it
+ * outranks the bare element rules in base.css (section, a).
  */
 .home { --faint-on-paper: color-mix(in srgb, var(--ink) 72%, var(--paper)); --muted-on-paper: color-mix(in srgb, var(--ink) 80%, var(--paper)); background: var(--bg); color: var(--paper); font-family: var(--font-body); overflow-x: clip; }
 .home h1, .home h2, .home h3 { margin: 0; font-family: var(--font-display); font-weight: 500; color: inherit; letter-spacing: -.02em; }
@@ -31,7 +31,7 @@
 .home .band { background: var(--surface); }
 
 /* ── Hero ───────────────────────────────────────────── */
-.home .hero { position: relative; overflow: hidden; background: radial-gradient(60% 70% at 80% 38%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%), var(--bg); }
+.home .hero { position: relative; overflow: hidden; padding: 88px 0 72px; background: radial-gradient(60% 70% at 80% 38%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%), var(--bg); }
 .home .hero-motif { position: absolute; right: -260px; top: -180px; width: 1000px; opacity: .55; pointer-events: none; }
 .home .hero-grid { display: flex; flex-wrap: wrap; gap: 48px 40px; align-items: center; padding-top: 72px; padding-bottom: 104px; }
 .home .hero-copy { flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
@@ -136,7 +136,7 @@
 .home .release { display: grid; grid-template-columns: 240px 1fr; gap: 36px; padding: 40px 0; border-top: 1px solid var(--hairline); }
 .home .release:last-child { border-bottom: 1px solid var(--hairline); }
 .home .release-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font: 400 13px/1.6 var(--font-mono); color: var(--mist); }
-.home .ver { display: inline-block; padding: 4px 12px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; color: var(--accent-2); font-weight: 500; letter-spacing: .04em; margin-bottom: 6px; }
+.home .ver { display: inline-block; font-size: 12.5px; padding: 4px 12px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; color: var(--accent-2); font-weight: 500; letter-spacing: .04em; margin-bottom: 6px; }
 .home .ver--old { color: var(--mist); border-color: var(--hairline); }
 .home .release h3 { font-size: 34px; line-height: 1.1; }
 .home .release .role { color: var(--accent-2); font: 500 13px/1.4 var(--font-mono); margin: 8px 0 18px; }

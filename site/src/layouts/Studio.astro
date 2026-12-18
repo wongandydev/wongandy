@@ -34,10 +34,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Andy Wong" />
     <meta name="twitter:card" content="summary" />
-    <!-- Reveal and the copy button are enhancements: content stays visible unless this script runs. -->
-    <script is:inline>
-      document.documentElement.classList.add('js');
-    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -55,9 +51,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       import '../scripts/track';
     </script>
     <script>
-      // Reveal-on-scroll for [data-reveal]. If anything goes wrong, show everything.
-      const root = document.documentElement;
-      const items = document.querySelectorAll('[data-reveal]');
+      // Reveal-on-scroll is an enhancement: nothing is hidden until this script marks
+      // below-the-fold items as pending, and any failure leaves them all visible.
       try {
         const io = new IntersectionObserver(
           (entries) => {
@@ -69,9 +64,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
           },
           { threshold: 0, rootMargin: '0px 0px -40px 0px' }
         );
-        items.forEach((el) => io.observe(el));
+        document.querySelectorAll('[data-reveal]').forEach((el) => {
+          if (el.getBoundingClientRect().top < innerHeight) return;
+          el.classList.add('is-pending');
+          io.observe(el);
+        });
       } catch {
-        root.classList.remove('js');
+        document.querySelectorAll('.is-pending').forEach((el) => el.classList.add('is-in'));
       }
 
       // Copy-email button: hidden in the markup, shown only when JS can run it.
