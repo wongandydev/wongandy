@@ -1,6 +1,7 @@
 ---
 /**
- * Skin picker. Inline and first in <head> so the skin is set before first paint.
+ * Skin picker. An inline script, the first script in <head> (DocHead puts it before
+ * SeoHead and analytics), so the skin is set before first paint.
  * Order: ?theme= / ?type= → a pick under 24 hours old in localStorage → random.
  * Without JS the page keeps the data-theme/data-type the layout ships (Emerald).
  * Sets data-theme, data-type and data-hero on <html>; analytics reads them.
@@ -9,18 +10,18 @@ import { SKINS, TYPES, SKIN_TYPE, PICK_TTL_MS, PICK_KEY, SKIN_BG, DEFAULT_SKIN }
 
 interface Props { hero: string }
 const { hero } = Astro.props;
-const cfg = JSON.stringify({ skins: SKINS, types: TYPES, skinType: SKIN_TYPE, ttl: PICK_TTL_MS, key: PICK_KEY, hero, bg: SKIN_BG });
+const cfg = { skins: SKINS, types: TYPES, skinType: SKIN_TYPE, ttl: PICK_TTL_MS, key: PICK_KEY, hero, bg: SKIN_BG };
 ---
 
 <meta name="theme-color" content={SKIN_BG[DEFAULT_SKIN]} />
 <script is:inline define:vars={{ cfg }}>
   (function () {
-    var c = JSON.parse(cfg), d = document.documentElement;
+    var c = cfg, d = document.documentElement;
     function ok(list, v) { return list.indexOf(v) > -1 ? v : null; }
     function read() {
       try {
         var p = JSON.parse(localStorage.getItem(c.key));
-        if (p && Date.now() - p.at < c.ttl && ok(c.skins, p.theme) && ok(c.types, p.type)) return p;
+        if (p && p.at <= Date.now() && Date.now() - p.at < c.ttl && ok(c.skins, p.theme) && ok(c.types, p.type)) return p;
       } catch (e) {}
       return null;
     }
@@ -29,7 +30,7 @@ const cfg = JSON.stringify({ skins: SKINS, types: TYPES, skinType: SKIN_TYPE, tt
     var theme = ok(c.skins, qt), type = ok(c.types, q.get('type'));
     var saved = read();
     if (!theme) theme = saved ? saved.theme : c.skins[Math.floor(Math.random() * c.skins.length)];
-    if (!type) type = saved && !qt ? saved.type : c.skinType[theme];
+    if (!type) type = saved && !ok(c.skins, qt) ? saved.type : c.skinType[theme];
     // A fresh random pick or an override restarts the 24 hours; an unchanged pick keeps its clock.
     var keep = saved && saved.theme === theme && saved.type === type;
     try { localStorage.setItem(c.key, JSON.stringify({ theme: theme, type: type, at: keep ? saved.at : Date.now() })); } catch (e) {}

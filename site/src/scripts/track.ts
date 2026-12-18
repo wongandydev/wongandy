@@ -12,6 +12,8 @@
  *   project_open a project card or case study opened
  *   skin_override a visitor arrives with ?theme= or ?type= (design review traffic)
  */
+import { SKINS, TYPES } from '../lib/skin';
+
 export const EVENTS = ['hire_cta', 'work_cta', 'contact', 'resume', 'project_open', 'skin_override'] as const;
 export type TrackEvent = (typeof EVENTS)[number];
 
@@ -37,11 +39,17 @@ export function track(name: TrackEvent, extra: Record<string, string> = {}): voi
   }
 }
 
-document.addEventListener('click', (e) => {
+function fire(e: MouseEvent) {
   const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
   const name = el?.dataset.track as TrackEvent | undefined;
   if (name && (EVENTS as readonly string[]).includes(name)) track(name, el?.dataset.trackLabel ? { label: el.dataset.trackLabel } : {});
-});
+}
+document.addEventListener('click', fire);
+// A middle-click opens a link in a new tab without a click event.
+document.addEventListener('auxclick', (e) => { if (e.button === 1) fire(e); });
 
+// Only a valid ?theme= / ?type= counts as a design-review visit ('holo' is the board's name for Graphite).
 const q = new URLSearchParams(location.search);
-if (q.has('theme') || q.has('type')) track('skin_override');
+const theme = q.get('theme');
+const type = q.get('type');
+if ((theme && ([...SKINS, 'holo'] as string[]).includes(theme)) || (type && (TYPES as readonly string[]).includes(type))) track('skin_override');

@@ -1,0 +1,21 @@
+---
+/**
+ * The shared <head> for every layout. ThemeHead comes first among the scripts
+ * so the skin is set before first paint; the default slot takes page-specific extras.
+ */
+import ThemeHead from './ThemeHead.astro';
+import SeoHead from './SeoHead.astro';
+import AnalyticsHead from './AnalyticsHead.astro';
+import type { Hero } from '../lib/skin';
+
+interface Props { title: string; description: string; hero: Hero | 'none'; jsonLd?: Record<string, unknown> }
+const { title, description, hero, jsonLd } = Astro.props;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<ThemeHead hero={hero} />
+<SeoHead title={title} description={description} jsonLd={jsonLd} />
+<AnalyticsHead />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<slot />

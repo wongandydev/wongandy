@@ -1,19 +1,16 @@
 ---
 /**
- * Layout for /hire. Same tokens, skin picker, Nav and Footer as Base.astro, but it
- * does not load global.css/ink.css (the home page's rules, whose bare `section`,
- * `h1`, `h2` and `a` selectors would fight the hire page). Page styling is styles/hire.css.
- * Hero is the foil "33M" (data-hero="foil").
+ * Layout for /hire. Same tokens, skin picker, Nav and Footer as Base.astro; page
+ * styling is styles/hire.css (it does not load base.css). Hero is the foil "33M" (data-hero="foil").
  */
 import '../styles/tokens.css';
 import '../styles/themes.css';
 import '../styles/hire.css';
-import ThemeHead from '../components/ThemeHead.astro';
+import DocHead from '../components/DocHead.astro';
 import Nav from '../components/ui/Nav.astro';
 import Footer from '../components/ui/Footer.astro';
-import SeoHead from '../components/SeoHead.astro';
-import AnalyticsHead from '../components/AnalyticsHead.astro';
 import { site } from '../config';
+import { DEFAULT_SKIN, DEFAULT_TYPE } from '../lib/skin';
 
 interface Props { title?: string; description?: string }
 const { title = site.hire.title, description = site.hire.description } = Astro.props;
@@ -21,14 +18,9 @@ const { hire } = site;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="emerald" data-type="soft" data-hero="foil">
+<html lang="en" data-theme={DEFAULT_SKIN} data-type={DEFAULT_TYPE} data-hero="foil">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <SeoHead title={title} description={description} />
-    <ThemeHead hero="foil" />
-    <AnalyticsHead />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <DocHead title={title} description={description} hero="foil" />
   </head>
   <body>
     <Nav sections={hire.nav} sectionsLabel="On this page" />

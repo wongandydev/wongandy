@@ -8,7 +8,8 @@
 import { site } from '../config';
 
 const { provider, umami, plausible } = site.analytics;
+const domain = new URL(site.url).hostname;
 ---
 
-{provider === 'umami' && umami.websiteId && <script defer src={umami.src} data-website-id={umami.websiteId}></script>}
+{provider === 'umami' && umami.websiteId && <script defer src={umami.src} data-website-id={umami.websiteId} data-domains={domain}></script>}
 {provider === 'plausible' && plausible.domain && <script defer src={plausible.src} data-domain={plausible.domain}></script>}
