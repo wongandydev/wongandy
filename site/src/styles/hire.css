@@ -15,7 +15,6 @@ h1,h2,h3{font-family:var(--font-display);font-weight:500;color:inherit}
 a{color:inherit}
 s{text-decoration:none}
 ::selection{background:var(--accent);color:var(--on-accent)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :where(a,button,summary):focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:var(--radius-sm)}
 .h-paper :where(a):focus-visible{outline-color:var(--ink)}
 [hidden]{display:none!important}
@@ -40,8 +39,6 @@ s{text-decoration:none}
 .h-raised{background:var(--surface);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
 .h-paper{
   background:var(--paper);color:var(--ink);
-  /* Emerald's --mist-ink is 4.45:1 on --paper; derive a muted ink that clears 4.5:1 in every skin. */
-  --mist-ink:color-mix(in srgb,var(--ink) 74%,var(--paper));
 }
 .h-paper .h-label,.h-paper .h-mono{color:var(--mist-ink)}
 .h-paper .h-note{color:color-mix(in srgb,var(--ink) 80%,var(--paper))}
@@ -206,7 +203,7 @@ s{text-decoration:none}
   .h-paper{background:#fff;color:#000}
   body{color:#000}
   .foil{background:none;color:#000;-webkit-text-fill-color:#000}
-  .h-moire,.h-hero::before{display:none}
+  .h-moire{display:none}
   .h-hero,.h-cta{background:none}
   .is-pending:not(.is-in){opacity:1;transform:none;animation:none}
   [data-copy]{display:none!important}

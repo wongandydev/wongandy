@@ -39,3 +39,6 @@
   --font-body:"Geist Variable","Geist",system-ui,sans-serif;
   --font-mono:"Geist Mono Variable","Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
+
+/* The one visually-hidden utility, shared by every layout. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
