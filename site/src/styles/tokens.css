@@ -1,0 +1,41 @@
+/*
+ * Shared design tokens (WS0). Colour lives in themes.css, one block per skin.
+ * Type is its own axis: data-type="engraved" | "soft" on <html>, picked
+ * independently of the skin. Components read only var(--…); never a hex value
+ * or a font name.
+ *
+ * Fonts are self-hosted (@fontsource). A @font-face only downloads when a
+ * family is actually used, so a visitor fetches one pairing, not both.
+ */
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+
+:root{
+  --radius-sm:6px; --radius:12px; --radius-lg:20px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:32px; --space-7:48px; --space-8:72px; --space-9:112px;
+  --wrap:1240px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --dur-fast:.15s; --dur:.3s; --dur-slow:.6s;
+  --tap:44px;
+}
+
+/* Engraved: Bordeaux and Graphite default to this. */
+:root[data-type="engraved"]{
+  --font-display:"Cormorant Garamond Variable","Cormorant Garamond",Georgia,serif;
+  --font-body:"Manrope Variable","Manrope",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+/* Soft modern: Emerald's default. */
+:root[data-type="soft"]{
+  --font-display:"Fraunces Variable","Fraunces",Georgia,serif;
+  --font-body:"Geist Variable","Geist",system-ui,sans-serif;
+  --font-mono:"Geist Mono Variable","Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}

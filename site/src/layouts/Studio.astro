@@ -6,7 +6,11 @@
  * light paper + ink, an editorial serif, a single ultramarine accent. It does
  * not import global.css, so the two styles never bleed into each other.
  */
+import '../styles/tokens.css';
+import '../styles/themes.css';
 import '../styles/studio.css';
+import '../styles/legacy-bridge.css';
+import ThemeHead from '../components/ThemeHead.astro';
 import { site } from '../config';
 
 interface Props {
@@ -21,11 +25,12 @@ const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en" class="studio">
+<html lang="en" class="studio" data-theme="emerald" data-type="soft" data-hero="foil">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <ThemeHead hero="foil" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
@@ -50,12 +55,6 @@ const year = new Date().getFullYear();
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <header class="s-header" data-header>
@@ -89,6 +88,9 @@ const year = new Date().getFullYear();
       </div>
     </footer>
 
+    <script>
+      import '../scripts/track';
+    </script>
     <script>
       // Header gains a hairline + blur once the page scrolls.
       const header = document.querySelector('[data-header]');

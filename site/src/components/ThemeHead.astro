@@ -1,0 +1,41 @@
+---
+/**
+ * Skin picker. Inline and first in <head> so the skin is set before first paint.
+ * Order: ?theme= / ?type= → a pick under 24 hours old in localStorage → random.
+ * Without JS the page keeps the data-theme/data-type the layout ships (Emerald).
+ * Sets data-theme, data-type and data-hero on <html>; analytics reads them.
+ */
+import { SKINS, TYPES, SKIN_TYPE, PICK_TTL_MS, PICK_KEY } from '../lib/skin';
+
+interface Props { hero: string }
+const { hero } = Astro.props;
+const cfg = JSON.stringify({ skins: SKINS, types: TYPES, skinType: SKIN_TYPE, ttl: PICK_TTL_MS, key: PICK_KEY, hero });
+---
+
+<script is:inline define:vars={{ cfg }}>
+  (function () {
+    var c = JSON.parse(cfg), d = document.documentElement;
+    function ok(list, v) { return list.indexOf(v) > -1 ? v : null; }
+    function read() {
+      try {
+        var p = JSON.parse(localStorage.getItem(c.key));
+        if (p && Date.now() - p.at < c.ttl && ok(c.skins, p.theme) && ok(c.types, p.type)) return p;
+      } catch (e) {}
+      return null;
+    }
+    var q = new URLSearchParams(location.search);
+    var qt = q.get('theme'); if (qt === 'holo') qt = 'graphite'; // the board's name for Graphite
+    var theme = ok(c.skins, qt), type = ok(c.types, q.get('type'));
+    var saved = read();
+    if (!theme) theme = saved ? saved.theme : c.skins[Math.floor(Math.random() * c.skins.length)];
+    if (!type) type = saved && !qt ? saved.type : c.skinType[theme];
+    // A fresh random pick or an override restarts the 24 hours; an unchanged pick keeps its clock.
+    var keep = saved && saved.theme === theme && saved.type === type;
+    try { localStorage.setItem(c.key, JSON.stringify({ theme: theme, type: type, at: keep ? saved.at : Date.now() })); } catch (e) {}
+    d.setAttribute('data-theme', theme);
+    d.setAttribute('data-type', type);
+    d.setAttribute('data-hero', c.hero);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', getComputedStyle(d).getPropertyValue('--bg').trim() || m.content);
+  })();
+</script>

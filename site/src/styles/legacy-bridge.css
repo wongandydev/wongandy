@@ -1,0 +1,29 @@
+/*
+ * TEMPORARY (WS0). The old pages still read their own variable names. This maps
+ * them onto the themed tokens so every page follows the active skin until WS1-3
+ * rebuild them on tokens.css/themes.css directly. Delete this file with the last
+ * page that needs it. Declared on html[data-theme] so it outranks :root blocks.
+ */
+html[data-theme]{
+  --text:var(--paper); --muted:var(--mist); --faint:var(--mist);
+  --raised:var(--surface-2);
+  --line:color-mix(in srgb,var(--paper) 9%,transparent);
+  --line-strong:color-mix(in srgb,var(--paper) 16%,transparent);
+  --type:var(--accent); --kw:var(--accent); --str:var(--accent-2); --num:var(--accent-2); --mint:var(--accent);
+  --comment:var(--mist); --swift:var(--accent-2);
+  --mono:var(--font-mono); --display:var(--font-display); --body:var(--font-body);
+  --accent-deep:var(--accent);
+}
+/* Studio (/hire) is a paper-on-ink page: ink text, deep skin colour as its accent. */
+html.studio[data-theme]{
+  --card:var(--paper-2);
+  --text:var(--ink); --ink-2:var(--surface); --muted:var(--mist-ink); --faint:var(--mist-ink);
+  --line:color-mix(in srgb,var(--ink) 14%,transparent);
+  --line-soft:color-mix(in srgb,var(--ink) 8%,transparent);
+  --accent:var(--surface-2); --accent-soft:color-mix(in srgb,var(--surface-2) 10%,transparent);
+  --on-ink:var(--paper); --on-ink-muted:color-mix(in srgb,var(--paper) 66%,transparent);
+  --on-ink-line:color-mix(in srgb,var(--paper) 16%,transparent);
+  --serif:var(--font-display); --sans:var(--font-body); --mono:var(--font-mono);
+}
+/* The ink binder (/projects/ and the home preview) used Instrument Serif + Geist, no longer loaded. */
+html[data-theme],html[data-theme] .ink{--serif:var(--font-display);--display:var(--font-display);--body:var(--font-body);--mono:var(--font-mono)}
