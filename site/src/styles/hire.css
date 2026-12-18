@@ -158,9 +158,8 @@ s{text-decoration:none}
 .h-faq-grid>:first-child{flex:1 1 280px}
 .h-faq{flex:2 1 640px;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
 .h-faq>div{padding:28px 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);display:flex;flex-wrap:wrap;gap:12px 48px}
-.h-faq dt{flex:1 1 320px}
-.h-faq h3{font-size:28px;line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
-.h-faq dd{flex:1 1 380px;font-size:17px;line-height:1.65;color:color-mix(in srgb,var(--ink) 80%,var(--paper))}
+.h-faq h3{flex:1 1 320px;font-size:28px;line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+.h-faq p{flex:1 1 380px;margin:0;font-size:17px;line-height:1.65;color:color-mix(in srgb,var(--ink) 80%,var(--paper))}
 
 /* ── CTA ───────────────────────────────────────────────────────────────── */
 .h-cta{
@@ -203,7 +202,8 @@ s{text-decoration:none}
 
 /* ── Print: backgrounds are dropped, so use ink on white ───────────────── */
 @media print{
-  html[data-theme]{--bg:#fff;--surface:#fff;--paper:#fff;--ink:#000;--mist:#333;--mist-ink:#333;--hairline:#999;--accent:#000;--accent-2:#000}
+  html:root[data-theme]{--bg:#fff;--surface:#fff;--surface-2:#fff;--paper:#000;--paper-2:#fff;--ink:#000;--mist:#333;--mist-ink:#333;--hairline:#999;--accent:#000;--accent-2:#000;--on-accent:#000}
+  .h-paper{background:#fff;color:#000}
   body{color:#000}
   .foil{background:none;color:#000;-webkit-text-fill-color:#000}
   .h-moire,.h-hero::before{display:none}

@@ -81,7 +81,7 @@ const current = (href: string) => (href === currentPath ? 'page' : undefined);
     menu.addEventListener('focusout', (e) => { if (menu.open && !menu.contains(e.relatedTarget as Node | null) && e.relatedTarget) close(false); });
     document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) close(false); });
     // Growing past the breakpoint hides the button; make sure the sheet isn't left open.
-    matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches) close(false); });
+    matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) close(false); });
   });
 </script>
 
@@ -95,7 +95,7 @@ const current = (href: string) => (href === currentPath ? 'page' : undefined);
     font-family: var(--font-body);
   }
   .ui-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 72px; }
-  .ui-brand { display: flex; align-items: baseline; gap: var(--space-4); min-height: var(--tap); align-items: center; color: var(--paper); text-decoration: none; border-radius: var(--radius-sm); }
+  .ui-brand { display: flex; gap: var(--space-4); min-height: var(--tap); align-items: center; color: var(--paper); text-decoration: none; border-radius: var(--radius-sm); }
   .ui-brand:hover { text-decoration: none; }
   .ui-brand-name { font: 500 26px/1 var(--font-display); letter-spacing: -.01em; white-space: nowrap; }
   .ui-brand-role { font: 500 10.5px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mist); white-space: nowrap; }
@@ -129,7 +129,7 @@ const current = (href: string) => (href === currentPath ? 'page' : undefined);
   .ui-menu[open] .ui-ico-open { display: none; }
   .ui-menu[open] .ui-ico-close { display: block; }
   .ui-sheet {
-    position: absolute; top: calc(100% + 14px); right: calc(-1 * var(--space-5));
+    position: absolute; top: calc(100% + 14px); right: calc(var(--space-4) - var(--space-5));
     width: min(calc(100vw - 2 * var(--space-4)), 360px); box-sizing: border-box;
     padding: var(--space-3) var(--space-5) var(--space-5);
     background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-lg);
@@ -150,7 +150,7 @@ const current = (href: string) => (href === currentPath ? 'page' : undefined);
   .ui-sheet-actions { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
   .ui-sheet-actions :global(.ui-btn--foil) { flex: 1; }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .ui-nav-wide, .ui-subnav { display: none; }
     .ui-menu { display: block; }
     .ui-wrap { padding: 0 var(--space-5); }
