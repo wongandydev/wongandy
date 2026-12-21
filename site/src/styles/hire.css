@@ -200,9 +200,9 @@ s{text-decoration:none}
 /* ── Print: backgrounds are dropped, so use ink on white ───────────────── */
 @media print{
   html:root[data-theme]{--bg:#fff;--surface:#fff;--surface-2:#fff;--paper:#000;--paper-2:#fff;--ink:#000;--mist:#333;--mist-ink:#333;--hairline:#999;--accent:#000;--accent-2:#000;--on-accent:#000}
-  .h-paper{background:#fff;color:#000}
-  body{color:#000}
-  .foil{background:none;color:#000;-webkit-text-fill-color:#000}
+  .h-paper{background:var(--bg);color:var(--ink)}
+  body{color:var(--ink)}
+  .foil{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}
   .h-moire{display:none}
   .h-hero,.h-cta{background:none}
   .is-pending:not(.is-in){opacity:1;transform:none;animation:none}
