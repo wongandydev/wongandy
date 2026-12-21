@@ -54,9 +54,21 @@ document.addEventListener('auxclick', (e) => { if (e.button === 1) fire(e); });
 const caseId = document.querySelector<HTMLElement>('[data-case]')?.dataset.case;
 if (caseId) track('case_open', { label: caseId });
 
+// Only the visitor's scrolling counts, not the browser's own (a #fragment landing, or a
+// restored position). So listen from their first input, or once the page has long settled
+// (a scrollbar drag sends no input event).
+const INPUTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+let scrolledFar = false;
+
 function onScroll() {
   if (scrollY + innerHeight < document.documentElement.scrollHeight * 0.75) return;
+  scrolledFar = true;
   removeEventListener('scroll', onScroll);
   track('scroll_75');
 }
-addEventListener('scroll', onScroll, { passive: true });
+function watchScroll() {
+  INPUTS.forEach((type) => removeEventListener(type, watchScroll));
+  if (!scrolledFar) addEventListener('scroll', onScroll, { passive: true });
+}
+INPUTS.forEach((type) => addEventListener(type, watchScroll, { passive: true }));
+addEventListener('load', () => setTimeout(watchScroll, 2000), { once: true });

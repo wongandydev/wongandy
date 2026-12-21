@@ -89,6 +89,7 @@ export default async function analyticsChecks({ browser, base, check }) {
   });
   const bottom = (page) => page.evaluate(async () => {
     document.documentElement.style.scrollBehavior = 'auto';
+    dispatchEvent(new KeyboardEvent('keydown')); // only a visitor's scrolling counts
     for (const y of [document.body.scrollHeight, 0, document.body.scrollHeight]) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 100)); }
   });
   const contextOk = (e) => e.d.theme === e.ds.theme && e.d.type === e.ds.type && e.d.hero === e.ds.hero && !!e.d.theme && !!e.d.hero;
@@ -141,11 +142,31 @@ export default async function analyticsChecks({ browser, base, check }) {
     const { context, log, page } = await open();
     const scrolls = () => log.filter((e) => e.n === 'scroll_75').length;
     await page.goto(`${base}/`);
-    await page.evaluate(async () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.documentElement.scrollHeight * 0.75 - innerHeight - 50); await new Promise((r) => setTimeout(r, 150)); });
+    await page.evaluate(async () => { document.documentElement.style.scrollBehavior = 'auto'; dispatchEvent(new KeyboardEvent('keydown')); scrollTo(0, document.documentElement.scrollHeight * 0.75 - innerHeight - 50); await new Promise((r) => setTimeout(r, 150)); });
     check('scroll_75: not before 75%', scrolls() === 0);
     await bottom(page);
     await wait(page);
     check('scroll_75: once, however often the bottom is reached', scrolls() === 1, `${scrolls()}`);
+    await context.close();
+  }
+
+  { // Scrolls the browser makes for the visitor do not count; theirs after that do.
+    const { context, log, page } = await open();
+    const scrolls = () => log.filter((e) => e.n === 'scroll_75').length;
+    for (const path of ['/#elsewhere', '/#contact', '/hire/#contact']) {
+      await page.goto(`${base}${path}`);
+      await page.waitForTimeout(600);
+    }
+    check('scroll_75: not from landing on a #fragment', scrolls() === 0, `${scrolls()}`);
+    await page.goto(`${base}/hire/`);
+    await page.mouse.wheel(0, 100000);
+    await page.waitForTimeout(1500);
+    check('scroll_75: from the mouse wheel', scrolls() === 1, `${scrolls()}`);
+    await page.goto(`${base}/`);
+    await page.waitForTimeout(2500);
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, document.body.scrollHeight); });
+    await wait(page);
+    check('scroll_75: a later scroll with no input event (scrollbar drag) counts', scrolls() === 2, `${scrolls()}`);
     await context.close();
   }
 
