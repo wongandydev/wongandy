@@ -11,7 +11,6 @@ note: Dates cover my whole time at CLEAR.
 caseStudy:
   lede: Enrollment for ePassport on mobile, which I build and lead. Lane friction is down by more than half and in-app document scan failures are down from 20% to 1%.
   impact: 50%+ less lane friction
-  challenge: Friction at CLEAR lanes. It fell by more than 50%.
   did:
     - Build and lead ePassport enrollment on mobile.
     - Led the ePassport project across platforms.
