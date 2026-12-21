@@ -1,0 +1,13 @@
+---
+/** Small outlined tag (mono). Inherits the surrounding text colour, so it works on dark and paper sections. */
+---
+
+<span class="ui-chip"><slot /></span>
+
+<style>
+  .ui-chip {
+    display: inline-flex; align-items: center; padding: 7px 14px;
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius: 999px;
+    font: 500 12px/1.2 var(--font-mono); color: inherit;
+  }
+</style>

@@ -9,10 +9,28 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "og": "node scripts/og.mjs",
+    "check:built": "node scripts/check-built.mjs",
+    "axe": "node scripts/axe.mjs",
+    "lhci": "lhci autorun",
+    "quality": "npm run build && npm run check:built && npm run axe && npm run lhci",
+    "proof": "node scripts/proof.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
+    "playwright": "^1.66.1"
   }
 }

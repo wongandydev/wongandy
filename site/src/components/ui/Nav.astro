@@ -1,0 +1,162 @@
+---
+/**
+ * The one site nav. Both layouts render it.
+ *  - Wide screens: wordmark, inline links, "Hire me" pill.
+ *  - Narrow screens: wordmark + a menu button. The sheet is a <details>, so it opens and
+ *    closes without JavaScript; the script below only adds Escape, focus handling and aria-expanded.
+ * `sections` are in-page anchors (the /hire page): a second row on wide screens, a group in the sheet.
+ */
+import { site } from '../../config';
+import Button from './Button.astro';
+
+interface Props { sections?: readonly { label: string; href: string }[]; sectionsLabel?: string }
+const { sections = [], sectionsLabel = 'On this page' } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
+const isHire = (href: string) => href === '/hire/';
+const links = site.nav.filter((i) => !isHire(i.href));
+const hire = site.nav.find((i) => isHire(i.href))!;
+const track = (href: string) => (href === site.resume ? 'resume_click' : undefined);
+const current = (href: string) => (href === currentPath ? 'page' : undefined);
+---
+
+<header class="ui-nav" data-ui-nav>
+  <div class="ui-nav-bar ui-wrap">
+    <a class="ui-brand" href="/">
+      <span class="ui-brand-name">{site.name}</span>
+      <span class="ui-brand-role">Sr. iOS Engineer</span>
+    </a>
+
+    <nav class="ui-nav-wide" aria-label="Primary">
+      {links.map((i) => <a class="ui-link" href={i.href} aria-current={current(i.href)} data-track={track(i.href)}>{i.label}</a>)}
+      <Button href={hire.href} track="hire_click" class="ui-nav-cta">Hire me</Button>
+    </nav>
+
+    <details class="ui-menu" data-ui-menu>
+      <summary class="ui-menu-btn" aria-controls="ui-menu-sheet" aria-label="Menu">
+        <svg class="ui-ico-open" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h14M3 13h14" /></svg>
+        <svg class="ui-ico-close" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg>
+      </summary>
+      <div class="ui-sheet" id="ui-menu-sheet">
+        <nav aria-label="Menu">
+          {links.map((i) => <a class="ui-sheet-link" href={i.href} aria-current={current(i.href)} data-track={track(i.href)}>{i.label}</a>)}
+        </nav>
+        {sections.length > 0 && (
+          <nav class="ui-sheet-sections" aria-label={sectionsLabel}>
+            <span class="ui-sheet-kicker">{sectionsLabel}</span>
+            {sections.map((s) => <a class="ui-sheet-link" href={s.href}>{s.label}</a>)}
+          </nav>
+        )}
+        <div class="ui-sheet-actions">
+          <Button href={hire.href} track="hire_click" size="lg">Hire me</Button>
+          <Button href={`mailto:${site.email}`} track="email_click" variant="ghost" size="lg">Email</Button>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  {sections.length > 0 && (
+    <nav class="ui-subnav ui-wrap" aria-label={sectionsLabel}>
+      {sections.map((s) => <a class="ui-link" href={s.href}>{s.label}</a>)}
+    </nav>
+  )}
+</header>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('[data-ui-menu]').forEach((menu) => {
+    const btn = menu.querySelector<HTMLElement>('summary')!;
+    const sync = () => btn.setAttribute('aria-expanded', String(menu.open));
+    sync();
+    menu.addEventListener('toggle', () => {
+      sync();
+      if (menu.open) menu.querySelector<HTMLElement>('.ui-sheet a')?.focus();
+    });
+    const close = (restore: boolean) => {
+      if (!menu.open) return;
+      menu.open = false;
+      if (restore) btn.focus();
+    };
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(true); } });
+    // Following a link (same-page anchors don't reload) or tabbing/clicking away closes the sheet.
+    menu.addEventListener('click', (e) => { if ((e.target as Element).closest('.ui-sheet a')) close(false); });
+    menu.addEventListener('focusout', (e) => { if (menu.open && !menu.contains(e.relatedTarget as Node | null) && e.relatedTarget) close(false); });
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) close(false); });
+    // Growing past the breakpoint hides the button; make sure the sheet isn't left open.
+    matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) close(false); });
+  });
+</script>
+
+<style>
+  .ui-wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-6); box-sizing: border-box; }
+  .ui-nav {
+    position: sticky; top: 0; z-index: 50; color: var(--paper);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+    font-family: var(--font-body);
+  }
+  .ui-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 72px; }
+  .ui-brand { display: flex; gap: var(--space-4); min-height: var(--tap); align-items: center; color: var(--paper); text-decoration: none; border-radius: var(--radius-sm); }
+  .ui-brand:hover { text-decoration: none; }
+  .ui-brand-name { font: 500 26px/1 var(--font-display); letter-spacing: -.01em; white-space: nowrap; }
+  .ui-brand-role { font: 500 10.5px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mist); white-space: nowrap; }
+
+  .ui-nav-wide { display: flex; align-items: center; gap: 2px; }
+  .ui-link {
+    display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px;
+    color: var(--mist); font: 500 14px/1 var(--font-body); text-decoration: none; border-radius: var(--radius-sm);
+  }
+  .ui-link:hover { color: var(--paper); text-decoration: none; }
+  .ui-link[aria-current='page'] { color: var(--paper); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+  .ui-nav-wide :global(.ui-nav-cta) { margin-left: var(--space-3); }
+
+  .ui-subnav { display: flex; gap: 2px; padding-bottom: var(--space-1); border-top: 1px solid var(--hairline); }
+  .ui-subnav .ui-link { font-size: 13.5px; }
+
+  .ui-brand:focus-visible, .ui-link:focus-visible, .ui-menu-btn:focus-visible, .ui-sheet-link:focus-visible {
+    outline: 2px solid var(--accent-2); outline-offset: 3px;
+  }
+
+  /* Menu: hidden on wide screens. */
+  .ui-menu { display: none; position: relative; }
+  .ui-menu-btn {
+    list-style: none; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    width: var(--tap); height: var(--tap); border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+    border-radius: 50%; color: var(--paper); background: transparent;
+  }
+  .ui-menu-btn::-webkit-details-marker { display: none; }
+  .ui-menu-btn:hover { border-color: var(--accent); }
+  .ui-ico-close { display: none; }
+  .ui-menu[open] .ui-ico-open { display: none; }
+  .ui-menu[open] .ui-ico-close { display: block; }
+  .ui-sheet {
+    position: absolute; top: calc(100% + 14px); right: calc(var(--space-4) - var(--space-5));
+    width: min(calc(100vw - 2 * var(--space-4)), 360px); box-sizing: border-box;
+    padding: var(--space-3) var(--space-5) var(--space-5);
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-lg);
+    box-shadow: 0 30px 60px -20px color-mix(in srgb, var(--ink) 90%, transparent);
+    display: flex; flex-direction: column; gap: var(--space-2);
+    max-height: calc(100dvh - 100px); overflow-y: auto;
+  }
+  .ui-sheet nav { display: flex; flex-direction: column; }
+  .ui-sheet-link {
+    display: flex; align-items: center; min-height: 52px; color: var(--paper); text-decoration: none;
+    font: 500 22px/1.1 var(--font-display); border-bottom: 1px solid var(--hairline);
+  }
+  .ui-sheet-link:hover { color: var(--accent-2); text-decoration: none; }
+  .ui-sheet-link[aria-current='page'] { color: var(--accent-2); }
+  .ui-sheet-sections { margin-top: var(--space-3); }
+  .ui-sheet-kicker { padding-top: var(--space-3); font: 500 10.5px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mist); }
+  .ui-sheet-sections .ui-sheet-link { font: 500 16px/1.2 var(--font-body); min-height: var(--tap); }
+  .ui-sheet-actions { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
+  .ui-sheet-actions :global(.ui-btn--foil) { flex: 1; }
+
+  @media (max-width: 900px) {
+    .ui-nav-wide, .ui-subnav { display: none; }
+    .ui-menu { display: block; }
+    .ui-wrap { padding: 0 var(--space-5); }
+    .ui-nav-bar { min-height: 68px; }
+    .ui-brand-role { display: none; }
+    .ui-brand-name { font-size: 24px; }
+  }
+  @media print { .ui-nav { position: static; } .ui-menu, .ui-nav-cta { display: none; } }
+</style>

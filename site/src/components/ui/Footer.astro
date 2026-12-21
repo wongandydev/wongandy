@@ -1,0 +1,37 @@
+---
+/** The one site footer. Both layouts render it. */
+import { site } from '../../config';
+const year = new Date().getFullYear();
+---
+
+<footer class="ui-foot">
+  <div class="ui-foot-inner">
+    <span class="ui-foot-name">{site.name}</span>
+    <nav class="ui-foot-links" aria-label="Elsewhere">
+      <a href={`mailto:${site.email}`} data-track="email_click">Email</a>
+      <a href={site.resume} data-track="resume_click">Résumé</a>
+      <a href={site.socials.github} target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+      <a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+      <a href={site.socials.medium} target="_blank" rel="noopener">Medium<span class="sr-only"> (opens in new tab)</span></a>
+    </nav>
+    <span class="ui-foot-note">© {year} · {site.location} · Hand-built with Astro</span>
+  </div>
+</footer>
+
+<style>
+  .ui-foot { background: var(--bg); color: var(--mist); border-top: 1px solid var(--hairline); font-family: var(--font-body); }
+  .ui-foot-inner {
+    max-width: var(--wrap); margin: 0 auto; padding: var(--space-5) var(--space-6); box-sizing: border-box;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3) var(--space-5);
+  }
+  .ui-foot-name { font: 500 20px/1 var(--font-display); color: var(--paper); }
+  .ui-foot-links { display: flex; flex-wrap: wrap; gap: 2px; }
+  .ui-foot-links a {
+    display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 12px;
+    color: var(--mist); font: 500 14px/1 var(--font-body); text-decoration: none; border-radius: var(--radius-sm);
+  }
+  .ui-foot-links a:hover { color: var(--paper); text-decoration: none; }
+  .ui-foot-links a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .ui-foot-note { font: 400 12.5px/1.5 var(--font-mono); }
+  @media (max-width: 900px) { .ui-foot-inner { padding-inline: var(--space-5); } }
+</style>

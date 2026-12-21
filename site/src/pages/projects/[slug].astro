@@ -1,0 +1,208 @@
+---
+/**
+ * A case study. Any project whose file has a `caseStudy` block gets a page here,
+ * so adding one is still a single .md file. Facts come from that file only;
+ * anything it doesn't say is a marked TODO (components/Todo.astro).
+ */
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/ui/Button.astro';
+import Chip from '../../components/ui/Chip.astro';
+import Todo from '../../components/Todo.astro';
+import '../../styles/case.css';
+import { caseStudyHref, formatDateRange, getProjects, hasCaseStudy, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const all = await getProjects();
+  const studies = all.filter(hasCaseStudy);
+  for (const p of studies) {
+    // The filter shelves own these two paths.
+    if (p.id === 'work' || p.id === 'personal') throw new Error(`Project id "${p.id}" collides with /projects/${p.id}/`);
+  }
+  return studies.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: studies[(i + 1) % studies.length], position: i + 1, total: studies.length, all },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+  position: number;
+  total: number;
+  all: Project[];
+}
+const { project, next, position, total, all } = Astro.props;
+const { title, role, tech, links } = project.data;
+const study = project.data.caseStudy!;
+const { Content } = await render(project);
+const byId = new Map(all.map((p) => [p.id, p]));
+const related = study.related.map((id) => byId.get(id)).filter((p): p is Project => !!p);
+const brief = (p: Project) => (p.body ?? '').replace(/[*_`]/g, '').split(/\n\s*\n/)[0].trim();
+const [first, ...rest] = title.split(' ');
+const toc = [
+  ['overview', 'Overview'],
+  ['challenge', 'The challenge'],
+  ['did', 'What I did'],
+  ['outcome', 'Outcome'],
+  ...(related.length ? [['related', 'Related work']] : []),
+] as const;
+const facts = [
+  ['Role', role],
+  ['Timeline', formatDateRange(project)],
+  ['Stack', tech.join(' · ') || undefined],
+  ['Impact', study.impact],
+].filter((f): f is [string, string] => !!f[1]);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Base title={`${title} — case study — Andy Wong`} description={study.lede}>
+  <article class="cs" data-case={project.id}>
+    <header class="cs-hero">
+      <div class="cs-wrap">
+        <div class="cs-crumb">
+          <a href="/projects/" class="cs-back">← All projects</a>
+          <span class="cs-label">Plate {pad(position)} · Case study</span>
+        </div>
+        <h1 class="cs-title">{first}{rest.length > 0 && <> <i>{rest.join(' ')}</i></>}</h1>
+        <p class="cs-lede">{study.lede}</p>
+        <dl class="cs-facts">
+          {facts.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <div class="cs-wrap cs-heroimg">
+      {study.hero ? (
+        <Image src={study.hero.src} alt={study.hero.alt} widths={[640, 1280, 1800]} sizes="(max-width: 1280px) 100vw, 1184px" />
+      ) : (
+        <Todo kind="hero-screenshot" as="picture">Hero screenshot of {title} in the app. Screenshot owed by the site owner (caseStudy.hero in {project.id}.md).</Todo>
+      )}
+    </div>
+
+    <div class="cs-paper">
+      <div class="cs-wrap cs-grid">
+        <nav class="cs-toc" aria-label="On this page">
+          <span class="cs-label">Contents</span>
+          {toc.map(([id, label], i) => (
+            <a href={`#${id}`} data-toc={id}><span>{pad(i + 1)}</span>{label}</a>
+          ))}
+        </nav>
+
+        <div class="cs-body">
+          <section id="overview" class="cs-sec" aria-labelledby="h-overview">
+            <span class="cs-num">01 — Overview</span>
+            <h2 id="h-overview">Overview</h2>
+            <div class="cs-prose"><Content /></div>
+            {links.length > 0 && (
+              <div class="cs-links">
+                {links.map((l, i) => {
+                  const external = /^https?:\/\//.test(l.url);
+                  return (
+                    <Button href={l.url} variant={i === 0 ? 'ink' : 'link'} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+                      {l.label} <span aria-hidden="true">↗</span>{external && <span class="sr-only"> (opens in new tab)</span>}
+                    </Button>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
+          <section id="challenge" class="cs-sec" aria-labelledby="h-challenge">
+            <span class="cs-num">02 — The challenge</span>
+            <h2 id="h-challenge">The challenge</h2>
+            {study.challenge ? (
+              <p class="cs-prose">{study.challenge}</p>
+            ) : (
+              <Todo kind="challenge">Your story: what made this hard, and what the constraints were. Facts only, in your words.</Todo>
+            )}
+          </section>
+
+          <section id="did" class="cs-sec" aria-labelledby="h-did">
+            <span class="cs-num">03 — What I did</span>
+            <h2 id="h-did">What I did</h2>
+            {study.did.length > 0 || study.decision ? (
+              <ul class="cs-did">
+                {study.did.map((line) => <li>{line}</li>)}
+                {study.decision ? <li class="cs-decision"><strong>A decision I stand by.</strong> {study.decision}</li> : null}
+              </ul>
+            ) : (
+              <Todo kind="did">What you did, in two to four plain lines. Facts only, in your words.</Todo>
+            )}
+            {!study.decision && <Todo kind="decision">One decision you are proud of, and why.</Todo>}
+            {study.screens.length > 0 ? (
+              <ul class="cs-screens" aria-label="Screens">
+                {study.screens.map((s) => (
+                  <li>
+                    <Image src={s.src} alt={s.alt} widths={[320, 640]} sizes="(max-width: 700px) 70vw, 240px" />
+                    {s.caption && <span>{s.caption}</span>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Todo kind="screenshots" as="picture">Screens from the app: two or three, with a caption each. Screenshots owed by the site owner (caseStudy.screens in {project.id}.md).</Todo>
+            )}
+          </section>
+
+          <section id="outcome" class="cs-sec cs-outcome" aria-labelledby="h-outcome">
+            <span class="cs-num cs-num--dark">04 — Outcome</span>
+            <h2 id="h-outcome" class="sr-only">Outcome</h2>
+            {study.outcomes.length > 0 ? (
+              <dl>
+                {study.outcomes.map((o) => (
+                  <div><dt>{o.label}</dt><dd>{o.value}</dd></div>
+                ))}
+              </dl>
+            ) : (
+              <Todo kind="outcomes">Two or three results, each a number and a short label. Only figures you can stand behind.</Todo>
+            )}
+          </section>
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <section id="related" class="cs-wrap cs-related" aria-labelledby="h-related">
+          <h2 class="cs-num" id="h-related">05 — Related work</h2>
+          <ul>
+            {related.map((p) => (
+              <li>
+                <Chip>{p.data.caseStudy ? 'Case study' : 'In the binder'}</Chip>
+                <h3>{p.data.title}</h3>
+                <p>{brief(p)}</p>
+                <a href={hasCaseStudy(p) ? caseStudyHref(p) : `/projects/#${p.id}`}>
+                  {hasCaseStudy(p) ? 'Read' : 'See in the binder'} <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {total > 1 && (
+        <div class="cs-wrap cs-next">
+          <a href={caseStudyHref(next)}>
+            <span class="cs-label">Next plate · {pad(((position) % total) + 1)}</span>
+            <strong>{next.data.title} <span aria-hidden="true">→</span></strong>
+          </a>
+        </div>
+      )}
+    </div>
+  </article>
+
+  <script>
+    // Marks the contents entry for the section on screen. Without it the list is still a working set of links.
+    const links = new Map(
+      [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')].map((a) => [a.dataset.toc!, a]),
+    );
+    const mark = (id: string) => links.forEach((a, key) => (key === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && mark(e.target.id)),
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    links.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    mark('overview');
+  </script>
+</Base>

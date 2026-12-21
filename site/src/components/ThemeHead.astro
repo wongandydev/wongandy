@@ -1,0 +1,51 @@
+---
+/**
+ * Skin picker. An inline script, the first script in <head> (DocHead puts it before
+ * SeoHead and analytics), so the skin is set before first paint.
+ * Order: ?theme= / ?type= → a pick under 24 hours old in localStorage → random.
+ * Without JS the page keeps the data-theme/data-type the layout ships (Emerald).
+ * Sets data-theme, data-type, data-hero and data-pinned on <html>; analytics reads them.
+ *
+ * A valid ?theme= pins the visit (a design review, not a visitor). The saved pick
+ * remembers it, so later pages stay pinned until the pick expires. Nothing is sent
+ * to analytics while pinned; window.awPinned() is the one test for that.
+ */
+import { SKINS, TYPES, SKIN_TYPE, PICK_TTL_MS, PICK_KEY, SKIN_BG, DEFAULT_SKIN } from '../lib/skin';
+
+interface Props { hero: string }
+const { hero } = Astro.props;
+const cfg = { skins: SKINS, types: TYPES, skinType: SKIN_TYPE, ttl: PICK_TTL_MS, key: PICK_KEY, hero, bg: SKIN_BG };
+---
+
+<meta name="theme-color" content={SKIN_BG[DEFAULT_SKIN]} />
+<script is:inline define:vars={{ cfg }}>
+  (function () {
+    var c = cfg, d = document.documentElement;
+    function ok(list, v) { return list.indexOf(v) > -1 ? v : null; }
+    function read() {
+      try {
+        var p = JSON.parse(localStorage.getItem(c.key));
+        if (p && p.at <= Date.now() && Date.now() - p.at < c.ttl && ok(c.skins, p.theme) && ok(c.types, p.type)) return p;
+      } catch (e) {}
+      return null;
+    }
+    var q = new URLSearchParams(location.search);
+    var qt = q.get('theme'); if (qt === 'holo') qt = 'graphite'; // the board's name for Graphite
+    var theme = ok(c.skins, qt), type = ok(c.types, q.get('type'));
+    var saved = read();
+    var pinned = !!theme || !!(saved && saved.pinned); // ?type= alone never pins
+    if (!theme) theme = saved ? saved.theme : c.skins[Math.floor(Math.random() * c.skins.length)];
+    if (!type) type = saved && !ok(c.skins, qt) ? saved.type : c.skinType[theme];
+    // A fresh random pick, an override or a new pin restarts the 24 hours; an unchanged pick keeps its clock.
+    var keep = saved && saved.theme === theme && saved.type === type && !!saved.pinned === pinned;
+    try { localStorage.setItem(c.key, JSON.stringify({ theme: theme, type: type, pinned: pinned, at: keep ? saved.at : Date.now() })); } catch (e) {}
+    d.setAttribute('data-theme', theme);
+    d.setAttribute('data-type', type);
+    d.setAttribute('data-hero', c.hero);
+    d.setAttribute('data-pinned', pinned ? '1' : '0');
+    // Storage is re-read so a page restored from history, or left open in another tab, goes quiet too.
+    window.awPinned = function () { var p = read(); return d.getAttribute('data-pinned') === '1' || !!(p && p.pinned); };
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', c.bg[theme]);
+  })();
+</script>

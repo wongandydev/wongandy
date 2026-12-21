@@ -1,0 +1,42 @@
+/*
+ * Page baseline for the layouts that render the home, binder and case-study pages
+ * (layouts/Base.astro). Reads only the skin tokens from tokens.css / themes.css.
+ * /hire uses layouts/Studio.astro and hire.css instead.
+ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+body{
+  background:var(--bg);
+  color:var(--paper);
+  font-family:var(--font-body);
+  font-size:16.5px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:color-mix(in srgb,var(--accent) 25%,transparent)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+img{max-width:100%;height:auto;display:block}
+
+/* Between pages: native cross-document view transitions. Binder pages that are
+   turning get a shared name, so /projects/ → /projects/work/ opens out in place.
+   Base.astro drops a name whose element is off screen. */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(*){animation-duration:.7s;animation-timing-function:cubic-bezier(.65,0,.2,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+}
+.is-flip .binder-pages{view-transition-name:binder}
+::view-transition-old(binder),::view-transition-new(binder){height:100%;object-fit:cover;object-position:left top;mix-blend-mode:normal}
+::view-transition-old(binder){animation:ink-out .24s ease-out both}
+::view-transition-new(binder){animation:ink-in .44s .18s ease-out both}
+@keyframes ink-out{to{opacity:0}}
+@keyframes ink-in{from{opacity:0}}
+
+/* Section rhythm used by the home and case-study pages. */
+section{padding:84px 0}

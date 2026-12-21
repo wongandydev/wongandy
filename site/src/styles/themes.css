@@ -1,0 +1,30 @@
+/*
+ * The three skins (WS0). A theme is one block of variables, set by the picker
+ * (components/ThemeHead.astro) as data-theme on <html>. Adding a fourth skin
+ * means adding one block here and its name to SKINS in lib/skin.ts.
+ * Values come from the "Themed tokens" board, except --mist-ink, darkened to pass 4.5:1 on both paper tones (the board's values gave 3.8-4.5:1). The board calls Graphite "holo".
+ */
+:root[data-theme="emerald"]{
+  --bg:#04120E; --surface:#0A1D17; --surface-2:#0F2A21; --hairline:#17372C;
+  --ink:#04120E; --paper:#F1EEDC; --paper-2:#E1DDC6;
+  --mist:#A5BAB0; --mist-ink:#4F6058; --accent:#CDAA5E; --accent-2:#E0C27D;
+  --foil:linear-gradient(100deg,#EEDDA6,#CDAA5E 28%,#A6E3C4 52%,#BFE8D0 72%,#FFF2C7);
+  --on-accent:var(--ink);
+  color-scheme:dark;
+}
+:root[data-theme="bordeaux"]{
+  --bg:#13070C; --surface:#1F0E15; --surface-2:#2A1220; --hairline:#3A1B27;
+  --ink:#1A0A10; --paper:#F6EFE6; --paper-2:#E8DDCF;
+  --mist:#C2ABB1; --mist-ink:#6D565D; --accent:#E3C28A; --accent-2:#EFD6A4;
+  --foil:linear-gradient(100deg,#F8E9CC,#E3C28A 28%,#F1B7C0 52%,#F6E6CF 72%,#FFF3DC);
+  --on-accent:var(--ink);
+  color-scheme:dark;
+}
+:root[data-theme="graphite"]{
+  --bg:#08090D; --surface:#101218; --surface-2:#171A24; --hairline:#272B36;
+  --ink:#0A0C12; --paper:#F2F3F7; --paper-2:#E1E4EC;
+  --mist:#A5ABBA; --mist-ink:#585D6C; --accent:#C9CEDB; --accent-2:#AEB8FF;
+  --foil:linear-gradient(100deg,#E3E8FA,#C9CEDB 28%,#F2A6E4 52%,#8EE8F5 72%,#EEF0FA);
+  --on-accent:var(--ink);
+  color-scheme:dark;
+}

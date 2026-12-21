@@ -1,0 +1,60 @@
+---
+/**
+ * The /projects/ page body, shared by the three shelves: all, work, personal.
+ * The filter is three plain links to three static pages, so it behaves the same
+ * with and without JavaScript, and the year tabs, contents and counts follow it.
+ */
+import Base from '../layouts/Base.astro';
+import ProjectBinder from './ProjectBinder.astro';
+import { firstYear, getProjects, shelfOf, type Shelf } from '../lib/projects';
+import { site } from '../config';
+
+interface Props {
+  shelf?: Shelf;
+}
+const { shelf } = Astro.props;
+
+const all = await getProjects();
+const projects = shelf ? all.filter((p) => shelfOf(p) === shelf) : all;
+const since = firstYear(projects);
+const count = (s?: Shelf) => (s ? all.filter((p) => shelfOf(p) === s).length : all.length);
+
+const shelves = [
+  { label: 'All', href: '/projects/', shelf: undefined },
+  { label: 'Work', href: '/projects/work/', shelf: 'work' as const },
+  { label: 'Personal', href: '/projects/personal/', shelf: 'personal' as const },
+];
+const noun = { work: 'work projects', personal: 'personal projects' };
+const title = shelf ? `${shelf === 'work' ? 'Work' : 'Personal'} projects — ${site.name}` : `Projects — ${site.name}`;
+---
+
+<Base
+  title={title}
+  description={`A timeline of the apps and products ${site.name} has built since ${firstYear(all)}.`}
+>
+  {/* Hold the first paint until the binder is stacked, so it never shows as a list first. */}
+  <link slot="head" rel="expect" href="#binder-stacked" blocking="render" />
+  <div class="binder-section">
+    <div class="ui-page">
+      <header class="binder-head">
+        <div>
+          <p class="bp-label binder-kicker">Projects</p>
+          <h1>The project <em>binder</em></h1>
+        </div>
+        <p class="binder-lede">
+          {projects.length} {shelf ? noun[shelf] : 'projects'} since {since}, newest first. Flip through them, or jump to a year.
+        </p>
+      </header>
+
+      <nav class="binder-filter" aria-label="Filter projects">
+        {shelves.map((s) => (
+          <a href={s.href} aria-current={s.shelf === shelf ? 'page' : undefined}>
+            {s.label} <small>{count(s.shelf)}</small>
+          </a>
+        ))}
+      </nav>
+
+      <ProjectBinder projects={projects} />
+    </div>
+  </div>
+</Base>

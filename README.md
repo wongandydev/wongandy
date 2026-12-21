@@ -14,15 +14,15 @@ site/
 ├── public/            # served as-is (CNAME, Resume.pdf, favicons)
 │   └── aquaen/        # legal + support pages for the Aquaen iOS app (see below)
 └── src/
-    ├── config.ts      # identity, hero copy, contact, nav
+    ├── config.ts      # identity, copy, contact, nav, analytics
     ├── content/       # the file-based content layer (see below)
     ├── components/    # Astro components
     ├── demos/         # in-page project emulations
     ├── layouts/       # Base.astro
     ├── lib/           # shared project sorting and date formatting
-    ├── pages/         # index.astro, projects.astro
+    ├── pages/         # index, hire and the projects pages
     ├── scripts/       # browser code for the binder and demos
-    └── styles/        # global.css (site theme), ink.css (dark studio), binder.css
+    └── styles/        # tokens.css, themes.css (the three skins), per-page CSS
 ```
 
 ## Editing content
@@ -40,14 +40,20 @@ and the section fills itself in, no code changes:
 | `src/content/services/*.md`   | the offerings on `/hire`    |
 
 Schemas — and what each frontmatter field does — are documented inline in
-`site/src/content.config.ts`. One-off copy (hero, contact, nav, the animated
-Swift snippet, and the `/hire` page's hero, results, comparison, process, FAQ
+`site/src/content.config.ts`. One-off copy (hero, contact, nav,
+and the `/hire` page's hero, results, comparison, process, FAQ
 and brief template) lives in `site/src/config.ts`.
 
-`/hire` deliberately uses its own design language — light paper and ink,
-Instrument Serif + Geist, one ultramarine accent — via
-`src/layouts/Studio.astro` and `src/styles/studio.css`. It never loads the
-portfolio's `global.css`, so the two styles can evolve independently.
+Every page shares one set of tokens. `src/styles/themes.css` holds one block
+of CSS variables per skin, `tokens.css` holds type and spacing, and components
+read only those variables. A visitor gets a random skin that is kept for 24
+hours; `?theme=` (emerald, bordeaux, graphite) pins one and `?type=` (soft,
+engraved) overrides the fonts. Pinned visits are left out of analytics.
+
+Analytics is off until you set `site.analytics` in `src/config.ts`.
+
+A project becomes a case study at `/projects/<id>/` when its file has a
+`caseStudy` block. Missing pieces show as marked placeholders.
 
 To swap the résumé, replace `site/public/Resume.pdf`.
 

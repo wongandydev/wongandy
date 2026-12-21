@@ -1,0 +1,24 @@
+---
+/** Numbered kicker + display heading (+ optional right-hand action slot). tone="paper" for light sections. */
+interface Props { kicker: string; tone?: 'dark' | 'paper'; level?: 'h1' | 'h2'; id?: string }
+const { kicker, tone = 'dark', level = 'h2', id } = Astro.props;
+const H = level;
+---
+
+<div class:list={['ui-sec', `ui-sec--${tone}`]}>
+  <div class="ui-sec-main">
+    <span class="ui-sec-kicker">{kicker}</span>
+    <H class="ui-sec-title" id={id}><slot /></H>
+  </div>
+  <div class="ui-sec-action"><slot name="action" /></div>
+</div>
+
+<style>
+  .ui-sec { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-5); }
+  .ui-sec-main { display: flex; flex-direction: column; gap: 18px; }
+  .ui-sec-kicker { font: 500 11.5px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mist); }
+  .ui-sec-title { margin: 0; font: 500 clamp(40px, 5.4vw, 76px)/1 var(--font-display); letter-spacing: -.02em; color: var(--paper); }
+  .ui-sec-title :global(i), .ui-sec-title :global(em) { font-style: italic; }
+  .ui-sec--paper .ui-sec-kicker { color: var(--mist-ink); }
+  .ui-sec--paper .ui-sec-title { color: var(--ink); }
+</style>
