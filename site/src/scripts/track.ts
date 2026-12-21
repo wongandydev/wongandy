@@ -2,7 +2,9 @@
  * Cookieless analytics, vendor-neutral. Markup opts in to click events with
  * data-track="<event>"; every event carries theme, type and hero from <html>.
  * Works with Umami (window.umami.track) or Plausible (window.plausible). With
- * neither present (no provider configured, blocked, or no JS) nothing is sent.
+ * neither present (no provider configured, blocked, or no JS) nothing is sent,
+ * and nothing is sent from a pinned (?theme=) visit. components/AnalyticsHead.astro
+ * does the same for pageviews.
  *
  * The six events:
  *   hire_click    "Hire me", any link to /hire/, and the /hire hero call to action
@@ -17,6 +19,7 @@ export type TrackEvent = (typeof EVENTS)[number];
 
 declare global {
   interface Window {
+    awPinned?: () => boolean; // set by components/ThemeHead.astro
     umami?: { track: (name: string, data?: Record<string, string>) => void };
     plausible?: (name: string, opts?: { props: Record<string, string> }) => void;
   }
@@ -30,6 +33,7 @@ function context(): Record<string, string> {
 export function track(name: TrackEvent, extra: Record<string, string> = {}): void {
   const props = { ...context(), ...extra };
   try {
+    if (window.awPinned?.()) return;
     if (window.umami) window.umami.track(name, props);
     else if (window.plausible) window.plausible(name, { props });
   } catch {
