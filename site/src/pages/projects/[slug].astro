@@ -58,7 +58,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <Base title={`${title} — case study — Andy Wong`} description={study.lede}>
-  <article class="cs">
+  <article class="cs" data-case={project.id}>
     <header class="cs-hero">
       <div class="cs-wrap">
         <div class="cs-crumb">
@@ -102,7 +102,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 {links.map((l, i) => {
                   const external = /^https?:\/\//.test(l.url);
                   return (
-                    <Button href={l.url} variant={i === 0 ? 'ink' : 'link'} track="project_open" data-track-label={project.id} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+                    <Button href={l.url} variant={i === 0 ? 'ink' : 'link'} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
                       {l.label} <span aria-hidden="true">↗</span>{external && <span class="sr-only"> (opens in new tab)</span>}
                     </Button>
                   );
@@ -172,7 +172,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <Chip>{p.data.caseStudy ? 'Case study' : 'In the binder'}</Chip>
                 <h3>{p.data.title}</h3>
                 <p>{brief(p)}</p>
-                <a href={hasCaseStudy(p) ? caseStudyHref(p) : `/projects/#${p.id}`} data-track="project_open" data-track-label={p.id}>
+                <a href={hasCaseStudy(p) ? caseStudyHref(p) : `/projects/#${p.id}`}>
                   {hasCaseStudy(p) ? 'Read' : 'See in the binder'} <span aria-hidden="true">→</span>
                 </a>
               </li>
@@ -183,7 +183,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
       {total > 1 && (
         <div class="cs-wrap cs-next">
-          <a href={caseStudyHref(next)} data-track="project_open" data-track-label={next.id}>
+          <a href={caseStudyHref(next)}>
             <span class="cs-label">Next plate · {pad(((position) % total) + 1)}</span>
             <strong>{next.data.title} <span aria-hidden="true">→</span></strong>
           </a>

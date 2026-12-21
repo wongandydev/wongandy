@@ -57,16 +57,14 @@ const Media = demo ? DemoStage : Fragment;
     {(caseStudy || links.length > 0) && (
       <div class="bpage-links">
         {caseStudy && (
-          <Button href={caseStudyHref(project)} track="project_open" data-track-label={project.id}>
+          <Button href={caseStudyHref(project)}>
             Read the case study <span aria-hidden="true">→</span>
           </Button>
         )}
-        {links.map((link, i) => (
+        {links.map((link) => (
           <a
             class="bp-link"
             href={link.url}
-            data-track={i === 0 && !caseStudy ? 'project_open' : undefined}
-            data-track-label={project.id}
             {...(link.url.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
           >
             {link.label} <span aria-hidden="true">↗</span>

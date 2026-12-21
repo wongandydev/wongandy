@@ -40,7 +40,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <h1 id="hire-title" class="h-title">{hire.headline[0]} <i class="foil">{hire.headline[1]}</i></h1>
           <p class="h-lede" set:html={hire.lede}></p>
           <div class="h-actions">
-            <Button href="#contact" track="hire_cta" size="lg">{hire.hero.cta} <span aria-hidden="true">→</span></Button>
+            <Button href="#contact" track="hire_click" size="lg">{hire.hero.cta} <span aria-hidden="true">→</span></Button>
             <Button href="#services" variant="ghost" size="lg">{hire.hero.secondary}</Button>
           </div>
         </div>
@@ -164,7 +164,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="h-wrap h-faq-grid">
       <div class="h-stack">
         <SectionHeader kicker={sec.faq.kicker} tone="paper" id="faq-title">{sec.faq.title[0]}<i>{sec.faq.title[1]}</i></SectionHeader>
-        <p class="h-note">{sec.faq.note} <a class="h-link" href={`mailto:${site.email}`} data-track="contact">{sec.faq.noteLink}</a></p>
+        <p class="h-note">{sec.faq.note} <a class="h-link" href={`mailto:${site.email}`} data-track="email_click">{sec.faq.noteLink}</a></p>
       </div>
       <div class="h-faq">
         {hire.faq.map((f) => (
@@ -185,7 +185,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <h2 id="contact-title" class="h-cta-title">{hire.contact.heading[0]}<br /><i class="foil">{hire.contact.heading[1]}</i></h2>
       <p class="h-cta-body">{hire.contact.body}</p>
       <div class="h-actions h-actions-center">
-        <Button href={mailto} track="contact" size="lg">{hire.contact.cta} <span aria-hidden="true">→</span></Button>
+        <Button href={mailto} track="book_click" size="lg">{hire.contact.cta} <span aria-hidden="true">→</span></Button>
         <Button variant="ghost" size="lg" data-copy={site.email} hidden>{hire.contact.copy}</Button>
       </div>
       <p class="h-print-only">{site.email}</p>

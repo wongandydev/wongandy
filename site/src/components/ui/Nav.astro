@@ -15,7 +15,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 const isHire = (href: string) => href === '/hire/';
 const links = site.nav.filter((i) => !isHire(i.href));
 const hire = site.nav.find((i) => isHire(i.href))!;
-const track = (href: string) => (href === site.resume ? 'resume' : href === '/projects/' ? 'work_cta' : undefined);
+const track = (href: string) => (href === site.resume ? 'resume_click' : undefined);
 const current = (href: string) => (href === currentPath ? 'page' : undefined);
 ---
 
@@ -28,7 +28,7 @@ const current = (href: string) => (href === currentPath ? 'page' : undefined);
 
     <nav class="ui-nav-wide" aria-label="Primary">
       {links.map((i) => <a class="ui-link" href={i.href} aria-current={current(i.href)} data-track={track(i.href)}>{i.label}</a>)}
-      <Button href={hire.href} track="hire_cta" class="ui-nav-cta">Hire me</Button>
+      <Button href={hire.href} track="hire_click" class="ui-nav-cta">Hire me</Button>
     </nav>
 
     <details class="ui-menu" data-ui-menu>
@@ -47,8 +47,8 @@ const current = (href: string) => (href === currentPath ? 'page' : undefined);
           </nav>
         )}
         <div class="ui-sheet-actions">
-          <Button href={hire.href} track="hire_cta" size="lg">Hire me</Button>
-          <Button href={`mailto:${site.email}`} track="contact" variant="ghost" size="lg">Email</Button>
+          <Button href={hire.href} track="hire_click" size="lg">Hire me</Button>
+          <Button href={`mailto:${site.email}`} track="email_click" variant="ghost" size="lg">Email</Button>
         </div>
       </div>
     </details>

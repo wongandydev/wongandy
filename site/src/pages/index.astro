@@ -67,9 +67,9 @@ const process = site.hire.process;
           </h1>
           <p class="hero-lede"><span class="lede-long">{home.lede}</span><span class="lede-short">{home.ledeShort}</span></p>
           <div class="hero-actions">
-            <Button href="/hire/" track="hire_cta" size="lg">Hire me <span aria-hidden="true">→</span></Button>
-            <Button href="#work" track="work_cta" variant="ghost" size="lg">Selected work</Button>
-            <Button href={site.resume} track="resume" variant="link" class="hero-resume">Résumé (PDF)</Button>
+            <Button href="/hire/" track="hire_click" size="lg">Hire me <span aria-hidden="true">→</span></Button>
+            <Button href="#work" variant="ghost" size="lg">Selected work</Button>
+            <Button href={site.resume} track="resume_click" variant="link" class="hero-resume">Résumé (PDF)</Button>
           </div>
         </div>
         <div class="hero-card"><Credential /></div>
@@ -86,7 +86,7 @@ const process = site.hire.process;
       <div class="home-wrap stack">
         <SectionHeader kicker={home.work.kicker} tone="paper" id="work-h">
           Work I’d put my <i>name</i> on.
-          <a slot="action" class="under" href="/projects/" data-track="work_cta">More work · all {projects.length} projects →</a>
+          <a slot="action" class="under" href="/projects/">More work · all {projects.length} projects →</a>
         </SectionHeader>
 
         <article class="plate">
@@ -102,14 +102,14 @@ const process = site.hire.process;
             <h3 class="plate-title">{lead.project.data.title}</h3>
             <p class="plate-text">{lead.project.body?.split('\n\n')[0]}</p>
             <div class="chips">{lead.tags.map((t) => <Chip>{t}</Chip>)}</div>
-            <a class="under under--strong" href={workHref(lead.project)} data-track="project_open" data-track-label={lead.id}>{lead.cta} →</a>
+            <a class="under under--strong" href={workHref(lead.project)}>{lead.cta} →</a>
           </div>
         </article>
 
         <ol class="rows">
           {more.map((f) => (
             <li>
-              <a class="row" href={workHref(f.project)} data-track="project_open" data-track-label={f.id}>
+              <a class="row" href={workHref(f.project)}>
                 <span class="row-n">{f.n}</span>
                 <span class="row-main">
                   <span class="row-title">{f.title}</span>
@@ -139,8 +139,8 @@ const process = site.hire.process;
               {home.engage.fullTime.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
             <div class="card-actions">
-              <Button href={`mailto:${site.email}`} track="contact" variant="ink" size="lg">Email me</Button>
-              <a class="under" href={site.resume} data-track="resume">Résumé (PDF) ↓</a>
+              <Button href={`mailto:${site.email}`} track="email_click" variant="ink" size="lg">Email me</Button>
+              <a class="under" href={site.resume} data-track="resume_click">Résumé (PDF) ↓</a>
             </div>
           </div>
           <div class="card card--dark">
@@ -150,7 +150,7 @@ const process = site.hire.process;
             <ul class="svc">
               {services.map((s) => <li><span>{s.data.title}</span><span class="mono">{s.data.engagement}</span></li>)}
             </ul>
-            <div><Button href="/hire/" track="hire_cta" size="lg">Start a project <span aria-hidden="true">→</span></Button></div>
+            <div><Button href="/hire/" track="hire_click" size="lg">Start a project <span aria-hidden="true">→</span></Button></div>
           </div>
         </div>
 
@@ -211,7 +211,7 @@ const process = site.hire.process;
             <a href={site.socials.github} target="_blank" rel="noopener">GitHub ↗<span class="sr-only"> (opens in new tab)</span></a>
             <a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (opens in new tab)</span></a>
             <a href={site.socials.medium} target="_blank" rel="noopener">Medium ↗<span class="sr-only"> (opens in new tab)</span></a>
-            <a href={site.resume} data-track="resume">Résumé ↓</a>
+            <a href={site.resume} data-track="resume_click">Résumé ↓</a>
           </div>
         </div>
       </div>
@@ -239,8 +239,8 @@ const process = site.hire.process;
         <span class="kick kick--accent">{home.contact.kicker}</span>
         <h2 id="contact-h" class="contact-title">{home.contact.heading[0]}<br /><i class="foil-text">{home.contact.heading[1]}</i></h2>
         <div class="contact-actions">
-          <Button href={`mailto:${site.email}`} track="contact" size="lg">{site.email} <span aria-hidden="true">→</span></Button>
-          <Button href="/hire/" track="hire_cta" variant="ghost" size="lg">Freelance details</Button>
+          <Button href={`mailto:${site.email}`} track="email_click" size="lg">{site.email} <span aria-hidden="true">→</span></Button>
+          <Button href="/hire/" track="hire_click" variant="ghost" size="lg">Freelance details</Button>
         </div>
         <span class="mono muted">Usually replies within a day</span>
       </div>
@@ -248,8 +248,8 @@ const process = site.hire.process;
 
     {/* Mobile: the hire path never leaves the screen */}
     <div class="hirebar" role="region" aria-label="Hire me">
-      <Button href="/hire/" track="hire_cta" size="lg" class="hirebar-main">Hire me</Button>
-      <Button href={`mailto:${site.email}`} track="contact" variant="ghost" size="lg">Email</Button>
+      <Button href="/hire/" track="hire_click" size="lg" class="hirebar-main">Hire me</Button>
+      <Button href={`mailto:${site.email}`} track="email_click" variant="ghost" size="lg">Email</Button>
     </div>
   </div>
 

@@ -1,20 +1,18 @@
 /**
- * Cookieless analytics, vendor-neutral. Markup opts in with data-track="<event>";
- * every event carries theme, type and hero from <html>. Works with Umami
- * (window.umami.track) or Plausible (window.plausible). With neither loaded
- * (no provider configured, blocked, or no JS) nothing is sent.
+ * Cookieless analytics, vendor-neutral. Markup opts in to click events with
+ * data-track="<event>"; every event carries theme, type and hero from <html>.
+ * Works with Umami (window.umami.track) or Plausible (window.plausible). With
+ * neither present (no provider configured, blocked, or no JS) nothing is sent.
  *
- * Proposed six events (the board does not list them; confirm before launch):
- *   hire_cta     any link to /hire/ or "Hire me" button
- *   work_cta     "Selected work" / projects link
- *   contact      mailto link
- *   resume       résumé download
- *   project_open a project card or case study opened
- *   skin_override a visitor arrives with ?theme= or ?type= (design review traffic)
+ * The six events:
+ *   hire_click    "Hire me", any link to /hire/, and the /hire hero call to action
+ *   email_click   mailto links
+ *   book_click    the /hire contact section's prefilled project-brief mailto button
+ *   resume_click  résumé download
+ *   case_open     a case study page loaded (label: project id), from any entry point
+ *   scroll_75     the visitor scrolled to 75% of the page height, once per page load
  */
-import { SKINS, TYPES } from '../lib/skin';
-
-export const EVENTS = ['hire_cta', 'work_cta', 'contact', 'resume', 'project_open', 'skin_override'] as const;
+export const EVENTS = ['hire_click', 'email_click', 'book_click', 'resume_click', 'case_open', 'scroll_75'] as const;
 export type TrackEvent = (typeof EVENTS)[number];
 
 declare global {
@@ -42,14 +40,19 @@ export function track(name: TrackEvent, extra: Record<string, string> = {}): voi
 function fire(e: MouseEvent) {
   const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
   const name = el?.dataset.track as TrackEvent | undefined;
-  if (name && (EVENTS as readonly string[]).includes(name)) track(name, el?.dataset.trackLabel ? { label: el.dataset.trackLabel } : {});
+  if (name && (EVENTS as readonly string[]).includes(name)) track(name);
 }
 document.addEventListener('click', fire);
 // A middle-click opens a link in a new tab without a click event.
 document.addEventListener('auxclick', (e) => { if (e.button === 1) fire(e); });
 
-// Only a valid ?theme= / ?type= counts as a design-review visit ('holo' is the board's name for Graphite).
-const q = new URLSearchParams(location.search);
-const theme = q.get('theme');
-const type = q.get('type');
-if ((theme && ([...SKINS, 'holo'] as string[]).includes(theme)) || (type && (TYPES as readonly string[]).includes(type))) track('skin_override');
+// A case study marks itself with data-case, so every way of arriving counts.
+const caseId = document.querySelector<HTMLElement>('[data-case]')?.dataset.case;
+if (caseId) track('case_open', { label: caseId });
+
+function onScroll() {
+  if (scrollY + innerHeight < document.documentElement.scrollHeight * 0.75) return;
+  removeEventListener('scroll', onScroll);
+  track('scroll_75');
+}
+addEventListener('scroll', onScroll, { passive: true });

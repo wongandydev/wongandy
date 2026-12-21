@@ -8,8 +8,8 @@ const year = new Date().getFullYear();
   <div class="ui-foot-inner">
     <span class="ui-foot-name">{site.name}</span>
     <nav class="ui-foot-links" aria-label="Elsewhere">
-      <a href={`mailto:${site.email}`} data-track="contact">Email</a>
-      <a href={site.resume} data-track="resume">Résumé</a>
+      <a href={`mailto:${site.email}`} data-track="email_click">Email</a>
+      <a href={site.resume} data-track="resume_click">Résumé</a>
       <a href={site.socials.github} target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a>
       <a href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
       <a href={site.socials.medium} target="_blank" rel="noopener">Medium<span class="sr-only"> (opens in new tab)</span></a>

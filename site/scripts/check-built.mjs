@@ -18,8 +18,24 @@ for (const p of pages) {
   need(/<link rel="canonical" href="https:\/\/wongandy\.com\//.test(h), `${p}: canonical`);
 }
 need((await read('index.html')).includes('"@type":"Person"'), 'home: Person JSON-LD');
-for (const ev of ['hire_cta', 'work_cta', 'contact', 'resume', 'project_open']) need(html.includes(`data-track="${ev}"`), `no data-track="${ev}" in built HTML`);
-need((await read('../src/scripts/track.ts')).includes("track('skin_override')"), 'skin_override is not fired in scripts/track.ts');
+// Analytics markup: every link that should count is tagged, and the retired names are gone.
+const links = [...html.matchAll(/<a\s[^>]*>/g)].map(([tag]) => ({
+  href: /\shref="([^"]*)"/.exec(tag)?.[1] ?? '',
+  track: /\sdata-track="([^"]*)"/.exec(tag)?.[1],
+}));
+const tagged = (name, match, events) => {
+  const found = links.filter((l) => match(l.href));
+  need(found.length > 0, `no ${name} link in built HTML`);
+  for (const l of found) need(events.includes(l.track), `${name} link ${l.href.slice(0, 60)} has data-track="${l.track}"`);
+};
+tagged('mailto', (h) => h.startsWith('mailto:'), ['email_click', 'book_click']);
+tagged('/hire', (h) => /^\/hire\/?(#|$)/.test(h), ['hire_click']);
+tagged('résumé', (h) => h === '/Resume.pdf', ['resume_click']);
+need(links.filter((l) => l.track === 'book_click').length === 1, 'expected exactly one book_click link');
+for (const id of ['clear', 'clear-epassport', 'clear-release-pipeline']) need(html.includes(`data-case="${id}"`), `no data-case="${id}"`);
+const trackSrc = await read('../src/scripts/track.ts');
+for (const ev of ['case_open', 'scroll_75']) need(trackSrc.includes(`track('${ev}'`), `${ev} is not fired in scripts/track.ts`);
+need(!/data-track="(hire_cta|work_cta|contact|resume|project_open|skin_override)"/.test(html), 'a retired event name is still in the built HTML');
 need((await read('robots.txt')).includes('Sitemap: https://wongandy.com/sitemap-index.xml'), 'robots.txt sitemap line');
 need((await read('sitemap-0.xml')).includes('https://wongandy.com/hire/'), 'sitemap lacks /hire/');
 need((await read('CNAME')).trim() === 'wongandy.com', 'CNAME');
