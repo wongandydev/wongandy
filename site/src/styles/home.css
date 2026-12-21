@@ -21,7 +21,7 @@
 .home .under:hover { text-decoration: underline; }
 .home .under--strong { font-weight: 600; font-size: 16px; }
 .home a:focus-visible, .home button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
-.home .paper a:focus-visible { outline-color: var(--ink); }
+.home :is(.paper, .card--paper) a:focus-visible { outline-color: var(--ink); }
 .home .stack { display: flex; flex-direction: column; gap: 56px; }
 
 /* paper (light) sections */

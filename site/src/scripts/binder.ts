@@ -80,6 +80,17 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
     stack.style.height = `${Math.max(...shown.map((page) => page.offsetHeight))}px`;
   }
 
+  // Scrolls the tab strip only; scrollIntoView would move the window too.
+  function centreTab(tab: HTMLElement) {
+    const centred = tab.offsetLeft - (tabBar.clientWidth - tab.offsetWidth) / 2;
+    tabBar.scrollTo({ left: Math.min(Math.max(centred, 0), tabBar.scrollWidth - tabBar.clientWidth) });
+  }
+  // A keyboard-focused tab can sit half outside the narrow strip, under its faded edge, ring and all.
+  tabBar.addEventListener('focusin', (event) => {
+    const tab = event.target as HTMLElement;
+    if (tab.matches(':focus-visible')) centreTab(tab);
+  });
+
   function update() {
     pages.forEach((page, i) => {
       page.classList.toggle('is-current', i === current);
@@ -90,9 +101,7 @@ export function initBinder(root: HTMLElement, { onLeave }: Options = {}) {
       const active = tab.dataset.tab === pages[current].dataset.year;
       if (active) {
         tab.setAttribute('aria-current', 'true');
-        // Scroll the tab strip only; scrollIntoView would move the window too.
-        const centred = tab.offsetLeft - (tabBar.clientWidth - tab.offsetWidth) / 2;
-        tabBar.scrollTo({ left: Math.min(Math.max(centred, 0), tabBar.scrollWidth - tabBar.clientWidth) });
+        centreTab(tab);
       } else {
         tab.removeAttribute('aria-current');
       }

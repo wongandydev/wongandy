@@ -194,6 +194,8 @@
 .binder-btn[aria-disabled="true"]{opacity:.3;cursor:default;color:var(--mist)}
 .binder-btn[aria-disabled="true"] span{transform:none}
 .binder-btn:focus-visible{border-radius:4px;outline:2px solid var(--accent-2);outline-offset:0}
+/* At the ends the button stays focusable: dim the label, not the focus ring with it. */
+.binder-btn[aria-disabled="true"]:focus-visible{opacity:1;color:color-mix(in srgb,var(--mist) 45%,transparent)}
 .binder-counter{min-width:8ch;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 @media(max-width:920px){
