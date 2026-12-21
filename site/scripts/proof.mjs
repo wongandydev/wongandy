@@ -1,6 +1,6 @@
 // Proof of work for the built site (run `npm run build` first; `npm run proof`).
 // Drives the real pages with Playwright, asserts the behaviours the redesign promises, runs axe in
-// light and dark, and writes screenshots to .tmp/proof/<light|dark>/<name>-<skin>-<mobile|desktop>.png.
+// light and dark, checks analytics (proof-analytics.mjs), and writes screenshots to .tmp/proof/<light|dark>/<name>-<skin>-<mobile|desktop>.png.
 // Exits 1 if any assertion or axe scan fails. The site has no prefers-color-scheme styling (each skin
 // is one fixed palette), so the light and dark captures are compared byte for byte and reported.
 import { chromium } from 'playwright';
@@ -9,6 +9,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { serve } from './serve-dist.mjs';
+import analyticsChecks from './proof-analytics.mjs';
 
 const PORT = Number(process.env.PROOF_PORT ?? 4412);
 const OUT = fileURLToPath(new URL('../.tmp/proof/', import.meta.url));
@@ -135,6 +136,9 @@ const fresh = async (opts = {}) => browser.newContext({ viewport: viewports.desk
   check('/projects/work/ lists project cards', work > 0, `${work} links`);
   await ctx.close();
 }
+
+// 3. Analytics: the six events, pinned visits, both vendors.
+await analyticsChecks({ browser, base, check });
 
 await browser.close();
 server.close();
